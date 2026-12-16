@@ -28,7 +28,7 @@
 .top>.tabs button{min-width:80px;padding:6px 12px;font-weight:700}
 .top>.tabs button.on{background:#234469;color:#fff;border-color:#234469;box-shadow:none}
 .night .top>.tabs button.on{background:#ecd9a5;color:#172a46;border-color:#ecd9a5}
-.top{display:grid;justify-content:start;justify-items:start;gap:9px}
+.top{display:grid;justify-content:start;justify-items:start;gap:4px;margin-bottom:9px}
 @media(min-width:761px){.top>.tabs button{min-width:96px}}
 
 .choice-row.offset-shape-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
@@ -210,8 +210,9 @@
 
 /* Slightly denser desktop controls on Full HD-sized workspaces. */
 @media (min-width: 1280px) and (max-width: 1920px) and (hover: hover) and (pointer: fine) { body { zoom: 0.95; } }
-</style></head><body><header><div class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</div><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.7</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
-<main class="wrap"><div class="top"><div><div class="eyebrow">Рабочий стол типографии</div><h1 class="title" id="title">Подготовка к печати</h1><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav></div>
+header .brand{margin:0}
+</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.8</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
+<main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
                         <span class="truncate">Фигуры</span>

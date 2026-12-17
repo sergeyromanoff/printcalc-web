@@ -188,8 +188,10 @@
 }
 #flex-studio .shape-control-label{display:block;font-weight:650;margin:0 0 4px}
 #flex-studio .flex-main-shapes,#flex-studio .flex-triangle-types{display:grid;gap:4px}
-#flex-studio .flex-main-shapes{grid-template-columns:minmax(0,1.2fr) minmax(0,.68fr) minmax(0,1.16fr)}
+#flex-studio .flex-main-shapes{grid-template-columns:repeat(2,minmax(0,1fr))}
 #flex-studio .flex-triangle-types{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:7px}
+#flex-studio .seal-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#flex-studio #flexSealFields[hidden],#flex-studio .flex-regular-size[hidden]{display:none!important}
 #flex-studio .flex-main-shapes button{padding-inline:2px;font-size:12px;overflow-wrap:normal}
 @media(max-width:360px){#flex-studio .flex-main-shapes button{font-size:11px}}
 
@@ -211,7 +213,7 @@
 /* Slightly denser desktop controls on Full HD-sized workspaces. */
 @media (min-width: 1280px) and (max-width: 1920px) and (hover: hover) and (pointer: fine) { body { zoom: 0.95; } }
 header .brand{margin:0}
-</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.10</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
+</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.11</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -238,11 +240,11 @@ header .brand{margin:0}
                 <div id="panelRect" class="grid grid-cols-2 gap-3">
                     <div class="col-span-2">
                         <span class="shape-control-label" id="flexShapeGroupLabel">Фигура</span>
-                        <select id="basicShape" aria-label="Фигура" hidden><option value="rect">Прямоугольник</option><option value="oval">Овал</option><option value="triangle">Треугольник (равнобедренный)</option><option value="triangle_right">Треугольник (прямоугольный)</option></select>
+                        <select id="basicShape" aria-label="Фигура" hidden><option value="rect">Прямоугольник</option><option value="oval">Овал</option><option value="triangle">Треугольник (равнобедренный)</option><option value="triangle_right">Треугольник (прямоугольный)</option><option value="seal">Пломба</option></select>
                         <div class="flex-main-shapes" role="group" aria-labelledby="flexShapeGroupLabel">
                             <button type="button" data-shape="rect">Прямоугольник</button>
                             <button type="button" data-shape="oval">Овал</button>
-                            <button type="button" data-shape-family="triangle">Треугольник</button>
+                            <button type="button" data-shape-family="triangle">Треугольник</button><button type="button" data-shape="seal">Пломба</button>
                         </div>
                     </div>
                     <div id="triangleOptions" class="col-span-2 hidden">
@@ -254,14 +256,15 @@ header .brand{margin:0}
                         <label class="flex gap-2 items-center text-xs font-semibold"><input id="triangleValet" type="checkbox" checked> Валетом 180° (ручная поклейка)</label>
                         <p class="text-[11px] text-slate-500 mt-1">Ширина — основание, высота — перпендикуляр к основанию. Автомат: одинаковая ориентация.</p>
                     </div>
-                    <div>
+                    <div class="flex-regular-size">
                         <label for="inputWidth" class="block text-xs font-semibold text-slate-700 mb-1">Ширина (мм)</label>
                         <input id="inputWidth" type="number" step="0.1" min="0" value="0" inputmode="decimal" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 focus:bg-white focus:border-emerald-500 outline-none text-base font-mono-num font-bold text-slate-900 transition">
                     </div>
-                    <div>
+                    <div class="flex-regular-size">
                         <label for="inputHeight" class="block text-xs font-semibold text-slate-700 mb-1">Высота (мм)</label>
                         <input id="inputHeight" type="number" step="0.1" min="0" value="0" inputmode="decimal" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 focus:bg-white focus:border-emerald-500 outline-none text-base font-mono-num font-bold text-slate-900 transition">
                     </div>
+                    <div id="flexSealFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_sealW" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота верха, мм<input id="flex_sealH" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина хвостика, мм<input id="flex_sealTailW" type="text" inputmode="decimal" value="25" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Длина хвостика, мм<input id="flex_sealTailH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexSealHint"></p></div>
                 </div>
 
                 <!-- МОДУЛЬ 1B: СБОРНЫЙ ПРЯМОУГОЛЬНЫЙ НАБОР НА ОДНО КЛИШЕ + УМНАЯ КОМПОНОВКА КУЧКОЙ -->
@@ -1709,6 +1712,10 @@ function partDefinition(g){
  if(g)return {w:g.totalW,h:g.totalH,body:boxArt(g)};
  if(S.shape==='svg')return S.svg;
  if(S.shape==='photo')return null;
+ if(S.shape==='seal'){
+  const q=sealGeometry(S);if(!q)throw Error(sealError);
+  return {w:q.w,h:q.h,body:path(q.d),sealPath:q.d,area:q.area};
+ }
  if(S.shape==='poly'&&(!Number.isInteger(S.polySides)||S.polySides<3||S.polySides>24))throw Error('Для многоугольника укажи целое число углов от 3 до 24.');
  const h=S.shape==='circle'?S.lw:S.lh;
  return {w:S.lw,h,body:geom(S.lw,h,S.shape)};
@@ -1788,7 +1795,7 @@ function calculateSheetSummary(g,parts,part){
    return result;
   }
   const base=offsetBase(W,H,part.w,part.h,S),{w,h}=part;
-  const shapePath=g?g.outerPath:S.shape==='poly'?polygonPath(w,h,S.polySides):['oval','circle'].includes(S.shape)?`M 0 ${h/2} A ${w/2} ${h/2} 0 1 0 ${w} ${h/2} A ${w/2} ${h/2} 0 1 0 0 ${h/2} Z`:null;
+  const shapePath=g?g.outerPath:part.sealPath??(S.shape==='poly'?polygonPath(w,h,S.polySides):['oval','circle'].includes(S.shape)?`M 0 ${h/2} A ${w/2} ${h/2} 0 1 0 ${w} ${h/2} A ${w/2} ${h/2} 0 1 0 0 ${h/2} Z`:null);
   const angles=S.rot==='0'?[0]:S.rot==='90'?[90]:[0,180,90,270];
   const vector=!g&&S.shape==='svg'?part.vector:null;
   const id=shapePath||vector?contourKey(W,H,w,h,S.gap,angles,shapePath,vector):null;
@@ -1796,7 +1803,7 @@ function calculateSheetSummary(g,parts,part){
   const found=id?nestStates.get(id):null;
   const useDense=Boolean(found?.items?.length>base.n);
   const q=useDense?{n:found.items.length,items:found.items}:base;
-  const area=['circle','oval'].includes(S.shape)&&!g?Math.PI*w*h/4:w*h;
+  const area=part.area??(['circle','oval'].includes(S.shape)&&!g?Math.PI*w*h/4:w*h);
   Object.assign(result,{base,param,found,useDense,q,capacity:{count:q.n,zoneUtilPct:Math.min(100,q.n*area/(W*H)*100)}});
   return result;
  };
@@ -3933,11 +3940,29 @@ root.HogwartsContour=Object.freeze({extractPhotoContours,extractImageData,packPh
 </script><script>'use strict';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const nums=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
+const sealDefaults=Object.freeze({sealW:40,sealH:40,sealTailW:25,sealTailH:75});
+const sealKeys=Object.keys(sealDefaults);
+function sealGeometry({sealW:w,sealH:h,sealTailW:tw,sealTailH:th}){
+ if(![w,h,tw,th].every(n=>Number.isFinite(n)&&n>=1&&n<=10000))return null;
+ if(tw>w)return null;
+ const a=w/2,b=h/2,left=(w-tw)/2,right=(w+tw)/2,top=b+b*Math.sqrt(Math.max(0,1-(tw/w)**2)),height=h+th;
+ const d=`M ${left} ${top} A ${a} ${b} 0 1 1 ${right} ${top} V ${height} H ${left} Z`;
+ const from=Math.PI-Math.acos(tw/w),to=2*Math.PI+Math.acos(tw/w);
+ const angles=[from,Math.PI,1.5*Math.PI,2*Math.PI,to];
+ const ps=[];
+ for(let k=0;k<4;k++){const x=angles[k],y=angles[k+1],n=Math.ceil((y-x)/(Math.PI/32));for(let i=0;i<n;i++){const t=x+(y-x)*i/n;ps.push({x:(a+a*Math.cos(t))/w-.5,y:(b+b*Math.sin(t))/height-.5});}}
+ ps[0]={x:left/w-.5,y:top/height-.5};ps.push({x:right/w-.5,y:top/height-.5},{x:right/w-.5,y:.5},{x:left/w-.5,y:.5});
+ const t=Math.acos(tw/w);
+ const area=a*b*(Math.PI-(Math.PI/2-t-Math.sin(2*t)/2))+tw*(height-top);
+ return {w,h:height,tw,th,d,normPoly:ps,area};
+}
+const sealError='Задай размеры пломбы от 1 мм. Хвостик не должен быть шире верха.';
+
 const fmt=x=>nums.format(x);
 const flexC=[[72,228.600],[78,247.650],[87,276.225],[94,298.450],[101,320.675],[108,342.900],[114,361.950]];
 const capN=1600;
 const S={mode:'offset',kind:'label',offsetSection:'figures',figureShape:'rect',view:'sheet',zoom:1,dimensions:true,foldPercent:100,foldAzimuth:.62,foldElevation:.45,splitX2:false,splitX3:false,splitX4:false,splitSide2:'right',splitSide3:'right',splitSide4:'right',splitLayout:'sets',splitPartIndex:0,a55AutoFormula:true,a55ShowLetters:false,boxAutoSheet:false,boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,boxGlueW:15,boxTuckH:15,boxGlueNotches:true,boxBottomSwapped:false,sw:500,sh:700,ml:10,mr:10,mt:10,mb:10,gap:3,run:10000,setup:0,photoContrast:'dark',photoPackMode:'kit',photoThreshold:128,photoSeparation:0,photoEpsilon:10,photoSmooth:false,photoAngle:'90',photoBounds:false,photoIndex:0,rot:'auto',layoutMode:'auto',polySides:6,shape:'rect',lw:80,lh:56,svg:null,svgError:'',fw:50,fh:30,fg:3,lanes:3,lg:2,z:78,fShape:'rect'};
-Object.assign(S,BoxA55.values);
+Object.assign(S,BoxA55.values,sealDefaults);
 const line=(x1,y1,x2,y2,more='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${more}/>`;
 const path=d=>`<path d="${d}"/>`;
 const rect=(w,h)=>`<rect width="${w}" height="${h}"/>`;
@@ -3995,8 +4020,8 @@ function setupPanel(reopen=false){
   const box=choices('boxType','Конструкция',boxes)+row(field('boxW','Ширина'),field('boxL','Глубина'),field('boxH','Высота'))+field('run','Тираж, шт.')+check('boxAutoSheet','Автораскладка на листе')+
   `<details><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split+
   (S.boxAutoSheet?'':btn('forward','Разложить на листе →','primary full'));
-  const labels=choices('shape','Форма',[...shapes,['poly','Многоугольник']]).replace('choice-row','choice-row offset-shape-grid')+triangleType('shape')+
-  (S.shape==='circle'?row(field('lw','Диаметр'),field('run','Тираж, шт.')):row(field('lw','Ширина'),field('lh','Высота'),field('run','Тираж, шт.'))+(S.shape==='poly'?field('polySides','Углов (3–24)'):''));
+  const labels=choices('shape','Форма',[...shapes,['poly','Многоугольник'],['seal','Пломба']]).replace('choice-row','choice-row offset-shape-grid')+triangleType('shape')+
+  (S.shape==='seal'?row(field('sealW','Ширина верха'),field('sealH','Высота верха'))+row(field('sealTailW','Ширина хвостика'),field('sealTailH','Длина хвостика'))+'<p class="hint">Длина хвостика считается от нижнего края овала.</p>'+field('run','Тираж, шт.'):S.shape==='circle'?row(field('lw','Диаметр'),field('run','Тираж, шт.')):row(field('lw','Ширина'),field('lh','Высота'),field('run','Тираж, шт.'))+(S.shape==='poly'?field('polySides','Углов (3–24)'):''));
   const ownSvg='<label class="field">Файл SVG<input id="pickSvg" type="file" accept=".svg,image/svg+xml"></label><p class="hint" id="importInfo"></p>'+field('run','Тираж, шт.');
   const section= S.offsetSection==='boxes'?box:S.offsetSection==='svg'?ownSvg:S.offsetSection==='photo'?photoControls()+field('run','Тираж, шт.'):labels;
   const quickGap=field('gap','Зазор, мм')+'<div class="gap-quick" role="group" aria-label="Быстрый выбор зазора, мм">'+Array.from({length:6},(_,n)=>`<button type="button" data-offset-gap="${n}" aria-label="Зазор ${n} мм" aria-pressed="${S.gap===n}">${n}</button>`).join('')+'</div>';
@@ -4663,7 +4688,7 @@ const printScaleMarkup=(()=>{
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     orderName: state.orderName, minGap: state.minGap, globalStreams: state.globalStreams, streamGap: state.streamGap,
-                    width: rectState.width, height: rectState.height, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
+                    width: rectState.width, height: rectState.height, sealDims:rectState.sealDims, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
                     comboPackShape: comboState.packShape, comboNestStrategy: comboState.nestStrategy,
                     comboShapes: comboShapes.map(s => ({ id: s.id, name: s.name, widthMm: s.widthMm, heightMm: s.heightMm, qtyInSet: s.qtyInSet, rotLock: s.rotLock || 'auto' }))
                 }));
@@ -4680,6 +4705,7 @@ const printScaleMarkup=(()=>{
                 if (isFinite(p.globalStreams)) state.globalStreams = p.globalStreams;
                 if (isFinite(p.streamGap)) state.streamGap = p.streamGap;
                 rectState.shape = 'rect'; rectState.triangleValet = true; rectState.selectedMode = 'auto';
+                if(p.sealDims&&sealKeys.every(k=>typeof p.sealDims[k]==='number'&&Number.isFinite(p.sealDims[k])))rectState.sealDims={...p.sealDims};
                 if (isFinite(p.width)) rectState.width = p.width;
                 if (isFinite(p.height)) rectState.height = p.height;
                 if (isFinite(p.autoStreams)) rectState.autoStreams = p.autoStreams;
@@ -7106,6 +7132,18 @@ const printScaleMarkup=(()=>{
             return candidates.sort((a,b)=>b.score-a.score||a.materialWidth-b.materialWidth)[0];
         }
 
+        function calcSeal(mode,mg,sg){
+            const g=sealGeometry(rectState.sealDims??sealDefaults),auto=mode==='auto', lw=g?(auto?g.w:g.h):0,lh=g?(auto?g.h:g.w):0;
+            const st=Math.max(1,Math.round(auto?rectState.autoStreams:rectState.manualStreams)), across=Math.max(sg,mg);
+            const matW=lh*st+across*(st-1)+11;
+            const rows=CYLINDERS.map(c=>{
+                const d=computeEvenCylinderDistribution(c.rapport,lw,lw+mg,mg);
+                return {id:c.id,label:c.label,rapport:c.rapport,countLength:d.countLen,totalLabels:d.countLen*st,interval:d.realInterval,fillPct:g&&d.countLen?g.area*d.countLen*st/(c.rapport*matW)*100:null,pitchX:d.evenPitchX,startX:d.startX,useExactPitch:true};
+            });
+            const best=rows.reduce((a,b)=>b.totalLabels>a.totalLabels||b.totalLabels===a.totalLabels&&(b.interval??Infinity)<(a.interval??Infinity)?b:a);
+            const items=g?[{shapeId:'seal',name:'Пломба',color:'#10b981',cxMm:lw/2,cyMm:lh/2,wMm:g.w,hMm:g.h,rotDeg:auto?0:90,normPoly:g.normPoly,sealPath:g.d}]:[];
+            return {tab:'rect',mode,showFillCol:true,labelW:lw,labelH:lh,streams:st,streamGap:across,minGap:mg,materialWidth:matW,optimalCylinderId:best.id,rows,unit:{type:g?'seal':'empty',w:lw,h:lh,pitchX:lw+mg,setsPerUnit:1,items}};
+        }
         function calcRectangle(rectState,mode,mg,sg){
             const isAuto=mode==="auto", oval=rectState.shape==='oval';
                 const lw = isAuto ? rectState.width : rectState.height, lh = isAuto ? rectState.height : rectState.width;
@@ -7300,6 +7338,7 @@ const printScaleMarkup=(()=>{
             const isAuto = mode === 'auto', mg = Math.max(0, state.minGap), sg = Math.max(0, state.streamGap);
 
             if (tabKey === 'rect') {
+                if (rectState.shape==='seal') return calcSeal(mode,mg,sg);
                 if (String(rectState.shape).startsWith('triangle')) return calcTriangle(rectState, mode, mg, sg);
                 return calcRectangle(rectState,mode,mg,sg);
             }
@@ -7450,7 +7489,7 @@ const printScaleMarkup=(()=>{
                             color: calc.triangle && valetOffset ? '#0ea5e9' : isMirrorSlot ? '#8b5cf6' : (src.color || '#10b981'),
                             cxMm: bX + src.cxMm, cyMm: bY + src.cyMm, wMm: src.wMm, hMm: src.hMm,
                             rotDeg: normAngle,
-                            isFlipped: flippedFlag,
+                            isFlipped: flippedFlag, sealPath:src.sealPath,
                             normPoly: polyCopy
                         });
                     });
@@ -7496,6 +7535,9 @@ const printScaleMarkup=(()=>{
             return `<text class="item-dimension" pointer-events="none" x="${webX+scale*best.x}" y="${webY+scale*best.y}" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="${best.size}" font-weight="650" fill="#172b43" stroke="#fffaf1" stroke-width=".8" paint-order="stroke">${label}</text>`;
         }
 
+        function sealElement(it,scale=1,x=0,y=0){
+            return `<path d="${it.sealPath}" transform="translate(${x+it.cxMm*scale} ${y+it.cyMm*scale}) rotate(${it.rotDeg||0}) scale(${scale}) translate(${-it.wMm/2} ${-it.hMm/2})"`;
+        }
         function ovalElement(it,scale=1,x=0,y=0){
             const f=n=>Number(n.toFixed(5));
             const cx=f(x+it.cxMm*scale),cy=f(y+it.cyMm*scale);
@@ -7548,9 +7590,9 @@ const printScaleMarkup=(()=>{
                 const tintedFill = hexToRgba(shapeColor, isMultiColorTab ? (isM ? 0.30 : 0.22) : (isM ? 0.22 : 0.14)) || 'rgba(16,185,129,0.18)';
                 const fillCol = isCol ? 'rgba(239,68,68,0.24)' : tintedFill;
                 const strokeCol = isCol ? '#ef4444' : isM ? '#059669' : (isMultiColorTab ? shapeColor : '#16a34a');
-                shapes += `<g class="${useFree ? 'free-item-group free-shape' : ''}" data-free-idx="${idx}" data-uid="${it.uid}" style="${useFree ? 'cursor: grab; pointer-events: all;' : ''}">${it.shapeId==='oval'?ovalElement(it,scale,webX,webY):`<polygon points="${pts}"`} fill="${fillCol}" stroke="${strokeCol}" stroke-width="${(isCol ? sw * 1.45 : sw * 1.15).toFixed(2)}" stroke-linejoin="round" pointer-events="all"/></g>`;
+                shapes += `<g class="${useFree ? 'free-item-group free-shape' : ''}" data-free-idx="${idx}" data-uid="${it.uid}" style="${useFree ? 'cursor: grab; pointer-events: all;' : ''}">${it.sealPath?sealElement(it,scale,webX,webY):it.shapeId==='oval'?ovalElement(it,scale,webX,webY):`<polygon points="${pts}"`} fill="${fillCol}" stroke="${strokeCol}" stroke-width="${(isCol ? sw * 1.45 : sw * 1.15).toFixed(2)}" stroke-linejoin="round" pointer-events="all"/></g>`;
                 if(idx===0 && !forExport){
-                    const label=(calc.tab==='rect'?fmt(rectState.width)+' × '+fmt(rectState.height):fmt(it.wMm)+' × '+fmt(it.hMm))+' мм';
+                    const label=(calc.tab==='rect'&&!it.sealPath?fmt(rectState.width)+' × '+fmt(rectState.height):fmt(it.wMm)+' × '+fmt(it.hMm))+' мм';
                     dimensionMarkup=dimensionInside(poly,label,webX,webY,scale);
                 }
                 if (isM) { const b = getPolyBounds(poly), mx = webX + b.minX * scale + 3, my = webY + b.minY * scale + 3; selM += `<g pointer-events="none"><rect x="${mx.toFixed(1)}" y="${my.toFixed(1)}" width="13" height="13" rx="3" fill="#059669"/><text x="${(mx + 6.5).toFixed(1)}" y="${(my + 9.5).toFixed(1)}" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">M</text></g>`; }
@@ -7644,7 +7686,12 @@ const printScaleMarkup=(()=>{
             $('btnRunSvgDeepNest').textContent=running?'Остановить':'Разложить';
             $('btnRunSvgDeepNest').disabled=!running&&!getActiveSvgShapes().length;
             $('activeBadge').classList.toggle('is-stale',dirty);
-            for(const id of ['btnExportSvg','btnCopyParams','btnDownloadAutoPng','btnDownloadManualPng','chkFreeMove']) $(id).disabled=dirty||isSvg&&running||(state.tab==='rect'&&!(rectState.width>0&&rectState.height>0));
+            const isSeal=rectState.shape==='seal', seal=isSeal?sealGeometry(rectState.sealDims??sealDefaults):null;
+            $('flexSealFields').hidden=!isSeal;
+            studio.querySelectorAll('.flex-regular-size').forEach(el=>el.hidden=isSeal);
+            $('flexSealHint').textContent=seal?`Габарит: ${fmt(seal.w)} × ${fmt(seal.h)} мм. Длина хвостика от нижнего края овала.`:sealError;
+            if(isSeal) for(const k of sealKeys){const input=$('flex_'+k);if(input!==document.activeElement)input.value=String((rectState.sealDims??sealDefaults)[k]).replace('.',',');}
+            for(const id of ['btnExportSvg','btnCopyParams','btnDownloadAutoPng','btnDownloadManualPng','chkFreeMove']) $(id).disabled=dirty||isSvg&&running||(state.tab==='rect'&&(isSeal?!seal:!(rectState.width>0&&rectState.height>0)));
             studio.querySelectorAll('[data-shape]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shape===rectState.shape)));
             studio.querySelector('[data-shape-family=triangle]').setAttribute('aria-pressed',String(rectState.shape.startsWith('triangle')));
             try {
@@ -7859,7 +7906,7 @@ const printScaleMarkup=(()=>{
             const items = mod.cfg.freeMove ? mod.getFreeItems() : buildItemsFromCalc(activeCalc, activeRow);
             if (!items.length) return showToast('Нет фигур для экспорта');
             const rap = activeRow.rapport, matW = mod.cfg.freeMove ? (normalizeFreeVertical(items) || activeCalc.materialWidth) : activeCalc.materialWidth;
-            const polys = items.map(it => it.shapeId==='oval'?`    ${ovalElement(it)}/>`:`    <polygon points="${getWorldPoly(it).map(p => `${p.x.toFixed(3)},${p.y.toFixed(3)}`).join(' ')}" />`).join('\n');
+            const polys = items.map(it => it.sealPath?`    ${sealElement(it)}/>`:it.shapeId==='oval'?`    ${ovalElement(it)}/>`:`    <polygon points="${getWorldPoly(it).map(p => `${p.x.toFixed(3)},${p.y.toFixed(3)}`).join(' ')}" />`).join('\n');
             const out = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(rap, 3)}mm" height="${fmt(matW, 2)}mm" viewBox="0 0 ${fmt(rap, 3)} ${fmt(matW, 2)}">\n  <g id="WEB" fill="none" stroke="#000" stroke-width="0.2"><rect width="${fmt(rap, 3)}" height="${fmt(matW, 2)}"/></g>\n  ${printScaleMarkup(rap,Number(fmt(matW,2)))}\n  <g id="CUT" fill="none" stroke="#FF0000" stroke-width="0.2">\n${polys}\n  </g>\n</svg>`;
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'image/svg+xml' }));
             a.download = `${activeRow.id}_${fmt(matW, 1)}mm.svg`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -7927,6 +7974,15 @@ const printScaleMarkup=(()=>{
                 on('inputOrderName', 'input', e => { state.orderName = e.target.value; saveState(); updateAll(); });
                 on('inputWidth', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.width = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
                 on('inputHeight', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.height = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
+                for(const k of sealKeys)on('flex_'+k,'input',e=>{
+                    const raw=e.target.value.trim().replace(',','.'),v=Number(raw);
+                    if(raw&& !Number.isFinite(v))return;
+                    rectState.sealDims??={...sealDefaults};
+                    rectState.sealDims[k]=v;
+                    rectState.selectedCylinderId=null;
+                    rectState.freeMove=false;rectState.freeItems=[];$('chkFreeMove').checked=false;
+                    saveState();updateAll();
+                });
                 on('inputMinGap', 'input', e => {
                     const v = parseFloat(e.target.value);
                     if (isFinite(v) && v >= 0) {

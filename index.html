@@ -213,18 +213,18 @@
 @media (min-width: 1280px) and (max-width: 1920px) and (hover: hover) and (pointer: fine) { body { zoom: 0.95; } }
 header .brand{margin:0}
 
-body[data-view="assembly"] #canvas{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;min-height:clamp(350px,52vh,510px);padding:clamp(8px,1.5vw,18px)}
-body[data-view="assembly"] #canvas:fullscreen,body[data-view="assembly"] #canvas.pop{height:100dvh}
-#assembly3d{flex:1;width:100%;min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px;align-self:stretch;color:var(--ink)}
-#assembly3d .assembly-tools,#assembly3d .assembly-progress{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:5px;background:var(--white);border-radius:8px}
-#assembly3d .assembly-presets,#assembly3d .assembly-camera{display:inline-flex;align-items:center;gap:4px}
-#assembly3d button{padding:5px 9px;min-height:34px;white-space:nowrap}
-#assembly3d button[aria-pressed=true]:not(.primary){background:#203f62;color:white}
-.night #assembly3d button[aria-pressed=true]:not(.primary){background:#efdbac;color:#142237}
-#assembly3d .assembly-material{display:inline-flex;gap:5px;align-items:center;font-size:12px}
-#assembly3d select{font-size:12px;padding:5px 6px;min-height:34px}
-#assembly3d .assembly-progress input{flex:1 1 70px;width:auto;min-width:60px;margin:0;accent-color:#427e9b}
-#assembly3d output{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+body:is([data-view="assembly"],[data-view="fold"]) #canvas{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;min-height:clamp(350px,52vh,510px);padding:clamp(8px,1.5vw,18px)}
+body:is([data-view="assembly"],[data-view="fold"]) #canvas:fullscreen,body:is([data-view="assembly"],[data-view="fold"]) #canvas.pop{height:100dvh}
+:is(#assembly3d,#foldWorkspace){flex:1;width:100%;min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px;align-self:stretch;color:var(--ink)}
+:is(#assembly3d,#foldWorkspace) .assembly-tools,:is(#assembly3d,#foldWorkspace) .assembly-progress{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:5px;background:var(--white);border-radius:8px}
+:is(#assembly3d,#foldWorkspace) .assembly-presets,:is(#assembly3d,#foldWorkspace) .assembly-camera{display:inline-flex;align-items:center;gap:4px}
+:is(#assembly3d,#foldWorkspace) button{padding:5px 9px;min-height:34px;white-space:nowrap}
+:is(#assembly3d,#foldWorkspace) button[aria-pressed=true]:not(.primary){background:#203f62;color:white}
+.night :is(#assembly3d,#foldWorkspace) button[aria-pressed=true]:not(.primary){background:#efdbac;color:#142237}
+:is(#assembly3d,#foldWorkspace) .assembly-material{display:inline-flex;gap:5px;align-items:center;font-size:12px}
+:is(#assembly3d,#foldWorkspace) select{font-size:12px;padding:5px 6px;min-height:34px}
+:is(#assembly3d,#foldWorkspace) .assembly-progress input{flex:1 1 70px;width:auto;min-width:60px;margin:0;accent-color:#427e9b}
+:is(#assembly3d,#foldWorkspace) output{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
 #assemblyStage{width:100%;height:100%;min-height:0;overflow:hidden;position:relative;background:radial-gradient(ellipse at center,#f8fbff,#dbE6ef);border-radius:8px;touch-action:none;cursor:grab;outline-offset:-3px}
 #assemblyStage.dragging{cursor:grabbing}
 #assemblyStage canvas,#assemblyStage>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;pointer-events:none}
@@ -233,8 +233,13 @@ body[data-view="assembly"] #canvas:fullscreen,body[data-view="assembly"] #canvas
 #assemblyStage[data-material=xray]>svg{opacity:.67;filter:hue-rotate(150deg)}
 #assemblyStage .assembly-render-note{position:absolute;bottom:6px;left:8px;z-index:2;font-size:11px;color:var(--ink);background:var(--white);padding:3px 5px;border-radius:5px}
 .night #assemblyStage{background:radial-gradient(ellipse at center,#304965,#19283c)}
-@media(max-width:600px){#assembly3d button,#assembly3d select{min-height:41px}#assembly3d button{padding-inline:7px}}
+@media(max-width:600px){:is(#assembly3d,#foldWorkspace) button,:is(#assembly3d,#foldWorkspace) select{min-height:41px}:is(#assembly3d,#foldWorkspace) button{padding-inline:7px}}
 
+#foldHost{
+ position:relative;min-height:0;overflow:auto;border-radius:8px;
+ background-color:#eceff4;background-image:radial-gradient(#ccd5e2 1px,transparent 1px);background-size:15px 15px;
+}
+#foldHost>svg{width:100%;height:100%;display:block}
 </style><script>
 /*! jspdf 4.2.1
 Copyright
@@ -704,7 +709,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #offsetWork.box-screen > section:last-child{
  display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
 }
-#offsetWork.box-screen .toolbar{flex-wrap:wrap;gap:6px}
+#offsetWork.box-screen .toolbar{flex:0 0 auto;position:relative;z-index:1;flex-wrap:wrap;gap:6px}
 #offsetWork.box-screen .controls{flex-wrap:wrap;row-gap:5px}
 #offsetWork.box-screen #fullscreenParamsControl{
  display:inline-flex;align-items:center;gap:5px;padding:4px 8px;
@@ -739,7 +744,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
 
 
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.27</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.28</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -2763,11 +2768,31 @@ function drawFold(g){
  // At the start the exact original flat dieline is shown orthographically.
  const q=BoxFold.render(g,{percent:S.foldPercent,azimuth:S.foldAzimuth,elevation:S.foldElevation,dimensions:S.dimensions});
  host.innerHTML=`<svg xmlns="${NS}" viewBox="${q.viewBox}" role="img" aria-label="Сборка коробки и размеры" style="transform:scale(${S.zoom})"><g>${q.art}</g></svg>`;
- const label=$('foldPercentOutput');if(label)label.textContent=fmt(Math.round(S.foldPercent))+'%';
+ const label=$('foldPercentOutput'),range=$('foldPercent'),play=$('foldAnimate');
+ if(label)label.textContent=Math.round(S.foldPercent)+'%';
+ if(range&&Number(range.value)!==S.foldPercent)range.value=String(S.foldPercent);
+ if(play){play.textContent=foldFrame?'Пауза':foldElapsed?'Продолжить':'Анимация';play.setAttribute('aria-pressed',String(!!foldFrame));}
+ $('foldWorkspace')?.querySelectorAll('[data-drawing-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.drawingPreset)===S.foldPercent)));
+
 }
 function foldPreview(g){
- $('canvas').innerHTML='<div id="foldHost"></div>';drawFold(g);
- $('status').innerHTML=`<div class="fold-controls">${btn('foldAnimate',S.foldPercent>=99?'Повторить сборку':'Собрать коробку','primary')}<label for="foldPercent">Степень сборки</label><input type="range" min="0" max="100" id="foldPercent" value="${S.foldPercent}"><output id="foldPercentOutput">${fmt(Math.round(S.foldPercent))}%</output>${btn('foldLeft','Крутить влево')}${btn('foldRight','Крутить вправо')}</div>`;
+ $('canvas').innerHTML=`<div id="foldWorkspace">
+  <div class="assembly-tools">
+   <button type="button" id="foldAnimate" class="primary">Анимация</button>
+   <div class="assembly-presets" role="group" aria-label="Готовые положения сборки">
+    <button type="button" data-drawing-preset="0">0%</button><button type="button" data-drawing-preset="75">75%</button><button type="button" data-drawing-preset="100">100%</button>
+   </div>
+   <div class="assembly-camera" role="group" aria-label="Масштаб и ракурс">
+    <button type="button" id="foldZoomOut" aria-label="Уменьшить 3D-чертёж">−</button>
+    <button type="button" id="foldZoomIn" aria-label="Увеличить 3D-чертёж">+</button>
+    <button type="button" id="foldReset">Ракурс</button>
+    <button type="button" id="foldLeft" aria-label="Повернуть влево" title="Повернуть влево">↶</button>
+    <button type="button" id="foldRight" aria-label="Повернуть вправо" title="Повернуть вправо">↷</button>
+   </div>
+  </div>
+  <div class="assembly-progress"><label for="foldPercent">Сборка</label><input type="range" min="0" max="100" step="0.5" id="foldPercent" value="${S.foldPercent}"><output id="foldPercentOutput" for="foldPercent"></output></div>
+  <div id="foldHost"></div>
+ </div>`;drawFold(g);
  setMetrics(['Ширина',fmt(g.W)+' мм'],['Глубина',fmt(g.L)+' мм'],['Высота',fmt(g.H)+' мм']);
  output.client=BoxFold.clientSVG(g,{azimuth:S.foldAzimuth,elevation:S.foldElevation});
 }
@@ -2804,18 +2829,33 @@ async function saveFoldPng(){
    foldPngPending=false;const current=$('outFoldPng');if(current)current.disabled=false;
  }
 }
+let foldElapsed=0,foldStartedAt=0;
+const drawingAnimation={foldMs:3600,holdMs:650,cycles:10};
+function stopDrawingAnimation(reset=true){
+ if(foldFrame)cancelAnimationFrame(foldFrame);
+ foldFrame=0;if(reset)foldElapsed=0;
+}
+function setDrawingPercent(n){
+ stopDrawingAnimation();
+ S.foldPercent=Math.max(0,Math.min(100,n));drawFold(foldJob);
+}
 function startFold(){
  if(!foldJob||S.view!=='fold')return;
- if(foldFrame)cancelAnimationFrame(foldFrame);
- const base=S.foldPercent>=99?0:S.foldPercent, start=performance.now();
+ if(foldFrame){stopDrawingAnimation(false);drawFold(foldJob);return;}
+ const {foldMs,holdMs,cycles}=drawingAnimation,cycleMs=foldMs+holdMs;
+ const endMs=(cycles-1)*cycleMs+foldMs;
+ if(!foldElapsed&&S.foldPercent<100)foldElapsed=S.foldPercent*foldMs/100;
+ foldStartedAt=performance.now()-foldElapsed;
  function animate(now){
-  if(S.view!=='fold'||!$('foldHost')){foldFrame=0;return;}
-  const x=Math.min(1,(now-start)/1700);
-  S.foldPercent=base+(100-base)*(x*x*(3-2*x));drawFold(foldJob);
-  if($('foldPercent'))$('foldPercent').value=S.foldPercent;
-  if(x<1)foldFrame=requestAnimationFrame(animate);else{foldFrame=0;$('foldAnimate').textContent='Повторить сборку';}
+  if(S.view!=='fold'||!$('foldHost')){stopDrawingAnimation();return;}
+  foldElapsed=Math.min(endMs,Math.max(0,now-foldStartedAt));
+  if(foldElapsed>=endMs){stopDrawingAnimation();S.foldPercent=100;drawFold(foldJob);return;}
+  S.foldPercent=Math.min(100,100*(foldElapsed%cycleMs)/foldMs);
+  foldFrame=requestAnimationFrame(animate);
+  drawFold(foldJob);
  }
  foldFrame=requestAnimationFrame(animate);
+ drawFold(foldJob);
 }
 
 function photoControls(){
@@ -5344,7 +5384,8 @@ const setMetrics=(...items)=>$('metrics').innerHTML=items.map(([a,b])=>`<div cla
 function draw(){
  if(liveAssembly&&(S.mode!=='offset'||S.kind!=='box'||S.view!=='assembly')){liveAssembly.dispose();liveAssembly=null;}
  document.body.dataset.view=S.mode==="flexo"?"roll":S.view;
- $('fit').textContent=S.mode==='offset'&&S.view==='assembly'?'Вписать коробку':'Показать весь лист';
+ if(S.view!=='fold'||S.mode!=='offset'||S.kind!=='box')stopDrawingAnimation();
+ $('fit').textContent=S.mode==='offset'&&['assembly','fold'].includes(S.view)?'Вписать коробку':'Показать весь лист';
  clearPricing();$('canvas').classList.toggle('pricing-canvas',S.mode==='offset'&&S.view==='price');
  output={};nestRequest=null;let autoBoxPlans=[];const flex=S.mode==='flexo';
  clearSheetSummary();updateGapButtons();
@@ -5578,7 +5619,7 @@ async function leaveBoxScreen(){
 }
 document.addEventListener('fullscreenchange',()=>syncBoxScreen());
 $('fullscreenParams').addEventListener('change',()=>syncBoxScreen());
-function setView(view){S.view=view;S.zoom=1;draw();}
+function setView(view){if(view!=='fold'||S.view!=='fold')stopDrawingAnimation();S.view=view;S.zoom=1;draw();}
 document.addEventListener('click',async e=>{
  const cylinder=e.target.closest('tr[data-cylinder]');
  if(cylinder){
@@ -5588,6 +5629,7 @@ document.addEventListener('click',async e=>{
   return;
  }
  const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.drawingPreset!==undefined&&S.view==='fold'){setDrawingPercent(Number(t.dataset.drawingPreset));return;}
  if(t.dataset.offsetGap!==undefined){
   const input=$('gap');if(input){input.value=t.dataset.offsetGap;input.dispatchEvent(new Event('input',{bubbles:true}));}
   return;
@@ -5626,10 +5668,13 @@ document.addEventListener('click',async e=>{
  case 'pickLabel':if(boxFullscreen())await leaveBoxScreen();setOffsetSection('figures');break;
  case 'pickOwnSvg':if(boxFullscreen())await leaveBoxScreen();setOffsetSection('svg');break;
  case 'pickPhoto':if(boxFullscreen())await leaveBoxScreen();setOffsetSection('photo');break;
- case 'viewFold':S.foldPercent=100;setView('fold');break;
+ case 'viewFold':stopDrawingAnimation();S.foldPercent=100;setView('fold');break;
  case 'viewAssembly':setView('assembly');break;
  case 'viewPrice':setView('price');break;
  case 'foldAnimate':startFold();break;
+ case 'foldZoomOut':S.zoom=Math.max(.5,S.zoom/1.18);draw();break;
+ case 'foldZoomIn':S.zoom=Math.min(2.5,S.zoom*1.18);draw();break;
+ case 'foldReset':S.foldAzimuth=.62;S.foldElevation=.45;S.zoom=1;draw();break;
  case 'foldLeft':S.foldAzimuth-=.24;draw();break;
  case 'foldRight':S.foldAzimuth+=.24;draw();break;
  case 'photoTrace':traceOffsetPhoto();break;
@@ -5727,8 +5772,7 @@ $('settings').addEventListener('change',async e=>{
  draw();
 });
 document.addEventListener('input',e=>{if(e.target.id==='foldPercent'&&foldJob){
- if(foldFrame){cancelAnimationFrame(foldFrame);foldFrame=0;}
- S.foldPercent=+e.target.value;drawFold(foldJob);
+ setDrawingPercent(+e.target.value);
 }});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){
  $('canvas').classList.remove('pop');

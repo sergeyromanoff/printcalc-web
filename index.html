@@ -234,7 +234,7 @@ header .brand{margin:0}
 .night #assemblyStage{background:radial-gradient(ellipse at center,#304965,#19283c)}
 @media(max-width:600px){#assemblyStage{height:clamp(320px,53vh,480px)}#assembly3d button,#assembly3d select{min-height:41px}#assembly3d button{padding-inline:7px}}
 
-</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.20</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
+</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.21</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -736,8 +736,7 @@ header .brand{margin:0}
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                     <button id="btnCopyParams" type="button" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold cursor-pointer">Копировать</button>
-                    <button id="btnDownloadAutoPng" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">PNG Автомат</button>
-                    <button id="btnDownloadManualPng" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer">PNG Ручная</button>
+                    <button id="btnDownloadPng" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Скачать PNG</button>
                     <button id="btnExportSvg" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">SVG 1:1 мм</button>
                 </div>
             </div>
@@ -1994,6 +1993,103 @@ function updateGapButtons(){
 }
 // Share exact existing layout choices between the format strip, drawing and pricing.
 // Do not launch the user-triggered contour worker or photo recognition from here.
+// Exact transverse contact for straight edges, with a conservative envelope
+// around the chord approximations of rounded cuts. Never change a cut path.
+let cartonEdgeCache;
+const snugCartonCache=new WeakMap();
+function cartonEdgeProfiles(path,w,h){
+ if(cartonEdgeCache?.path===path&&cartonEdgeCache.w===w&&cartonEdgeCache.h===h)return cartonEdgeCache.profiles;
+ const eps=.001, chords=[];
+ try{
+  for(const seg of BoxSplit.segments(path).out){
+   const {p,q,type,extra}=seg;
+   if(type==='L'){chords.push({p,q,e:0});continue;}
+   let n,at;
+   if(type==='Q'){
+    const [cx,cy]=extra;
+    n=Math.max(1,Math.ceil(Math.sqrt(Math.hypot(p[0]+q[0]-2*cx,p[1]+q[1]-2*cy)/(4*eps))));
+    at=t=>[(1-t)**2*p[0]+2*t*(1-t)*cx+t*t*q[0],(1-t)**2*p[1]+2*t*(1-t)*cy+t*t*q[1]];
+   }else{
+    const [r0,ry,turn,large,sweep]=extra;
+    if(turn!==0||Math.abs(r0-ry)>1e-8||r0<=0)return null;
+    const x=(p[0]-q[0])/2,y=(p[1]-q[1])/2,d=x*x+y*y;
+    if(d<1e-16)continue;
+    const r=Math.max(r0,Math.sqrt(d));
+    const k=(large===sweep?-1:1)*Math.sqrt(Math.max(0,(r*r-d)/d));
+    const cx=(p[0]+q[0])/2+y*k,cy=(p[1]+q[1])/2-x*k;
+    const a=Math.atan2(p[1]-cy,p[0]-cx),b=Math.atan2(q[1]-cy,q[0]-cx),tau=2*Math.PI;
+    let arc=((b-a)%tau+tau)%tau;if(!sweep)arc-=tau;
+    n=Math.max(1,Math.ceil(Math.abs(arc)/(2*Math.acos(Math.max(-1,1-eps/r)))));
+    at=t=>[cx+r*Math.cos(a+t*arc),cy+r*Math.sin(a+t*arc)];
+   }
+   if(!Number.isFinite(n)||n>1500)return null;
+   let from=p;
+   for(let i=1;i<=n;i++){
+    const to=i===n?q:at(i/n);
+    chords.push({p:from,q:to,e:eps+1e-8});from=to;
+   }
+  }
+ }catch{return null;}
+ function rotate([x,y],t){return t===90?[h-y,x]:t===180?[w-x,h-y]:t===270?[y,w-x]:[x,y];}
+ const profiles={};
+ for(let axis=0;axis<2;axis++)for(const t of [0,90,180,270]){
+  profiles[axis+':'+t]=chords.map(({p,q,e})=>{
+   const a=rotate(p,t),b=rotate(q,t);
+   const x=1-axis;
+   const swap=a[x]>b[x], l=swap?b:a,r=swap?a:b;
+   return {lo:l[x]-e,hi:r[x]+e,l:l[x],r:r[x],ya:l[axis],yb:r[axis],e};
+  }).sort((a,b)=>a.lo-b.lo);
+ }
+ cartonEdgeCache={path,w,h,profiles};return profiles;
+}
+function compactCartonRows(source,path,w,h){
+ if(!source||source.length<2||source.length>180)return source;
+ const profiles=cartonEdgeProfiles(path,w,h);if(!profiles)return source;
+ const parts=source.map(v=>({...v,w:v.t%180?h:w,h:v.t%180?w:h}));
+ const cache=new Map(),tiny=1e-8;
+ function contact(upper,lower,axis,cross,breadth){
+  const dx=lower[cross]-upper[cross];
+  if(Math.min(upper[cross]+upper[breadth],lower[cross]+lower[breadth])-Math.max(upper[cross],lower[cross])<=tiny)return -Infinity;
+  const key=[axis,upper.t,lower.t,dx.toFixed(8)].join('/');
+  if(cache.has(key))return cache.get(key);
+  const a=profiles[axis+':'+upper.t],b=profiles[axis+':'+lower.t];
+  const at=(k,x)=>k.r-k.l>tiny?k.ya+(k.yb-k.ya)*Math.min(1,Math.max(0,(x-k.l)/(k.r-k.l))):k.ya;
+  let bound=-Infinity;
+  for(const A of a)for(const B of b){
+   if(B.lo+dx>A.hi+tiny)break;
+   const l=Math.max(A.lo,B.lo+dx),r=Math.min(A.hi,B.hi+dx);
+   if(r-l<=tiny)continue;
+   if(!A.e&&!B.e)bound=Math.max(bound,at(A,l)-at(B,l-dx),at(A,r)-at(B,r-dx));
+   else{
+    const values=(T,x,y)=>T.r-T.l<=tiny?[T.ya,T.yb]:[at(T,x-T.e),at(T,y+T.e)];
+    bound=Math.max(bound,Math.max(...values(A,l,r))-Math.min(...values(B,l-dx,r-dx))+A.e+B.e);
+   }
+  }
+  cache.set(key,bound);return bound;
+ }
+ // Preserve alignment within rows. A row can only advance if the whole
+ // sweep remains on the same side of every neighbour's true contour.
+ for(const axis of [1,0,1]){
+  const move=axis?'y':'x',cross=axis?'x':'y',breadth=axis?'w':'h';
+  const rows=[];
+  for(const item of [...parts].sort((a,b)=>a[move]-b[move])){
+   const row=rows.at(-1);
+   if(row&&Math.abs(item[move]-row[0][move])<tiny)row.push(item);else rows.push([item]);
+  }
+  for(let i=0;i<rows.length;i++){
+   const row=rows[i],start=row[0][move];
+   let target=0,clear=true;
+   for(let j=0;j<rows.length&&clear;j++)if(j!==i)
+    for(const A of row)for(const B of rows[j]){
+     if(j<i)target=Math.max(target,B[move]+contact(B,A,axis,cross,breadth));
+     else if(start+contact(A,B,axis,cross,breadth)>B[move]+tiny)clear=false;
+    }
+   if(clear&&target<start-tiny)for(const A of row)A[move]=target;
+  }
+ }
+ return parts.map(({x,y,t})=>({x,y,t}));
+}
+
 function compactZeroCartons(source,w,h){
  if(!source?.length)return source;
  const p=source.map(v=>({...v,w:v.t%180?h:w,h:v.t%180?w:h}));
@@ -2089,7 +2185,14 @@ function calculateSheetSummary(g,parts,part){
   const found=id?nestStates.get(id):null;
   const useDense=Boolean(found?.items?.length>base.n);
   let q=useDense?{n:found.items.length,items:found.items}:base;
-  if(g&&S.gap===0&&useDense)q={...q,items:compactZeroCartons(q.items,w,h)};
+  if(g&&S.gap===0&&useDense){
+   let snug=snugCartonCache.get(found.items);
+   if(!snug){
+    snug=compactCartonRows(compactZeroCartons(found.items,w,h),shapePath,w,h);
+    snugCartonCache.set(found.items,snug);
+   }
+   q={...q,items:snug};
+  }
   let repeatSource=null;
   if(g&&sw===500&&sh===700){
    const small=read(350,500);
@@ -3024,7 +3127,7 @@ function split(g,{cuts=[],sides={},notches=true}={}){
  }
  return allParts;
 }
-return {candidates,split};
+return {candidates,split,segments};
 })();
 </script><script>/* Conservative complete-set layouts; checks exact piece bounds and requested gap. */
 globalThis.BoxSplitLayout=(()=>{
@@ -8129,7 +8232,11 @@ const printScaleMarkup=(()=>{
                 const tintedFill = hexToRgba(shapeColor, isMultiColorTab ? (isM ? 0.30 : 0.22) : (isM ? 0.22 : 0.14)) || 'rgba(16,185,129,0.18)';
                 const fillCol = isCol ? 'rgba(239,68,68,0.24)' : tintedFill;
                 const strokeCol = isCol ? '#ef4444' : isM ? '#059669' : (isMultiColorTab ? shapeColor : '#16a34a');
-                shapes += `<g class="${useFree ? 'free-item-group free-shape' : ''}" data-free-idx="${idx}" data-uid="${it.uid}" style="${useFree ? 'cursor: grab; pointer-events: all;' : ''}">${it.sealPath?sealElement(it,scale,webX,webY):it.shapeId==='oval'?ovalElement(it,scale,webX,webY):`<polygon points="${pts}"`} fill="${fillCol}" stroke="${strokeCol}" stroke-width="${(isCol ? sw * 1.45 : sw * 1.15).toFixed(2)}" stroke-linejoin="round" pointer-events="all"/></g>`;
+                // Path geometry is scaled by its own transform, whereas
+                // polygons and ellipses are emitted in preview coordinates.
+                const visibleStroke=Number((isCol ? sw * 1.45 : sw * 1.15).toFixed(2));
+                const localStroke=it.sealPath?visibleStroke/scale:visibleStroke;
+                shapes += `<g class="${useFree ? 'free-item-group free-shape' : ''}" data-free-idx="${idx}" data-uid="${it.uid}" style="${useFree ? 'cursor: grab; pointer-events: all;' : ''}">${it.sealPath?sealElement(it,scale,webX,webY):it.shapeId==='oval'?ovalElement(it,scale,webX,webY):`<polygon points="${pts}"`} fill="${fillCol}" stroke="${strokeCol}" stroke-width="${localStroke}" stroke-linejoin="round" pointer-events="all"/></g>`;
                 if(idx===0 && !forExport){
                     const label=(calc.tab==='rect'&&!it.sealPath?fmt(rectState.width)+' × '+fmt(rectState.height):fmt(it.wMm)+' × '+fmt(it.hMm))+' мм';
                     dimensionMarkup=dimensionInside(poly,label,webX,webY,scale);
@@ -8239,7 +8346,7 @@ const printScaleMarkup=(()=>{
             if(isTrap) for(const k of trapezoidKeys){const input=$('flex_'+k);if(input!==document.activeElement)input.value=String((rectState.trapezoidDims??trapezoidDefaults)[k]).replace('.',',');}
             $('flexSealHint').textContent=seal?`Габарит: ${fmt(seal.w)} × ${fmt(seal.h)} мм. Длина хвостика от нижнего края овала.`:sealError;
             if(isSeal) for(const k of sealKeys){const input=$('flex_'+k);if(input!==document.activeElement)input.value=String((rectState.sealDims??sealDefaults)[k]).replace('.',',');}
-            for(const id of ['btnExportSvg','btnCopyParams','btnDownloadAutoPng','btnDownloadManualPng','chkFreeMove']) $(id).disabled=dirty||isSvg&&running||(state.tab==='rect'&&(isSeal?!seal:isTrap?!trap:!(rectState.width>0&&rectState.height>0)));
+            for(const id of ['btnExportSvg','btnCopyParams','btnDownloadPng','chkFreeMove']) $(id).disabled=dirty||isSvg&&running||(state.tab==='rect'&&(isSeal?!seal:isTrap?!trap:!(rectState.width>0&&rectState.height>0)));
             studio.querySelectorAll('[data-shape]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shape===rectState.shape)));
             studio.querySelector('[data-shape-family=triangle]').setAttribute('aria-pressed',String(rectState.shape.startsWith('triangle')));
             try {
@@ -8431,11 +8538,11 @@ const printScaleMarkup=(()=>{
             window.addEventListener('pointercancel', end);
         }
 
-        function downloadPng(mode) {
-            const mod = getActiveMod(), { autoCalc, manualCalc } = currentCalc;
-            const c = mode === 'manual' ? manualCalc : autoCalc;
-            const r = c.rows.find(x => x.id === mod.cfg.selectedCylinderId && x.countLength > 0) || c.rows.find(x => x.id === c.optimalCylinderId) || c.rows[0];
-            const inner = buildSvgMarkup(c, r, { forExport: true, useFree: mod.cfg.freeMove && mode === mod.cfg.selectedMode });
+        function downloadPng() {
+            const mod = getActiveMod(), { activeCalc:c, activeRow:r } = currentCalc;
+            if(!c||!r)return;
+            const mode=mod.cfg.selectedMode;
+            const inner = buildSvgMarkup(c, r, { forExport: true, useFree: mod.cfg.freeMove });
             const url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">${inner}</svg>`], { type: 'image/svg+xml;charset=utf-8' }));
             const img = new Image();
             img.onload = () => {
@@ -8931,8 +9038,7 @@ const printScaleMarkup=(()=>{
                 });
 
                 on('btnCopyParams', 'click', copySummary);
-                on('btnDownloadAutoPng', 'click', () => downloadPng('auto'));
-                on('btnDownloadManualPng', 'click', () => downloadPng('manual'));
+                on('btnDownloadPng', 'click', downloadPng);
                 on('btnExportSvg', 'click', exportSvg1to1);
 
                 on('btnReset', 'click', () => {

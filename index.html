@@ -213,7 +213,7 @@
 /* Slightly denser desktop controls on Full HD-sized workspaces. */
 @media (min-width: 1280px) and (max-width: 1920px) and (hover: hover) and (pointer: fine) { body { zoom: 0.95; } }
 header .brand{margin:0}
-</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.12</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
+</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.13</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -264,7 +264,7 @@ header .brand{margin:0}
                         <label for="inputHeight" class="block text-xs font-semibold text-slate-700 mb-1">Высота (мм)</label>
                         <input id="inputHeight" type="number" step="0.1" min="0" value="0" inputmode="decimal" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 focus:bg-white focus:border-emerald-500 outline-none text-base font-mono-num font-bold text-slate-900 transition">
                     </div>
-                    <div id="flexSealFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_sealW" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота верха, мм<input id="flex_sealH" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина хвостика, мм<input id="flex_sealTailW" type="text" inputmode="decimal" value="25" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Длина хвостика, мм<input id="flex_sealTailH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexSealHint"></p></div><div id="flexTrapezoidFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_trapTop" type="text" inputmode="decimal" value="50" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина низа, мм<input id="flex_trapBottom" type="text" inputmode="decimal" value="30" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота, мм<input id="flex_trapH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexTrapezoidHint"></p></div>
+                    <div id="flexSealFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_sealW" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота верха, мм<input id="flex_sealH" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина хвостика, мм<input id="flex_sealTailW" type="text" inputmode="decimal" value="25" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Длина хвостика, мм<input id="flex_sealTailH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexSealHint"></p><label class="flex gap-2 items-center text-xs font-semibold mt-1"><input id="sealValet" type="checkbox" checked> Валетом 180° (ручная поклейка)</label></div><div id="flexTrapezoidFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_trapTop" type="text" inputmode="decimal" value="50" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина низа, мм<input id="flex_trapBottom" type="text" inputmode="decimal" value="30" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота, мм<input id="flex_trapH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexTrapezoidHint"></p></div>
                 </div>
 
                 <!-- МОДУЛЬ 1B: СБОРНЫЙ ПРЯМОУГОЛЬНЫЙ НАБОР НА ОДНО КЛИШЕ + УМНАЯ КОМПОНОВКА КУЧКОЙ -->
@@ -674,7 +674,7 @@ header .brand{margin:0}
                     <div class="mount-head">
                         <div class="min-w-0">
                             <h3 class="text-xs sm:text-sm font-bold truncate">Ручная поклейка</h3>
-                            <p class="text-[10px] text-slate-200 truncate">Поворот / кучка: <span id="manualDimLabel" class="font-mono-num font-semibold">60 × 40 мм</span></p>
+                            <p class="text-[10px] text-slate-200 truncate"><span id="manualOrientationLabel">Поворот / кучка:</span> <span id="manualDimLabel" class="font-mono-num font-semibold">60 × 40 мм</span></p>
                         </div>
                         <button type="button" id="btnSelectManualOptimal" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold shrink-0 cursor-pointer">На чертёж</button>
                     </div>
@@ -4721,7 +4721,7 @@ const printScaleMarkup=(()=>{
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     orderName: state.orderName, minGap: state.minGap, globalStreams: state.globalStreams, streamGap: state.streamGap,
-                    width: rectState.width, height: rectState.height, sealDims:rectState.sealDims, trapezoidDims:rectState.trapezoidDims, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
+                    width: rectState.width, height: rectState.height, sealDims:rectState.sealDims, sealValet:rectState.sealValet!==false, trapezoidDims:rectState.trapezoidDims, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
                     comboPackShape: comboState.packShape, comboNestStrategy: comboState.nestStrategy,
                     comboShapes: comboShapes.map(s => ({ id: s.id, name: s.name, widthMm: s.widthMm, heightMm: s.heightMm, qtyInSet: s.qtyInSet, rotLock: s.rotLock || 'auto' }))
                 }));
@@ -4738,6 +4738,7 @@ const printScaleMarkup=(()=>{
                 if (isFinite(p.globalStreams)) state.globalStreams = p.globalStreams;
                 if (isFinite(p.streamGap)) state.streamGap = p.streamGap;
                 rectState.shape = 'rect'; rectState.triangleValet = true; rectState.selectedMode = 'auto';
+                if(typeof p.sealValet==='boolean')rectState.sealValet=p.sealValet;
                 if(p.sealDims&&sealKeys.every(k=>typeof p.sealDims[k]==='number'&&Number.isFinite(p.sealDims[k])))rectState.sealDims={...p.sealDims};
                 if(p.trapezoidDims&&trapezoidKeys.every(k=>typeof p.trapezoidDims[k]==='number'&&Number.isFinite(p.trapezoidDims[k])))rectState.trapezoidDims={...p.trapezoidDims};
                 if (isFinite(p.width)) rectState.width = p.width;
@@ -7166,8 +7167,39 @@ const printScaleMarkup=(()=>{
             return candidates.sort((a,b)=>b.score-a.score||a.materialWidth-b.materialWidth)[0];
         }
 
+        let lastSealPair=null;
+        function calcSealValet(g,mg,sg){
+            const {w,h,normPoly,d}=g, across=Math.max(mg,sg), st=Math.max(1,Math.round(rectState.manualStreams));
+            const matW=h*st+across*(st-1)+11;
+            const unit={shapeId:'seal',name:'Пломба',color:'#10b981',cxMm:w/2,cyMm:h/2,wMm:w,hMm:h,rotDeg:0,normPoly,sealPath:d};
+            const id=d+'|'+mg;
+            if(lastSealPair?.id!==id){
+                const a=getWorldPoly(unit), b=getWorldPoly({...unit,rotDeg:180});
+                // The sampled ellipse chords lie inside the cut. Add a bound for both
+                // arcs so the actual closed SVG contours keep the requested clearance.
+                const err=Math.max(w,h-g.th)*(1-Math.cos(Math.PI/64))+1e-5;
+                const distance=x=>Math.min(polyMinDistance(a,translatePoly(b,x,0)),polyMinDistance(b,translatePoly(a,x,0)));
+                const seam=w+mg;
+                let lo=seam/2,hi=seam;
+                for(let i=0;i<22;i++){const x=(hi+lo)/2;if(distance(x)>=mg+err)hi=x;else lo=x;}
+                lastSealPair={id,pairPitch:hi,seam,err,distance};
+            }
+            const {pairPitch,seam,err,distance}=lastSealPair;
+            const rows=CYLINDERS.map(c=>{
+                const countLength=c.rapport>=seam?1+Math.floor((c.rapport-seam)/pairPitch):0;
+                const extra=countLength?(c.rapport-seam-(countLength-1)*pairPitch)/countLength:0;
+                const pitchX=pairPitch+extra;
+                const startX=countLength?Math.max(0,(c.rapport-w-(countLength-1)*pitchX)/2):0;
+                const interval=countLength===0?null:countLength===1?c.rapport-w:
+                    Math.max(mg,Math.min(mg+extra,2*pitchX-w,Math.max(pitchX-w,distance(pitchX)-err)));
+                return {id:c.id,label:c.label,rapport:c.rapport,countLength,totalLabels:countLength*st,interval,fillPct:countLength?g.area*countLength*st/(c.rapport*matW)*100:null,pitchX,startX,useExactPitch:true};
+            });
+            const best=rows.reduce((a,b)=>b.totalLabels>a.totalLabels||b.totalLabels===a.totalLabels&&(b.interval??Infinity)<(a.interval??Infinity)?b:a);
+            return {tab:'rect',mode:'manual',sealValet:true,showFillCol:true,labelW:w,labelH:h,streams:st,streamGap:across,minGap:mg,materialWidth:matW,optimalCylinderId:best.id,rows,unit:{type:'seal',w,h,pitchX:pairPitch,setsPerUnit:1,items:[unit]}};
+        }
         function calcSeal(mode,mg,sg){
             const isTrap=rectState.shape==='trapezoid',g=isTrap?trapezoidGeometry(rectState.trapezoidDims??trapezoidDefaults):sealGeometry(rectState.sealDims??sealDefaults),auto=mode==='auto', lw=g?(auto?g.w:g.h):0,lh=g?(auto?g.h:g.w):0;
+            if(g&&!auto&&!isTrap&&rectState.sealValet!==false)return calcSealValet(g,mg,sg);
             const st=Math.max(1,Math.round(auto?rectState.autoStreams:rectState.manualStreams)), across=Math.max(sg,mg);
             const matW=lh*st+across*(st-1)+11;
             const rows=CYLINDERS.map(c=>{
@@ -7506,7 +7538,7 @@ const printScaleMarkup=(()=>{
                         // Встречная укладка «валетом» (180°):
                         // 1) если в одном модуле две копии одной формы (например, две «1»), вторая копия разворачивается на 180° «валетом»;
                         // 2) если форма в модуле одна (например, «2» или «3»), то в нечётных колонках (c % 2 === 1) она разворачивается на 180° «валетом» навстречу соседней!
-                        let valetOffset = calc.triangle && calc.triangleValet && c % 2 === 1 ? 180 : 0;
+                        let valetOffset = (calc.sealValet||calc.triangle && calc.triangleValet) && c % 2 === 1 ? 180 : 0;
                         if (!calc.triangle && calc.tab === 'combo_rect' && calc.mode === 'manual' && !unitHasMirror) {
                             if (slotCountInUnit[src.shapeId] >= 2 && shOcc % 2 === 1) {
                                 valetOffset = 180;
@@ -7520,7 +7552,7 @@ const printScaleMarkup=(()=>{
 
                         rowItems.push({
                             uid: nextUid++, setIdx: c, rowIdx: r, slotIdx, shapeId: src.shapeId, name: src.name,
-                            color: calc.triangle && valetOffset ? '#0ea5e9' : isMirrorSlot ? '#8b5cf6' : (src.color || '#10b981'),
+                            color: (calc.triangle||calc.sealValet) && valetOffset ? '#0ea5e9' : isMirrorSlot ? '#8b5cf6' : (src.color || '#10b981'),
                             cxMm: bX + src.cxMm, cyMm: bY + src.cyMm, wMm: src.wMm, hMm: src.hMm,
                             rotDeg: normAngle,
                             isFlipped: flippedFlag, sealPath:src.sealPath,
@@ -7722,6 +7754,7 @@ const printScaleMarkup=(()=>{
             $('activeBadge').classList.toggle('is-stale',dirty);
             const isSeal=rectState.shape==='seal', seal=isSeal?sealGeometry(rectState.sealDims??sealDefaults):null;
             const isTrap=rectState.shape==='trapezoid',trap=isTrap?trapezoidGeometry(rectState.trapezoidDims??trapezoidDefaults):null;
+            $('sealValet').checked=rectState.sealValet!==false;
             $('flexSealFields').hidden=!isSeal;$('flexTrapezoidFields').hidden=!isTrap;
             studio.querySelectorAll('.flex-regular-size').forEach(el=>el.hidden=isSeal||isTrap);
             $('flexTrapezoidHint').textContent=trap?`Габарит: ${fmt(trap.w)} × ${fmt(trap.h)} мм`:trapezoidError;
@@ -7747,6 +7780,7 @@ const printScaleMarkup=(()=>{
                 }
 
                 if ($('autoDimLabel')) $('autoDimLabel').textContent = autoCalc.labelW > 0 ? `${fmt(autoCalc.labelW, 1)} × ${fmt(autoCalc.labelH, 1)} мм` : '—';
+                $('manualOrientationLabel').textContent=manualCalc.sealValet?'Валетом 180°:':'Поворот / кучка:';
                 if ($('manualDimLabel')) $('manualDimLabel').textContent = manualCalc.labelW > 0 ? `${fmt(manualCalc.labelW, 1)} × ${fmt(manualCalc.labelH, 1)} мм` : '—';
                 if ($('autoMaterialWidth')) $('autoMaterialWidth').textContent = autoCalc.labelW>0&&autoCalc.labelH>0?`${fmt(autoCalc.materialWidth, 1)} мм`:'—';
                 if ($('manualMaterialWidth')) $('manualMaterialWidth').textContent = manualCalc.labelW>0&&manualCalc.labelH>0?`${fmt(manualCalc.materialWidth, 1)} мм`:'—';
@@ -8006,11 +8040,16 @@ const printScaleMarkup=(()=>{
                 if ($('autoStreams')) $('autoStreams').value = rectState.autoStreams;
                 if ($('manualStreams')) $('manualStreams').value = rectState.manualStreams;
 
-                const changeBasicShape = () => { const previousShape = rectState.shape || 'rect'; rectState.shape = $('basicShape').value; if(rectState.shape.startsWith('triangle'))lastTriangleShape=rectState.shape; if (previousShape !== rectState.shape) { rectState.selectedMode = rectState.shape.startsWith('triangle') ? 'manual' : 'auto'; if (rectState.shape.startsWith('triangle')) $('triangleValet').checked = true; } rectState.triangleValet = $('triangleValet').checked; $('triangleOptions').classList.toggle('hidden', !String(rectState.shape).startsWith('triangle')); rectState.freeMove=false; rectState.freeItems=[]; $('chkFreeMove').checked=false; rectState.selectedCylinderId=null; saveState(); updateAll(); };
+                const changeBasicShape = () => { const previousShape = rectState.shape || 'rect'; rectState.shape = $('basicShape').value; if(rectState.shape.startsWith('triangle'))lastTriangleShape=rectState.shape; if (previousShape !== rectState.shape) { rectState.selectedMode = rectState.shape.startsWith('triangle')||rectState.shape==='seal' ? 'manual' : 'auto'; if (rectState.shape.startsWith('triangle')) $('triangleValet').checked = true; } rectState.triangleValet = $('triangleValet').checked; $('triangleOptions').classList.toggle('hidden', !String(rectState.shape).startsWith('triangle')); rectState.freeMove=false; rectState.freeItems=[]; $('chkFreeMove').checked=false; rectState.selectedCylinderId=null; saveState(); updateAll(); };
                 on('basicShape','change',changeBasicShape); on('triangleValet','change',changeBasicShape);
                 on('inputOrderName', 'input', e => { state.orderName = e.target.value; saveState(); updateAll(); });
                 on('inputWidth', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.width = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
                 on('inputHeight', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.height = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
+                on('sealValet','change',e=>{
+                    rectState.sealValet=e.target.checked;rectState.selectedMode='manual';rectState.selectedCylinderId=null;
+                    rectState.freeMove=false;rectState.freeItems=[];$('chkFreeMove').checked=false;
+                    saveState();updateAll();
+                });
                 for(const k of trapezoidKeys)on('flex_'+k,'input',e=>{
                     const raw=e.target.value.trim().replace(',','.'),v=Number(raw);
                     if(raw&&!Number.isFinite(v))return;

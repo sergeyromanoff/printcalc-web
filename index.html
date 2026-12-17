@@ -727,7 +727,19 @@ body:has(.box-screen.pop-work){overflow:hidden}
  #offsetWork.box-screen .toolbar{padding:5px}
  #offsetWork.box-screen .status{max-height:10dvh}
 }
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.26</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+
+@container (min-width:500px) and (max-width:555px){
+ #flex-studio .flex-cylinders table{font-size:11px}
+ #flex-studio .flex-cylinders :is(th,td){padding-inline:1px}
+}
+#flex-studio .mount-head .mount-output{font-size:12px;color:var(--mount-title-fg);white-space:nowrap}
+#flex-studio .mount-output strong{font-weight:800;font-variant-numeric:tabular-nums}
+#flex-studio .flex-cylinders .flex-cylinder-id{font-weight:800}
+#flex-studio .flex-cylinders td.flex-count-length{font-weight:450}
+#flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
+
+
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.27</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -1152,7 +1164,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
                     <div class="mount-head">
                         <div class="min-w-0">
                             <h3 class="text-xs sm:text-sm font-bold truncate">Автопоклейка</h3>
-                            <p class="text-[10px] text-emerald-100 truncate"><span id="autoOrientationLabel">Прямая 0°:</span> <span id="autoDimLabel" class="font-mono-num font-semibold">40 × 60 мм</span></p>
+                            <p class="mount-output">На оборот: <strong id="autoMountCount">—</strong></p>
                         </div>
                     </div>
                     <div class="mount-parameters">
@@ -1165,8 +1177,8 @@ body:has(.box-screen.pop-work){overflow:hidden}
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
                                     <th class="py-1.5 px-2 font-bold">Цил.</th>
                                     <th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Длина</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Всего</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-center flex-count-length" scope="col" title="Количество в одном ручье вдоль раппорта">В длину</th>
+
                                     <th id="autoCol5Head" class="py-1.5 px-1.5 font-bold text-right">Интервал</th>
                                     <th id="autoColFillHead" class="hidden py-1.5 px-2 font-bold text-right">Зап.%</th>
                                 </tr>
@@ -1181,7 +1193,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
                     <div class="mount-head">
                         <div class="min-w-0">
                             <h3 class="text-xs sm:text-sm font-bold truncate">Ручная поклейка</h3>
-                            <p class="text-[10px] text-slate-200 truncate"><span id="manualOrientationLabel">Поворот / кучка:</span> <span id="manualDimLabel" class="font-mono-num font-semibold">60 × 40 мм</span></p>
+                            <p class="mount-output">На оборот: <strong id="manualMountCount">—</strong></p>
                         </div>
                     </div>
                     <div class="mount-parameters">
@@ -1194,8 +1206,8 @@ body:has(.box-screen.pop-work){overflow:hidden}
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
                                     <th class="py-1.5 px-2 font-bold">Цил.</th>
                                     <th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Длина</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Всего</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-center flex-count-length" scope="col" title="Количество в одном ручье вдоль раппорта">В длину</th>
+
                                     <th id="manualCol5Head" class="py-1.5 px-1.5 font-bold text-right">Интервал</th>
                                     <th id="manualColFillHead" class="hidden py-1.5 px-2 font-bold text-right">Зап.%</th>
                                 </tr>
@@ -3317,9 +3329,9 @@ function model(g,pct=100){
 function dimensionOverlay(g,screen,view,percent,{lineColor='#505f76',textColor='#172537'}={}){
  const numeric=v=>fmt(v).toString().replace('.',',');
  const definitions=[
-   {axis:0,label:'Ширина',short:'Ш',value:g.W},
-   {axis:2,label:'Глубина',short:'Г',value:g.L},
-   {axis:1,label:'Высота',short:'В',value:g.H}
+   {axis:0,label:'Ширина',value:g.W},
+   {axis:2,label:'Глубина',value:g.L},
+   {axis:1,label:'Высота',value:g.H}
  ];
  const color=x=>/^#[\da-f]{3}(?:[\da-f]{3})?$/i.test(x);
  if(![lineColor,textColor].every(color))throw Error('Некорректные цвета размера.');
@@ -3366,7 +3378,7 @@ function dimensionOverlay(g,screen,view,percent,{lineColor='#505f76',textColor='
      choices.push({a,b,nx,ny,dx,dy,mid,angle,score:out+side*span});
    }
    choices.sort((a,b)=>b.score-a.score);
-   const text=dim.short+' '+numeric(dim.value)+' мм';
+   const text=numeric(dim.value)+' мм';
    let accepted;
    for(const d of choices){
      for(const scale of [1.35,2.05,2.75]){
@@ -8968,10 +8980,10 @@ const printScaleMarkup=(()=>{
                 const fillCell = showFill
                     ? `<td class="py-1.5 px-2 font-mono-num text-right whitespace-nowrap"><span class="${fillBadgeCls}">${fillText}</span></td>`
                     : '';
-                tr.innerHTML = `<td class="py-1.5 px-2 font-mono-num font-bold whitespace-nowrap">${r.id}${opt ? `<span role="img" aria-label="Рекомендуемый цилиндр" class="inline-block w-2 h-2 rounded-full ${sel ? 'bg-emerald-400' : 'bg-emerald-600'} ml-1"></span>` : ''}</td>
+                tr.innerHTML = `<td class="py-1.5 px-2 font-mono-num whitespace-nowrap flex-cylinder-id">${r.id}${opt ? `<span role="img" aria-label="Рекомендуемый цилиндр" class="inline-block w-2 h-2 rounded-full ${sel ? 'bg-emerald-400' : 'bg-emerald-600'} ml-1"></span>` : ''}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-right ${sel ? 'text-slate-300' : 'text-slate-500'}">${fmt(r.rapport, 3)}</td>
-                    <td class="py-1.5 px-1.5 font-mono-num text-center font-bold">${r.countLength}</td>
-                    <td class="py-1.5 px-1.5 font-mono-num text-center font-bold ${sel ? 'text-amber-300' : 'text-slate-800'}">${r.totalLabels}</td>
+                    <td class="py-1.5 px-1.5 font-mono-num text-center flex-count-length">${r.countLength}</td>
+
                     <td class="py-1.5 px-1.5 font-mono-num text-right font-bold">${col5}</td>
                     ${fillCell}`;
                 tb.appendChild(tr);
@@ -9021,10 +9033,6 @@ const printScaleMarkup=(()=>{
                     $('footerOptimalLegend').textContent='Метка ● — большее заполнение; при равенстве — меньший интервал.';
                 }
 
-                if ($('autoDimLabel')) $('autoDimLabel').textContent = autoCalc.labelW > 0 ? `${fmt(autoCalc.labelW, 1)} × ${fmt(autoCalc.labelH, 1)} мм` : '—';
-                if($('autoOrientationLabel'))$('autoOrientationLabel').textContent=(isSeal||isTrap)&&angle===90?'Боком 90°:':'Прямая 0°:';
-                $('manualOrientationLabel').textContent=manualCalc.sealValet?(manualCalc.valetAcross?'Боком, валетом по ручьям:':angle===90?'Боком, валетом:':'Валетом 180°:'):(isSeal||isTrap)?(angle===90?'Боком 90°:':'Ровно 0°:'):'Поворот / кучка:';
-                if ($('manualDimLabel')) $('manualDimLabel').textContent = manualCalc.labelW > 0 ? `${fmt(manualCalc.labelW, 1)} × ${fmt(manualCalc.labelH, 1)} мм` : '—';
                 if ($('autoMaterialWidth')) $('autoMaterialWidth').textContent = autoCalc.labelW>0&&autoCalc.labelH>0?`${fmt(autoCalc.materialWidth, 1)} мм`:'—';
                 if ($('manualMaterialWidth')) $('manualMaterialWidth').textContent = manualCalc.labelW>0&&manualCalc.labelH>0?`${fmt(manualCalc.materialWidth, 1)} мм`:'—';
                 if ($('autoStreams')) $('autoStreams').value = mod.cfg.autoStreams;
@@ -9046,6 +9054,13 @@ const printScaleMarkup=(()=>{
                     }
                 }
 
+                for(const calc of [autoCalc,manualCalc]){
+                    const id=calc.mode===mod.cfg.selectedMode?mod.cfg.selectedCylinderId:calc.optimalCylinderId;
+                    const row=calc.rows.find(r=>r.id===id);
+                    const count=$(`${calc.mode}MountCount`);
+                    count.textContent=row?`${fmt(row.totalLabels,0)} шт.`:'—';
+                    count.parentElement.title=row?`${row.id} · ${calc.mode===mod.cfg.selectedMode?'выбранный':'рекомендуемый'} цилиндр`:'Нет подходящего цилиндра';
+                }
                 renderModeTable(autoCalc, 'autoTableBody');
                 renderModeTable(manualCalc, 'manualTableBody');
 

@@ -191,7 +191,7 @@
 #flex-studio .flex-main-shapes{grid-template-columns:repeat(2,minmax(0,1fr))}
 #flex-studio .flex-triangle-types{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:7px}
 #flex-studio .seal-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#flex-studio #flexSealFields[hidden],#flex-studio .flex-regular-size[hidden]{display:none!important}
+#flex-studio #flexSealFields[hidden],#flex-studio #flexTrapezoidFields[hidden],#flex-studio .flex-regular-size[hidden]{display:none!important}
 #flex-studio .flex-main-shapes button{padding-inline:2px;font-size:12px;overflow-wrap:normal}
 @media(max-width:360px){#flex-studio .flex-main-shapes button{font-size:11px}}
 
@@ -213,7 +213,7 @@
 /* Slightly denser desktop controls on Full HD-sized workspaces. */
 @media (min-width: 1280px) and (max-width: 1920px) and (hover: hover) and (pointer: fine) { body { zoom: 0.95; } }
 header .brand{margin:0}
-</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.11</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
+</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.12</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -240,11 +240,11 @@ header .brand{margin:0}
                 <div id="panelRect" class="grid grid-cols-2 gap-3">
                     <div class="col-span-2">
                         <span class="shape-control-label" id="flexShapeGroupLabel">Фигура</span>
-                        <select id="basicShape" aria-label="Фигура" hidden><option value="rect">Прямоугольник</option><option value="oval">Овал</option><option value="triangle">Треугольник (равнобедренный)</option><option value="triangle_right">Треугольник (прямоугольный)</option><option value="seal">Пломба</option></select>
+                        <select id="basicShape" aria-label="Фигура" hidden><option value="rect">Прямоугольник</option><option value="oval">Овал</option><option value="triangle">Треугольник (равнобедренный)</option><option value="triangle_right">Треугольник (прямоугольный)</option><option value="seal">Пломба</option><option value="trapezoid">Трапеция</option></select>
                         <div class="flex-main-shapes" role="group" aria-labelledby="flexShapeGroupLabel">
                             <button type="button" data-shape="rect">Прямоугольник</button>
                             <button type="button" data-shape="oval">Овал</button>
-                            <button type="button" data-shape-family="triangle">Треугольник</button><button type="button" data-shape="seal">Пломба</button>
+                            <button type="button" data-shape-family="triangle">Треугольник</button><button type="button" data-shape="seal">Пломба</button><button type="button" data-shape="trapezoid">Трапеция</button>
                         </div>
                     </div>
                     <div id="triangleOptions" class="col-span-2 hidden">
@@ -264,7 +264,7 @@ header .brand{margin:0}
                         <label for="inputHeight" class="block text-xs font-semibold text-slate-700 mb-1">Высота (мм)</label>
                         <input id="inputHeight" type="number" step="0.1" min="0" value="0" inputmode="decimal" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 focus:bg-white focus:border-emerald-500 outline-none text-base font-mono-num font-bold text-slate-900 transition">
                     </div>
-                    <div id="flexSealFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_sealW" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота верха, мм<input id="flex_sealH" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина хвостика, мм<input id="flex_sealTailW" type="text" inputmode="decimal" value="25" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Длина хвостика, мм<input id="flex_sealTailH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexSealHint"></p></div>
+                    <div id="flexSealFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_sealW" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота верха, мм<input id="flex_sealH" type="text" inputmode="decimal" value="40" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина хвостика, мм<input id="flex_sealTailW" type="text" inputmode="decimal" value="25" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Длина хвостика, мм<input id="flex_sealTailH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexSealHint"></p></div><div id="flexTrapezoidFields" class="col-span-2" hidden><div class="seal-field-grid"><label class="block text-xs font-semibold text-slate-700">Ширина верха, мм<input id="flex_trapTop" type="text" inputmode="decimal" value="50" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Ширина низа, мм<input id="flex_trapBottom" type="text" inputmode="decimal" value="30" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label><label class="block text-xs font-semibold text-slate-700">Высота, мм<input id="flex_trapH" type="text" inputmode="decimal" value="75" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 font-bold text-slate-900"></label></div><p class="text-[11px] text-slate-500 mt-1" id="flexTrapezoidHint"></p></div>
                 </div>
 
                 <!-- МОДУЛЬ 1B: СБОРНЫЙ ПРЯМОУГОЛЬНЫЙ НАБОР НА ОДНО КЛИШЕ + УМНАЯ КОМПОНОВКА КУЧКОЙ -->
@@ -1712,8 +1712,9 @@ function partDefinition(g){
  if(g)return {w:g.totalW,h:g.totalH,body:boxArt(g)};
  if(S.shape==='svg')return S.svg;
  if(S.shape==='photo')return null;
- if(S.shape==='seal'){
-  const q=sealGeometry(S);if(!q)throw Error(sealError);
+ if(S.shape==='seal'||S.shape==='trapezoid'){
+  const q=S.shape==='seal'?sealGeometry(S):trapezoidGeometry(S);
+  if(!q)throw Error(S.shape==='seal'?sealError:trapezoidError);
   return {w:q.w,h:q.h,body:path(q.d),sealPath:q.d,area:q.area};
  }
  if(S.shape==='poly'&&(!Number.isInteger(S.polySides)||S.polySides<3||S.polySides>24))throw Error('Для многоугольника укажи целое число углов от 3 до 24.');
@@ -3942,6 +3943,16 @@ const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const nums=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const sealDefaults=Object.freeze({sealW:40,sealH:40,sealTailW:25,sealTailH:75});
 const sealKeys=Object.keys(sealDefaults);
+const trapezoidDefaults=Object.freeze({trapTop:50,trapBottom:30,trapH:75});
+const trapezoidKeys=Object.keys(trapezoidDefaults);
+const trapezoidError='Укажи ширину верха, ширину низа и высоту от 1 до 10 000 мм.';
+function trapezoidGeometry({trapTop:top,trapBottom:bottom,trapH:h}){
+ if(![top,bottom,h].every(x=>Number.isFinite(x)&&x>=1&&x<=10000))return null;
+ const w=Math.max(top,bottom), a=(w-top)/2,b=(w-bottom)/2;
+ const pts=[[a,0],[w-a,0],[w-b,h],[b,h]];
+ const d=pts.map(([x,y],i)=>`${i?'L':'M'} ${x} ${y}`).join(' ')+' Z';
+ return {w,h,d,area:(top+bottom)*h/2,top,bottom,normPoly:pts.map(([x,y])=>({x:x/w-.5,y:y/h-.5}))};
+}
 function sealGeometry({sealW:w,sealH:h,sealTailW:tw,sealTailH:th}){
  if(![w,h,tw,th].every(n=>Number.isFinite(n)&&n>=1&&n<=10000))return null;
  if(tw>w)return null;
@@ -3962,7 +3973,7 @@ const fmt=x=>nums.format(x);
 const flexC=[[72,228.600],[78,247.650],[87,276.225],[94,298.450],[101,320.675],[108,342.900],[114,361.950]];
 const capN=1600;
 const S={mode:'offset',kind:'label',offsetSection:'figures',figureShape:'rect',view:'sheet',zoom:1,dimensions:true,foldPercent:100,foldAzimuth:.62,foldElevation:.45,splitX2:false,splitX3:false,splitX4:false,splitSide2:'right',splitSide3:'right',splitSide4:'right',splitLayout:'sets',splitPartIndex:0,a55AutoFormula:true,a55ShowLetters:false,boxAutoSheet:false,boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,boxGlueW:15,boxTuckH:15,boxGlueNotches:true,boxBottomSwapped:false,sw:500,sh:700,ml:10,mr:10,mt:10,mb:10,gap:3,run:10000,setup:0,photoContrast:'dark',photoPackMode:'kit',photoThreshold:128,photoSeparation:0,photoEpsilon:10,photoSmooth:false,photoAngle:'90',photoBounds:false,photoIndex:0,rot:'auto',layoutMode:'auto',polySides:6,shape:'rect',lw:80,lh:56,svg:null,svgError:'',fw:50,fh:30,fg:3,lanes:3,lg:2,z:78,fShape:'rect'};
-Object.assign(S,BoxA55.values,sealDefaults);
+Object.assign(S,BoxA55.values,sealDefaults,trapezoidDefaults);
 const line=(x1,y1,x2,y2,more='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${more}/>`;
 const path=d=>`<path d="${d}"/>`;
 const rect=(w,h)=>`<rect width="${w}" height="${h}"/>`;
@@ -4020,8 +4031,8 @@ function setupPanel(reopen=false){
   const box=choices('boxType','Конструкция',boxes)+row(field('boxW','Ширина'),field('boxL','Глубина'),field('boxH','Высота'))+field('run','Тираж, шт.')+check('boxAutoSheet','Автораскладка на листе')+
   `<details><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split+
   (S.boxAutoSheet?'':btn('forward','Разложить на листе →','primary full'));
-  const labels=choices('shape','Форма',[...shapes,['poly','Многоугольник'],['seal','Пломба']]).replace('choice-row','choice-row offset-shape-grid')+triangleType('shape')+
-  (S.shape==='seal'?row(field('sealW','Ширина верха'),field('sealH','Высота верха'))+row(field('sealTailW','Ширина хвостика'),field('sealTailH','Длина хвостика'))+'<p class="hint">Длина хвостика считается от нижнего края овала.</p>'+field('run','Тираж, шт.'):S.shape==='circle'?row(field('lw','Диаметр'),field('run','Тираж, шт.')):row(field('lw','Ширина'),field('lh','Высота'),field('run','Тираж, шт.'))+(S.shape==='poly'?field('polySides','Углов (3–24)'):''));
+  const labels=choices('shape','Форма',[...shapes,['poly','Многоугольник'],['seal','Пломба'],['trapezoid','Трапеция']]).replace('choice-row','choice-row offset-shape-grid')+triangleType('shape')+
+  (S.shape==='trapezoid'?row(field('trapTop','Ширина верха'),field('trapBottom','Ширина низа'))+row(field('trapH','Высота'),field('run','Тираж, шт.')):S.shape==='seal'?row(field('sealW','Ширина верха'),field('sealH','Высота верха'))+row(field('sealTailW','Ширина хвостика'),field('sealTailH','Длина хвостика'))+'<p class="hint">Длина хвостика считается от нижнего края овала.</p>'+field('run','Тираж, шт.'):S.shape==='circle'?row(field('lw','Диаметр'),field('run','Тираж, шт.')):row(field('lw','Ширина'),field('lh','Высота'),field('run','Тираж, шт.'))+(S.shape==='poly'?field('polySides','Углов (3–24)'):''));
   const ownSvg='<label class="field">Файл SVG<input id="pickSvg" type="file" accept=".svg,image/svg+xml"></label><p class="hint" id="importInfo"></p>'+field('run','Тираж, шт.');
   const section= S.offsetSection==='boxes'?box:S.offsetSection==='svg'?ownSvg:S.offsetSection==='photo'?photoControls()+field('run','Тираж, шт.'):labels;
   const quickGap=field('gap','Зазор, мм')+'<div class="gap-quick" role="group" aria-label="Быстрый выбор зазора, мм">'+Array.from({length:6},(_,n)=>`<button type="button" data-offset-gap="${n}" aria-label="Зазор ${n} мм" aria-pressed="${S.gap===n}">${n}</button>`).join('')+'</div>';
@@ -4099,6 +4110,7 @@ function ovalRows(W,H,w,h,gap,rotation,mode){
  return best;
 }
 function offsetBase(W,H,w,h,cfg){
+ if(cfg.kind==='label'&&cfg.shape==='trapezoid'&&cfg.rot==='auto'&&cfg.layoutMode==='auto')return trapezoidRows(W,H,w,h,cfg.gap,cfg.trapTop,cfg.trapBottom);
  if(cfg.kind==='label'&&['triangle','triangle_right'].includes(cfg.shape))return triangleRows(W,H,w,h,cfg.gap,cfg.rot,cfg.shape==='triangle_right'?0:w/2);
  if(cfg.kind==='label'&&(['oval','circle'].includes(cfg.shape)||cfg.layoutMode==='rows'))return ovalRows(W,H,w,h,cfg.gap,cfg.rot,['oval','circle'].includes(cfg.shape)?cfg.layoutMode:'rows');
  return pack(W,H,w,h,cfg.gap,cfg.rot);
@@ -4106,6 +4118,27 @@ function offsetBase(W,H,w,h,cfg){
 // Regular paired rows: adjacent sloping edges are parallel. Moving the
 // inverted twin horizontally by gap / cos(slope) leaves the requested
 // normal separation. Rotation is applied to the whole row system.
+function trapezoidRows(W,H,w,h,gap,top,bottom){
+ let best=pack(W,H,w,h,gap,'auto');
+ if(top===bottom)return best;
+ // Opposed sides are parallel. Use their perpendicular distance, not their horizontal gap.
+ const pitch=(top+bottom)/2+gap*Math.hypot(1,(top-bottom)/(2*h));
+ if(!(pitch<w+gap))return best;
+ for(const turn of [false,true]){
+  const X=turn?H:W,Y=turn?W:H;
+  if(X<w||Y<h)continue;
+  const cols=1+Math.floor((X-w+1e-8)/pitch),rows=count(Y,h,gap),n=cols*rows;
+  if(n<=best.n)continue;
+  if(n>capN){best={n,items:null,alternating:true};continue;}
+  const items=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const x=i*pitch,y=j*(h+gap);
+    items.push(turn?{x:W-y-h,y:x,t:i%2?270:90}:{x,y,t:i%2?180:0});
+  }
+  best={n,items,alternating:true};
+ }
+ return best;
+}
 function triangleRows(W,H,w,h,gap,rot,apex=w/2){
  const baseline=pack(W,H,w,h,gap,rot);
  if(rot!=='auto')return baseline;
@@ -4240,7 +4273,7 @@ function draw(){
     }
     if(S.view==='die'||d.whole.mode==='separate')$('views').insertAdjacentHTML('beforeend',parts.map((_,idx)=>`<button data-part="${idx}" aria-pressed="${idx===S.splitPartIndex}">Часть ${idx+1}</button>`).join(''));
   }else{
-    const regularTriangle=!g&&['triangle','triangle_right'].includes(S.shape);
+    const regularTriangle=!g&&['triangle','triangle_right','trapezoid'].includes(S.shape);
     const {base,param,found,useDense,q}=sheetLayouts.get(S.sw,S.sh);
     const {w:a,h:b}=part;
     const key=param?.key;
@@ -4688,7 +4721,7 @@ const printScaleMarkup=(()=>{
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     orderName: state.orderName, minGap: state.minGap, globalStreams: state.globalStreams, streamGap: state.streamGap,
-                    width: rectState.width, height: rectState.height, sealDims:rectState.sealDims, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
+                    width: rectState.width, height: rectState.height, sealDims:rectState.sealDims, trapezoidDims:rectState.trapezoidDims, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
                     comboPackShape: comboState.packShape, comboNestStrategy: comboState.nestStrategy,
                     comboShapes: comboShapes.map(s => ({ id: s.id, name: s.name, widthMm: s.widthMm, heightMm: s.heightMm, qtyInSet: s.qtyInSet, rotLock: s.rotLock || 'auto' }))
                 }));
@@ -4706,6 +4739,7 @@ const printScaleMarkup=(()=>{
                 if (isFinite(p.streamGap)) state.streamGap = p.streamGap;
                 rectState.shape = 'rect'; rectState.triangleValet = true; rectState.selectedMode = 'auto';
                 if(p.sealDims&&sealKeys.every(k=>typeof p.sealDims[k]==='number'&&Number.isFinite(p.sealDims[k])))rectState.sealDims={...p.sealDims};
+                if(p.trapezoidDims&&trapezoidKeys.every(k=>typeof p.trapezoidDims[k]==='number'&&Number.isFinite(p.trapezoidDims[k])))rectState.trapezoidDims={...p.trapezoidDims};
                 if (isFinite(p.width)) rectState.width = p.width;
                 if (isFinite(p.height)) rectState.height = p.height;
                 if (isFinite(p.autoStreams)) rectState.autoStreams = p.autoStreams;
@@ -7133,7 +7167,7 @@ const printScaleMarkup=(()=>{
         }
 
         function calcSeal(mode,mg,sg){
-            const g=sealGeometry(rectState.sealDims??sealDefaults),auto=mode==='auto', lw=g?(auto?g.w:g.h):0,lh=g?(auto?g.h:g.w):0;
+            const isTrap=rectState.shape==='trapezoid',g=isTrap?trapezoidGeometry(rectState.trapezoidDims??trapezoidDefaults):sealGeometry(rectState.sealDims??sealDefaults),auto=mode==='auto', lw=g?(auto?g.w:g.h):0,lh=g?(auto?g.h:g.w):0;
             const st=Math.max(1,Math.round(auto?rectState.autoStreams:rectState.manualStreams)), across=Math.max(sg,mg);
             const matW=lh*st+across*(st-1)+11;
             const rows=CYLINDERS.map(c=>{
@@ -7141,7 +7175,7 @@ const printScaleMarkup=(()=>{
                 return {id:c.id,label:c.label,rapport:c.rapport,countLength:d.countLen,totalLabels:d.countLen*st,interval:d.realInterval,fillPct:g&&d.countLen?g.area*d.countLen*st/(c.rapport*matW)*100:null,pitchX:d.evenPitchX,startX:d.startX,useExactPitch:true};
             });
             const best=rows.reduce((a,b)=>b.totalLabels>a.totalLabels||b.totalLabels===a.totalLabels&&(b.interval??Infinity)<(a.interval??Infinity)?b:a);
-            const items=g?[{shapeId:'seal',name:'Пломба',color:'#10b981',cxMm:lw/2,cyMm:lh/2,wMm:g.w,hMm:g.h,rotDeg:auto?0:90,normPoly:g.normPoly,sealPath:g.d}]:[];
+            const items=g?[{shapeId:isTrap?'trapezoid':'seal',name:isTrap?'Трапеция':'Пломба',color:'#10b981',cxMm:lw/2,cyMm:lh/2,wMm:g.w,hMm:g.h,rotDeg:auto?0:90,normPoly:g.normPoly,sealPath:g.d}]:[];
             return {tab:'rect',mode,showFillCol:true,labelW:lw,labelH:lh,streams:st,streamGap:across,minGap:mg,materialWidth:matW,optimalCylinderId:best.id,rows,unit:{type:g?'seal':'empty',w:lw,h:lh,pitchX:lw+mg,setsPerUnit:1,items}};
         }
         function calcRectangle(rectState,mode,mg,sg){
@@ -7338,7 +7372,7 @@ const printScaleMarkup=(()=>{
             const isAuto = mode === 'auto', mg = Math.max(0, state.minGap), sg = Math.max(0, state.streamGap);
 
             if (tabKey === 'rect') {
-                if (rectState.shape==='seal') return calcSeal(mode,mg,sg);
+                if (rectState.shape==='seal'||rectState.shape==='trapezoid') return calcSeal(mode,mg,sg);
                 if (String(rectState.shape).startsWith('triangle')) return calcTriangle(rectState, mode, mg, sg);
                 return calcRectangle(rectState,mode,mg,sg);
             }
@@ -7687,11 +7721,14 @@ const printScaleMarkup=(()=>{
             $('btnRunSvgDeepNest').disabled=!running&&!getActiveSvgShapes().length;
             $('activeBadge').classList.toggle('is-stale',dirty);
             const isSeal=rectState.shape==='seal', seal=isSeal?sealGeometry(rectState.sealDims??sealDefaults):null;
-            $('flexSealFields').hidden=!isSeal;
-            studio.querySelectorAll('.flex-regular-size').forEach(el=>el.hidden=isSeal);
+            const isTrap=rectState.shape==='trapezoid',trap=isTrap?trapezoidGeometry(rectState.trapezoidDims??trapezoidDefaults):null;
+            $('flexSealFields').hidden=!isSeal;$('flexTrapezoidFields').hidden=!isTrap;
+            studio.querySelectorAll('.flex-regular-size').forEach(el=>el.hidden=isSeal||isTrap);
+            $('flexTrapezoidHint').textContent=trap?`Габарит: ${fmt(trap.w)} × ${fmt(trap.h)} мм`:trapezoidError;
+            if(isTrap) for(const k of trapezoidKeys){const input=$('flex_'+k);if(input!==document.activeElement)input.value=String((rectState.trapezoidDims??trapezoidDefaults)[k]).replace('.',',');}
             $('flexSealHint').textContent=seal?`Габарит: ${fmt(seal.w)} × ${fmt(seal.h)} мм. Длина хвостика от нижнего края овала.`:sealError;
             if(isSeal) for(const k of sealKeys){const input=$('flex_'+k);if(input!==document.activeElement)input.value=String((rectState.sealDims??sealDefaults)[k]).replace('.',',');}
-            for(const id of ['btnExportSvg','btnCopyParams','btnDownloadAutoPng','btnDownloadManualPng','chkFreeMove']) $(id).disabled=dirty||isSvg&&running||(state.tab==='rect'&&(isSeal?!seal:!(rectState.width>0&&rectState.height>0)));
+            for(const id of ['btnExportSvg','btnCopyParams','btnDownloadAutoPng','btnDownloadManualPng','chkFreeMove']) $(id).disabled=dirty||isSvg&&running||(state.tab==='rect'&&(isSeal?!seal:isTrap?!trap:!(rectState.width>0&&rectState.height>0)));
             studio.querySelectorAll('[data-shape]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shape===rectState.shape)));
             studio.querySelector('[data-shape-family=triangle]').setAttribute('aria-pressed',String(rectState.shape.startsWith('triangle')));
             try {
@@ -7974,6 +8011,14 @@ const printScaleMarkup=(()=>{
                 on('inputOrderName', 'input', e => { state.orderName = e.target.value; saveState(); updateAll(); });
                 on('inputWidth', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.width = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
                 on('inputHeight', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.height = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
+                for(const k of trapezoidKeys)on('flex_'+k,'input',e=>{
+                    const raw=e.target.value.trim().replace(',','.'),v=Number(raw);
+                    if(raw&&!Number.isFinite(v))return;
+                    rectState.trapezoidDims??={...trapezoidDefaults};
+                    rectState.trapezoidDims[k]=v;rectState.selectedCylinderId=null;
+                    rectState.freeMove=false;rectState.freeItems=[];$('chkFreeMove').checked=false;
+                    saveState();updateAll();
+                });
                 for(const k of sealKeys)on('flex_'+k,'input',e=>{
                     const raw=e.target.value.trim().replace(',','.'),v=Number(raw);
                     if(raw&& !Number.isFinite(v))return;

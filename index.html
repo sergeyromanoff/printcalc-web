@@ -213,7 +213,7 @@
 /* Slightly denser desktop controls on Full HD-sized workspaces. */
 @media (min-width: 1280px) and (max-width: 1920px) and (hover: hover) and (pointer: fine) { body { zoom: 0.95; } }
 header .brand{margin:0}
-</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.13</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
+</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.14</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -4190,6 +4190,43 @@ function preview(w,h,content,margin=.055){
 let output={}, pendingNest=null, nestRequest=null, stopNest=null, svgImportGeneration=0;
 const nestStates=new Map();
 const contourKey=(W,H,w,h,gap,angles,shapePath,shapeVector)=>JSON.stringify([W,H,w,h,gap,angles,shapePath,shapeVector]);
+const autoBoxContourJobs=new Map();
+function canAutoBoxContour(q){
+ if(!q?.param||q.found)return false;
+ const {W,H,w,h,angles,gap,baseline}=q.param.params;
+ return baseline<180&&Math.ceil(gap+1.55)+1<=150&&angles.some(t=>t%180?h<=W&&w<=H:w<=W&&h<=H);
+}
+function syncAutoBoxContours(desired){
+ const next=new Map(desired.map(p=>[p.key,p]));
+ for(const [key,job] of autoBoxContourJobs)if(!next.has(key)){job.cancel();autoBoxContourJobs.delete(key);}
+ for(const [key,p] of next){
+  if(autoBoxContourJobs.has(key)||nestStates.has(key)||pendingNest===key)continue;
+  let worker,url,timeout,finished=false;
+  const start=setTimeout(()=>{
+   try{
+    url=URL.createObjectURL(new Blob(['('+contourWorker.toString()+')()'],{type:'text/javascript'}));
+    worker=new Worker(url);worker.onmessage=e=>finish(e.data);
+    worker.onerror=()=>finish({message:'Поиск по контуру недоступен. Оставлена раскладка по габаритам.'});
+    timeout=setTimeout(()=>finish({message:'Лимит времени. Оставлена раскладка по габаритам.'}),6500);
+    worker.postMessage(p.params);
+   }catch{finish({message:'Поиск по контуру недоступен. Оставлена раскладка по габаритам.'});}
+  },200);
+  function cancel(){
+   if(finished)return false;
+   finished=true;clearTimeout(start);clearTimeout(timeout);worker?.terminate();if(url)URL.revokeObjectURL(url);
+   return true;
+  }
+  function finish(res){
+   if(!cancel())return;
+   autoBoxContourJobs.delete(key);
+   const prev=nestStates.get(key);
+   if(!prev||(res.items?.length||0)>=(prev.items?.length||0))nestStates.set(key,res);
+   if(nestStates.size>16)nestStates.delete(nestStates.keys().next().value);
+   draw();
+  }
+  autoBoxContourJobs.set(key,{cancel});
+ }
+}
 const transformItem=(x,y,t,w,h)=>`translate(${x+(t===90?h:t===180?w:0)} ${y+(t===180?h:t===270?w:0)})${t?' rotate('+t+')':''}`;
 function searchContours(){
  if(!nestRequest||pendingNest===nestRequest.key)return;
@@ -4215,7 +4252,7 @@ const setMetrics=(...items)=>$('metrics').innerHTML=items.map(([a,b])=>`<div cla
 function draw(){
  document.body.dataset.view=S.mode==="flexo"?"roll":S.view;
  clearPricing();$('canvas').classList.toggle('pricing-canvas',S.mode==='offset'&&S.view==='price');
- output={};nestRequest=null;const flex=S.mode==='flexo';
+ output={};nestRequest=null;let autoBoxPlans=[];const flex=S.mode==='flexo';
  clearSheetSummary();updateGapButtons();
  const box=S.kind==='box';
  document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('on',b.dataset.mode===S.mode);b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode))});
@@ -4237,6 +4274,16 @@ function draw(){
     for(const key of BoxA55.derived){const el=$(key);if(el&&g.guides[key])el.value=String(g.guides[key].v).replace('.',',');}
   }
   const sheetLayouts=calculateSheetSummary(g,parts,part);
+  if(g&&!parts.length&&['sheet','price'].includes(S.view)){
+   for(const [sw,sh] of [[350,500],[500,700],...(S.sw===700&&S.sh===1000?[[700,1000]]:[])]){
+    const q=sheetLayouts.get(sw,sh);
+    if(canAutoBoxContour(q)){
+     autoBoxPlans.push(q.param);
+     const countEl=document.querySelector(`[data-sheet-count="${sw}×${sh}"]`);
+     if(countEl)countEl.title='Предварительно по габаритам. Проверяю плотнее по контуру.';
+    }
+   }
+  }
   if(!box&&S.shape==='photo'){
     if(S.view==='price')mountPricing(sheetLayouts.capacities,0);
     else displayOffsetPhoto();
@@ -4277,17 +4324,19 @@ function draw(){
     const {base,param,found,useDense,q}=sheetLayouts.get(S.sw,S.sh);
     const {w:a,h:b}=part;
     const key=param?.key;
-    if(param)nestRequest=param;
+    const boxContourPending=!!g&&autoBoxPlans.some(x=>x.key===key);
+    if(param&&!g)nestRequest=param;
     const body=q.items?.map(({x,y,t})=>`<g transform="${transformItem(x+S.ml,y+S.mt,t,a,b)}">${part.body}</g>`).join('');
-    if(q.n&&q.items)output.sheet=svgFile(S.sw,S.sh,body);
+    if(q.n&&q.items&&!boxContourPending)output.sheet=svgFile(S.sw,S.sh,body);
     if(S.sw===700&&S.sh===1000)output.sheet=null;
     if(S.view==='sheet'){
        const clean=q.n?Math.ceil(S.run/q.n):0;
        const boxesArea=q.n*part.w*part.h/(W*H)*100;
        preview(S.sw,S.sh,`<rect x="${S.ml}" y="${S.mt}" width="${W}" height="${H}" stroke="#80a9a6" stroke-dasharray="4 3"/>${body||''}`);
        setMetrics(['На листе',q.n+' шт.'],['Чистый расход',q.n?fmt(clean)+' л.':'нет раскладки'],['С приладкой',q.n?fmt(clean+S.setup)+' л.':'нет раскладки']);
-       if(pendingNest===key&&key)$('status').textContent='Подбираю более плотную раскладку…';
+       if(boxContourPending||pendingNest===key&&key)$('status').textContent='Подбираю более плотную раскладку по контуру…';
        else if(useDense)$('status').textContent=`По контурам · ${base.n} → ${q.n} шт. · заданный зазор ${fmt(S.gap)} мм · ${fmt(found.ms/1000)} с`;
+       else if(g&&found&&!found.message&&!found.limit)$('status').textContent='Проверено по контуру: больше коробок не нашлось.';
        else if(found)$('status').textContent=found.message||(found.limit?'Лимит времени. Оставлена раскладка по габаритам.':'Плотнее не нашлось. Оставлена раскладка по габаритам.');
        else if(regularTriangle&&q.n&&q.items)$('status').textContent=base.alternating?`Ровные ряды валетом · зазор не менее ${fmt(S.gap)} мм`:`Ровные ряды без чередования · зазор не менее ${fmt(S.gap)} мм`;
        else if(base.tech&&q.n)$('status').textContent=(base.tech==='staggered'?'Ровные ряды со смещением':'Ровные ряды')+` · зазор не менее ${fmt(S.gap)} мм`;
@@ -4298,6 +4347,7 @@ function draw(){
   }
  }
  }catch(e){if(!$('canvas').firstChild){const s=document.createElement('div');s.className='empty';s.textContent=e.message;$('canvas').append(s);} $('status').textContent=e.message;}
+ syncAutoBoxContours(autoBoxPlans);
  $('exports').innerHTML=flex?btn('outRoll','Скачать раппорт SVG','primary'):box?btn('outDie','Скачать развёртку SVG')+btn('outSheet','Скачать раскладку SVG','primary'):btn('outSheet','Скачать раскладку SVG','primary');
  if(output.part)$('exports').insertAdjacentHTML('beforeend',btn('outPart','Скачать часть '+(S.splitPartIndex+1)+' SVG'));
  if(output.photoContour)$('exports').insertAdjacentHTML('beforeend',btn('outPhotoContour','Скачать контур SVG'));
@@ -4417,7 +4467,7 @@ document.addEventListener('click',async e=>{
   if(studio){
    studio.hidden=!flex;document.querySelector('.work').hidden=flex;
    if(flex){
-    clearPricing();S.mode='flexo';document.body.dataset.view='roll';
+    syncAutoBoxContours([]);clearPricing();S.mode='flexo';document.body.dataset.view='roll';
     $('subtitle').textContent='Раскладка этикеток и поклейка клише';
     document.querySelectorAll('.tabs [data-mode]').forEach(b=>{const active=b===t;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});
     return;

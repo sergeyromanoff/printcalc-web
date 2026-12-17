@@ -213,7 +213,7 @@
 /* Slightly denser desktop controls on Full HD-sized workspaces. */
 @media (min-width: 1280px) and (max-width: 1920px) and (hover: hover) and (pointer: fine) { body { zoom: 0.95; } }
 header .brand{margin:0}
-</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.18</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
+</style></head><body><header><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.19</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -937,7 +937,7 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
       const H = Math.max(20, Math.min(1200, Number(state.boxH) || defaultH));
       const d = Math.max(0, Math.min(5, Number(state.boxD) || 0));
       const glueW = Math.max(isEcma055 ? 5 : 8, Math.min(50, Number(state.boxGlueW) || 15));
-      const tuckH = Math.max(isEcma055 ? 5 : 6, Math.min(50, Number(state.boxTuckH) || (isEcma055 ? 15 : 15.5)));
+      const tuckH = Math.max(isEcma055 ? 5 : 6, Math.min(50, Number(state.boxTuckH) || 15));
 
       const p1W = W;
       const p2W = L;
@@ -1757,6 +1757,53 @@ function updateGapButtons(){
 }
 // Share exact existing layout choices between the format strip, drawing and pricing.
 // Do not launch the user-triggered contour worker or photo recognition from here.
+function compactZeroCartons(source,w,h){
+ if(!source?.length)return source;
+ const p=source.map(v=>({...v,w:v.t%180?h:w,h:v.t%180?w:h}));
+ const eps=1e-7;
+ const overlap=(a,b,key,size)=>Math.min(a[key]+a[size],b[key]+b[size])-Math.max(a[key],b[key])>eps;
+ // The raster search has a safety moat even at gap=0. Close it without
+ // undoing a proven interlock: treat pieces with overlapping bounding
+ // rectangles as one rigid cluster, and only slide verified clear clusters.
+ const dad=p.map((_,i)=>i);
+ const root=i=>dad[i]===i?i:(dad[i]=root(dad[i]));
+ for(let i=0;i<p.length;i++)for(let j=0;j<i;j++)
+  if(overlap(p[i],p[j],'x','w')&&overlap(p[i],p[j],'y','h'))dad[root(i)]=root(j);
+ const groups=new Map();
+ p.forEach((a,i)=>{const k=root(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a);});
+ const blocks=[...groups.values()];
+ for(const [u,v,a,b] of [['x','y','w','h'],['y','x','h','w'],['x','y','w','h']]){
+  const start=ls=>Math.min(...ls.map(k=>k[u]));
+  blocks.sort((l,r)=>start(l)-start(r));
+  for(const block of blocks){
+   let slide=start(block);
+   for(const other of blocks)if(other!==block)for(const x of block)for(const y of other)
+    if(overlap(x,y,v,b)&&y[u]<x[u]-eps)slide=Math.min(slide,x[u]-(y[u]+y[a]));
+   if(slide>eps)for(const x of block)x[u]-=slide;
+  }
+ }
+ return p.map(({x,y,t})=>({x,y,t}));
+}
+function repeatCartonLayout(source,W,H,w,h,gap,rotation){
+ if(!source?.items?.length)return null;
+ let best=null;
+ for(const turn of rotation==='auto'?[false,true]:[false]){
+  const items=source.items.map(({x,y,t})=>turn?{x:-y-(t%180?w:h),y:x,t:(t+90)%360}:{x,y,t});
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const {x,y,t} of items){
+   x0=Math.min(x0,x);y0=Math.min(y0,y);
+   x1=Math.max(x1,x+(t%180?h:w));y1=Math.max(y1,y+(t%180?w:h));
+  }
+  const a=x1-x0,b=y1-y0,space=gap;
+  const cols=count(W,a,space),rows=count(H,b,space),n=cols*rows*items.length;
+  if(cols*rows<2||n>capN||n<=(best?.n||0))continue;
+  const tiles=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)for(const p of items)
+   tiles.push({x:p.x-x0+i*(a+space),y:p.y-y0+j*(b+space),t:p.t});
+  best={n,items:tiles,repeated:true};
+ }
+ return best;
+}
 function calculateSheetSummary(g,parts,part){
  const isPhoto=S.offsetSection==='photo', table=new Map(), capacities={};
  const statsValid=[S.ml,S.mr,S.mt,S.mb,S.gap].every(x=>Number.isFinite(x)&&x>=0);
@@ -1804,9 +1851,19 @@ function calculateSheetSummary(g,parts,part){
   const param=id?{key:id,params:{W,H,w,h,path:shapePath,vector,angles,gap:S.gap,baseline:base.n}}:null;
   const found=id?nestStates.get(id):null;
   const useDense=Boolean(found?.items?.length>base.n);
-  const q=useDense?{n:found.items.length,items:found.items}:base;
+  let q=useDense?{n:found.items.length,items:found.items}:base;
+  if(g&&S.gap===0&&useDense)q={...q,items:compactZeroCartons(q.items,w,h)};
+  let repeatSource=null;
+  if(g&&sw===500&&sh===700){
+   const small=read(350,500);
+   repeatSource=small.param?.key;
+   // Reuse a proven pattern if it actually fits, instead of letting the
+   // independent greedy search return fewer cartons on the larger format.
+   const repeated=repeatCartonLayout(small.q,W,H,w,h,S.gap,S.rot);
+   if(repeated&&repeated.n>q.n)q=repeated;
+  }
   const area=part.area??(['circle','oval'].includes(S.shape)&&!g?Math.PI*w*h/4:w*h);
-  Object.assign(result,{base,param,found,useDense,q,capacity:{count:q.n,zoneUtilPct:Math.min(100,q.n*area/(W*H)*100)}});
+  Object.assign(result,{base,param,found,useDense,q,repeatSource,capacity:{count:q.n,zoneUtilPct:Math.min(100,q.n*area/(W*H)*100)}});
   return result;
  };
  for(const [,sw,sh] of take){
@@ -4402,10 +4459,10 @@ function draw(){
     if(S.view==='die'||d.whole.mode==='separate')$('views').insertAdjacentHTML('beforeend',parts.map((_,idx)=>`<button data-part="${idx}" aria-pressed="${idx===S.splitPartIndex}">Часть ${idx+1}</button>`).join(''));
   }else{
     const regularTriangle=!g&&['triangle','triangle_right','trapezoid'].includes(S.shape);
-    const {base,param,found,useDense,q}=sheetLayouts.get(S.sw,S.sh);
+    const {base,param,found,useDense,q,repeatSource}=sheetLayouts.get(S.sw,S.sh);
     const {w:a,h:b}=part;
     const key=param?.key;
-    const boxContourPending=!!g&&autoBoxPlans.some(x=>x.key===key);
+    const boxContourPending=!!g&&autoBoxPlans.some(x=>x.key===key||x.key===repeatSource);
     if(param&&!g)nestRequest=param;
     const body=q.items?.map(({x,y,t})=>`<g transform="${transformItem(x+S.ml,y+S.mt,t,a,b)}">${part.body}</g>`).join('');
     if(q.n&&q.items&&!boxContourPending)output.sheet=svgFile(S.sw,S.sh,body);
@@ -4416,6 +4473,7 @@ function draw(){
        preview(S.sw,S.sh,`<rect x="${S.ml}" y="${S.mt}" width="${W}" height="${H}" stroke="#80a9a6" stroke-dasharray="4 3"/>${body||''}`);
        setMetrics(['На листе',q.n+' шт.'],['Чистый расход',q.n?fmt(clean)+' л.':'нет раскладки'],['С приладкой',q.n?fmt(clean+S.setup)+' л.':'нет раскладки']);
        if(boxContourPending||pendingNest===key&&key)$('status').textContent='Подбираю более плотную раскладку по контуру…';
+       else if(q.repeated)$('status').textContent=`Повтор раскладки 35 × 50 см · ${q.n} шт. · зазор не менее ${fmt(S.gap)} мм`;
        else if(useDense)$('status').textContent=`По контурам · ${base.n} → ${q.n} шт. · заданный зазор ${fmt(S.gap)} мм · ${fmt(found.ms/1000)} с`;
        else if(g&&found&&!found.message&&!found.limit)$('status').textContent='Проверено по контуру: больше коробок не нашлось.';
        else if(found)$('status').textContent=found.message||(found.limit?'Лимит времени. Оставлена раскладка по габаритам.':base.sealAlternating?`По контурам валетом · зазор не менее ${fmt(S.gap)} мм`:'Плотнее не нашлось. Оставлена раскладка по габаритам.');
@@ -4532,8 +4590,7 @@ document.addEventListener('click',async e=>{
   if(key==='preset')[S.sw,S.sh]=value.split('×').map(Number);
   else S[key]=value;
   if(key==='shape'&&S.offsetSection==='figures'){S.figureShape=value;if(!['oval','circle'].includes(value)&&S.layoutMode==='staggered')S.layoutMode='auto';}
-  // The finished carton dimensions are shared by all constructions.
-  if(key==='boxType')S.boxTuckH=value==='ecma055'?15:15.5;
+  // Carton dimensions and lid tuck are shared by all constructions.
   if(key==='boxType'&&S.boxAutoSheet){S.view='sheet';S.zoom=1;}
   setupPanel(true);draw();
   $('settings').querySelector(`[data-choice="${key}"][value="${value}"]`)?.focus({preventScroll:true});

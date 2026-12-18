@@ -744,7 +744,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
 
 
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.28</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.29</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -1697,17 +1697,18 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
       const defaultW = isEcma055 ? 100 : (isEcma020 ? 80 : 90);
       const defaultH = isEcma055 ? 220 : (isEcma020 ? 180 : 297);
 
-      const L = Math.max(20, Math.min(800, Number(state.boxL) || defaultL));
-      const W = Math.max(20, Math.min(800, Number(state.boxW) || defaultW));
+      const L = Math.max(isEcma020 ? 5 : 20, Math.min(800, Number(state.boxL) || defaultL));
+      const W = Math.max(isEcma020 ? 5 : 20, Math.min(800, Number(state.boxW) || defaultW));
       const H = Math.max(20, Math.min(1200, Number(state.boxH) || defaultH));
       const d = Math.max(0, Math.min(5, Number(state.boxD) || 0));
-      const glueW = Math.max(isEcma055 ? 5 : 8, Math.min(50, Number(state.boxGlueW) || 15));
+      const glueW = Math.max(isEcma055 ? 5 : (isEcma020 && L < 10 ? 2 : 8), Math.min(50, Number(state.boxGlueW) || 15));
       const tuckH = Math.max(isEcma055 ? 5 : 6, Math.min(50, Number(state.boxTuckH) || 15));
 
       const p1W = W;
       const p2W = L;
       const p3W = W;
-      const p4W = Math.max(10, L - d);
+      const compact = L < 20 || W < 20;
+      const p4W = Math.max(L < 20 ? L * 0.5 : 10, L - d);
 
       const x0 = 0;
       const x1 = glueW;
@@ -1726,11 +1727,12 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
       const yBot = yTopSide + H;
 
       const tuckOffset = 0.5;
-      const earW = isAutolock
+      const nominalEarW = isAutolock
         ? Math.min(Math.max(4.0, W * (6.0 / 90)), 8.0)
         : Math.min(Math.max(4.0, W * 0.055), 8.0);
       const tuckInset = Math.min(tuckH * 0.65, W * 0.14);
 
+      const earW = W < 20 ? Math.min(nominalEarW, W * .23) : nominalEarW;
       const tuckArcDy = Math.max(4.0, tuckH - earUp);
       const maxTuckArcDx = Math.max(2.0, (W - 2 * tuckOffset - 10.0) / 2);
       const baseTuckR = Math.max(tuckArcDy + 0.5, tuckArcDy * (20.0 / 14.5));
@@ -1743,11 +1745,18 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
       const a55TopB = Math.max(0, Number(state.a55TopB) || 0);
       const a55TopC = Math.max(0, Number(state.a55TopC) || 0);
       const a55TopD = Math.max(0, Number(state.a55TopD) || 0);
-      const dustH = isAutolock
+      const nominalDustH = isAutolock
         ? Math.max(10, W / 2 - d - 2.7909)
         : (isEcma055
             ? Math.max(a55TopB + 2, a55TopD + a55TopC + 2, Number(state.a55TopE) || 45)
             : Math.max(10, W / 2 - d - 3.0));
+      const dustH = compact ? Math.min(nominalDustH, Math.max(1.5, (W - d) / 2), 1.25*p4W) : nominalDustH;
+      const smallDust = compact && isEcma020;
+      const smallDustProfile=(w,innerLeft)=>{
+        const p=[[0,0],[w*.16,dustH*.27],[w*.24,dustH],[w*.74,dustH],[w*.85,dustH*.47],[w-.5,0]];
+        return innerLeft?p.slice().reverse().map(([x,y])=>[w-x,y]):p;
+      };
+      const dustProfiles=smallDust?[smallDustProfile(p2W,false),smallDustProfile(p4W,true)]:null;
       const yDustTop = yTopSide - dustH;
 
       const glueChamfer = isAutolock
@@ -1797,6 +1806,8 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         outer.push(`L ${f(x5 - outDx1 - outDx2)} ${f(yDustTop)}`);
         outer.push(`L ${f(x5 - outDx1)} ${f(yTopSide - outDy1)}`);
         outer.push(`L ${f(x5)} ${f(yTopSide)}`);
+      } else if (smallDust) {
+        for(const [i,p] of dustProfiles.entries())for(const [x,y] of p)outer.push(`L ${f((i?x4:x2)+x)} ${f(yTopSide-y)}`);
       } else if (isEcma055) {
         const tan7 = Math.tan(7 * DEG2RAD);
         const tan21 = Math.tan(21 * DEG2RAD);
@@ -1877,12 +1888,14 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         vCrease3End = yBot3;
         vCrease4End = yBot3;
 
+        if(dustProfiles){for(const [x,y] of dustProfiles[1].slice().reverse())outer.push(`L ${f(x4+x)} ${f(yBot+y)}`);}else{
         outer.push(`L ${f(x5 - 3.5)} ${f(yBot + 2.8)}`);
         outer.push(`L ${f(x5 - 3.5 - (dustH - 2.8) * 0.08)} ${f(yDustBot)}`);
         outer.push(`L ${f(x4 + 3.0 + (dustH - 5.0) * 0.25)} ${f(yDustBot)}`);
         outer.push(`L ${f(x4 + 3.0)} ${f(yBot + 5.0)}`);
         outer.push(`L ${f(x4 + dustInnerOffset)} ${f(yBot + 2.5)}`);
         outer.push(`L ${f(x4 + dustInnerOffset)} ${f(yBot)}`);
+        }
         outer.push(`L ${f(x4)} ${f(yBot)}`);
 
         outer.push(`L ${f(x4)} ${f(yBotEar)}`);
@@ -1893,6 +1906,7 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         outer.push(`L ${f(x3)} ${f(yBotEar)}`);
         outer.push(`L ${f(x3)} ${f(yBot)}`);
 
+        if(dustProfiles){for(const [x,y] of dustProfiles[0].slice().reverse())outer.push(`L ${f(x2+x)} ${f(yBot+y)}`);}else{
         outer.push(`L ${f(x3 - dustInnerOffset)} ${f(yBot)}`);
         outer.push(`L ${f(x3 - dustInnerOffset)} ${f(yBot + 2.5)}`);
         outer.push(`L ${f(x3 - 3.0)} ${f(yBot + 5.0)}`);
@@ -1900,6 +1914,7 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         outer.push(`L ${f(x2 + 3.5 + (dustH - 2.8) * 0.08)} ${f(yDustBot)}`);
         outer.push(`L ${f(x2 + 3.5)} ${f(yBot + 2.8)}`);
         outer.push(`L ${f(x2)} ${f(yBot)}`);
+        }
 
         outer.push(`L ${f(x1)} ${f(yBot)}`);
 
@@ -2279,7 +2294,7 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         p1W, p2W, p3W, p4W,
         x0, x1, x2, x3, x4, x5,
         yTuckTop, yLidCrease, yTop1, yTopSide, yBot, yDustTop,
-        dustH, maxBottomDepth,
+        dustH, dustProfiles, maxBottomDepth,
         totalW, totalH,
         outerPath: outer.join(' '),
         innerCuts,
@@ -3137,7 +3152,7 @@ function makeBox3dPanelMesh(pts,mats,holePts=null){return {pts,holePts};}
       const dust2Pivot = new THREE.Group();
       dust2Pivot.position.set(0, H, 0);
       p2Pivot.add(dust2Pivot);
-      dust2Pivot.add({...makeBox3dPanelMesh(buildDustFlap2Pts(p2W, dustH), mats),tag:'dust2'});
+      dust2Pivot.add({...makeBox3dPanelMesh((g.dustProfiles?.[0] || buildDustFlap2Pts(p2W, dustH)), mats),tag:'dust2'});
 
       // ПАНЕЛЬ 3
       const p3Pivot = new THREE.Group();
@@ -3156,7 +3171,7 @@ function makeBox3dPanelMesh(pts,mats,holePts=null){return {pts,holePts};}
       const dust4Pivot = new THREE.Group();
       dust4Pivot.position.set(0, H, 0);
       p4Pivot.add(dust4Pivot);
-      dust4Pivot.add({...makeBox3dPanelMesh(buildDustFlap4Pts(p4W, dustH), mats),tag:'dust4'});
+      dust4Pivot.add({...makeBox3dPanelMesh((g.dustProfiles?.[1] || buildDustFlap4Pts(p4W, dustH)), mats),tag:'dust4'});
 
       // НИЖНИЕ КЛАПАНЫ (в зависимости от типа конструкции ECMA)
       const bot1Pivot = new THREE.Group();
@@ -3173,8 +3188,8 @@ function makeBox3dPanelMesh(pts,mats,holePts=null){return {pts,holePts};}
 
       if (g.isEcma020) {
         // Встречный клапан ECMA A20.20.03.01: пыльники на P2/P4, нижняя крышка с язычком на P3
-        const dustBot2 = buildDustFlap2Pts(p2W, dustH).map(([px, py]) => [px, -py]);
-        const dustBot4 = buildDustFlap4Pts(p4W, dustH).map(([px, py]) => [px, -py]);
+        const dustBot2 = (g.dustProfiles?.[0] || buildDustFlap2Pts(p2W, dustH)).map(([px, py]) => [px, -py]);
+        const dustBot4 = (g.dustProfiles?.[1] || buildDustFlap4Pts(p4W, dustH)).map(([px, py]) => [px, -py]);
         bot2Pivot.add(makeBox3dPanelMesh(dustBot2, mats));
         bot4Pivot.add(makeBox3dPanelMesh(dustBot4, mats));
 
@@ -5020,8 +5035,8 @@ function setupPanel(reopen=false){
 }
 const boxFields=['boxL','boxW','boxH','boxD','boxGlueW','boxTuckH','boxGlueNotches','boxBottomSwapped','boxType'];
 function currentBox(){
- const lock=S.boxType==='ecma055',glueMin=lock?5:8,tuckMin=lock?5:6;
- if(S.boxL<20||S.boxL>800||S.boxW<20||S.boxW>800||S.boxH<20||S.boxH>1200||S.boxD<0||S.boxD>5||S.boxGlueW<glueMin||S.boxGlueW>50||S.boxTuckH<tuckMin||S.boxTuckH>50)throw Error('Проверь размеры: ширина и глубина 20–800 мм, высота 20–1200 мм, припуск 0–5 мм, клей '+glueMin+'–50 мм, язычок '+tuckMin+'–50 мм.');
+ const lock=S.boxType==='ecma055',glueMin=lock?5:S.boxType==='ecma020'&&S.boxL<10?2:8,tuckMin=lock?5:6,panelMin=S.boxType==='ecma020'?5:20;
+ if(S.boxL<panelMin||S.boxL>800||S.boxW<panelMin||S.boxW>800||S.boxH<20||S.boxH>1200||S.boxD<0||S.boxD>5||S.boxGlueW<glueMin||S.boxGlueW>50||S.boxTuckH<tuckMin||S.boxTuckH>50)throw Error('Проверь размеры: ширина и глубина '+panelMin+'–800 мм, высота 20–1200 мм, припуск 0–5 мм, клей '+glueMin+'–50 мм, язычок '+tuckMin+'–50 мм.');
  return boxGeometry({...Object.fromEntries(boxFields.map(k=>[k,S[k]])),...(S.boxType==='ecma055'?BoxA55.params(S):{}),a55AutoFormula:S.a55AutoFormula});
 }
 function boxArt(g){return `<g stroke="#ff0000">${path(g.outerPath)}${g.innerCuts.map(path).join('')}${g.glueNotchLines.map(x=>line(x.x1,x.y1,x.x2,x.y2)).join('')}</g><g stroke="#0000ff">${g.creases.map(x=>line(x.x1,x.y1,x.x2,x.y2)).join('')}</g>`;}
@@ -5442,6 +5457,7 @@ function draw(){
     const annotated=g.isEcma055&&S.a55ShowLetters;
     preview(part.w,part.h,'<g class="dieline-preview">'+part.body+splitLines+'</g>'+(S.dimensions?boxDimensions(g,fmt,annotated):'')+(annotated?a55Annotations(g,S.dimensions):''),annotated?(S.dimensions?.18:.10):S.dimensions?.15:.055);
     $('status').innerHTML='<span><i class="swatch" style="background:#ff0000"></i>Рез</span><span><i class="swatch" style="background:#0000ff"></i>Биговка</span><span>Размер развёртки в мм</span>';
+    if(Math.min(g.L,g.W)<20 && g.glueW>g.p4W) $('status').append(' · Клеевой клапан шире боковой стенки. Проверь размер перед высечкой.');
     setMetrics(['Ширина',fmt(part.w)+' мм'],['Высота',fmt(part.h)+' мм'],['Конструкция',boxes.find(a=>a[0]===S.boxType)[1].split(' · ')[0]]);
   }
   {
@@ -10033,11 +10049,11 @@ const printScaleMarkup=(()=>{
     function limits(input) {
         const key=input.id.replace(/^flex_/,'');
         let lo=input.min!==''?Number(input.min):0,hi=input.max!==''?Number(input.max):Infinity;
-        if(['boxL','boxW','boxH'].includes(key)){lo=20;hi=key==='boxH'?1200:800;}
+        if(['boxL','boxW','boxH'].includes(key)){lo=key!=='boxH'&&document.querySelector('#settings [data-choice=boxType][value=ecma020][aria-pressed=true]')?5:20;hi=key==='boxH'?1200:800;}
         if(key==='boxD')hi=5;
         if(key==='boxGlueW'||key==='boxTuckH'){
             const lock=document.querySelector('#settings [data-choice="boxType"][value="ecma055"][aria-pressed="true"]');
-            lo=lock?5:key==='boxGlueW'?8:6;hi=50;
+            lo=lock?5:key==='boxGlueW'?(document.querySelector('#settings [data-choice=boxType][value=ecma020][aria-pressed=true]')&&read(document.getElementById('boxL')?.value)<10?2:8):6;hi=50;
         }
         if(/^(?:seal|trap)/.test(key)){lo=1;hi=10000;}
         if(key==='sealW'||key==='sealTailW'){

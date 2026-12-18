@@ -744,7 +744,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
 
 
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.31</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.32</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -2616,23 +2616,24 @@ function cartonEdgeProfiles(path,w,h){
  }
  cartonEdgeCache={path,w,h,profiles};return profiles;
 }
-function cartonContact(profiles,cache,upper,lower,axis,cross,breadth){
+function cartonContact(profiles,cache,upper,lower,axis,cross,breadth,gap=0){
  const tiny=1e-8;
   const dx=lower[cross]-upper[cross];
-  if(Math.min(upper[cross]+upper[breadth],lower[cross]+lower[breadth])-Math.max(upper[cross],lower[cross])<=tiny)return -Infinity;
-  const key=[axis,upper.t,lower.t,dx.toFixed(8)].join('/');
+  if(Math.min(upper[cross]+upper[breadth],lower[cross]+lower[breadth])-Math.max(upper[cross],lower[cross])+gap<=tiny)return -Infinity;
+  const key=[axis,upper.t,lower.t,dx.toFixed(8),gap].join('/');
   if(cache.has(key))return cache.get(key);
   const a=profiles[axis+':'+upper.t],b=profiles[axis+':'+lower.t];
   const at=(k,x)=>k.r-k.l>tiny?k.ya+(k.yb-k.ya)*Math.min(1,Math.max(0,(x-k.l)/(k.r-k.l))):k.ya;
   let bound=-Infinity;
   for(const A of a)for(const B of b){
-   if(B.lo+dx>A.hi+tiny)break;
-   const l=Math.max(A.lo,B.lo+dx),r=Math.min(A.hi,B.hi+dx);
+   if(B.lo+dx>A.hi+gap+tiny)break;
+   const half=gap/2;
+   const l=Math.max(A.lo-half,B.lo+dx-half),r=Math.min(A.hi+half,B.hi+dx+half);
    if(r-l<=tiny)continue;
-   if(!A.e&&!B.e)bound=Math.max(bound,at(A,l)-at(B,l-dx),at(A,r)-at(B,r-dx));
+   if(!gap&&!A.e&&!B.e)bound=Math.max(bound,at(A,l)-at(B,l-dx),at(A,r)-at(B,r-dx));
    else{
-    const values=(T,x,y)=>T.r-T.l<=tiny?[T.ya,T.yb]:[at(T,x-T.e),at(T,y+T.e)];
-    bound=Math.max(bound,Math.max(...values(A,l,r))-Math.min(...values(B,l-dx,r-dx))+A.e+B.e);
+    const values=(T,x,y)=>T.r-T.l<=tiny?[T.ya,T.yb]:[at(T,x-T.e-half),at(T,y+T.e+half)];
+    bound=Math.max(bound,Math.max(...values(A,l,r))-Math.min(...values(B,l-dx,r-dx))+A.e+B.e+gap);
    }
   }
   cache.set(key,bound);return bound;
@@ -2640,8 +2641,8 @@ function cartonContact(profiles,cache,upper,lower,axis,cross,breadth){
 const cartonBandCache=new Map();
 // Pack carton rows/columns on actual vector contact instead of the raster
 // collision moat. Only the zero-gap reverse-tuck workflow uses these candidates.
-function zeroCartonBandLayout(W,H,w,h,path,rotation){
- const key=JSON.stringify([W,H,w,h,path,rotation]);
+function zeroCartonBandLayout(W,H,w,h,path,rotation,gap=0){
+ const key=JSON.stringify([W,H,w,h,path,rotation,gap]);
  if(cartonBandCache.has(key)){
   const found=cartonBandCache.get(key);
   cartonBandCache.delete(key);cartonBandCache.set(key,found);
@@ -2661,6 +2662,7 @@ function zeroCartonBandLayout(W,H,w,h,path,rotation){
    if(one[depth]>dim+eps||one[breadth]>across+eps)continue;
    for(const alternating of rotation==='auto'?[true,false]:[false]){
     for(const invertRows of rotation==='auto'?[false,true]:[false]){
+     for(const stagger of [false,true]){
      const items=[];
      for(let row=0;items.length<limit;row++){
       const line=[];
@@ -2671,20 +2673,39 @@ function zeroCartonBandLayout(W,H,w,h,path,rotation){
         // Compare all earlier pieces that could interlock with this piece;
         // every insertion translates from a completely clear half-plane.
         for(const v of line){
-         if(v[advance]+v[depth]<=p[advance]+eps)continue;
-         p[advance]=Math.max(p[advance],v[advance]+cartonContact(profiles,cache,v,p,axis,cross,breadth));
+         if(v[advance]+v[depth]+gap<=p[advance]+eps)continue;
+         p[advance]=Math.max(p[advance],v[advance]+cartonContact(profiles,cache,v,p,axis,cross,breadth,gap));
         }
        }
        if(p[advance]+p[depth]>dim+eps)break;
        line.push(p);
       }
       if(!line.length)break;
-      for(const p of line)for(const v of items){
-       if(v[cross]+v[breadth]<=extrusion+eps)continue;
-       extrusion=Math.max(extrusion,v[cross]+cartonContact(profiles,cache,v,p,1-axis,advance,depth));
+      // Slide the next row sideways before advancing it into the free
+      // spaces between the opposite lids. Original unshifted rows remain
+      // a candidate, including when a shift would cost pieces.
+      let shift=0;
+      const used=line.at(-1)[advance]+one[depth], slack=Math.max(0,dim-used);
+      const offsets=stagger&&items.length&&slack>eps
+       ? [...new Set([0,slack,...[.125,.25,.375,.5,.625,.75,.875].map(f=>f*slack),
+           ...[.125,.25,.375,.5].map(f=>f*one[depth]).filter(x=>x<slack)].map(x=>Math.min(x,slack)))]
+       : [0];
+      let bestRow=Infinity;
+      for(const delta of offsets){
+       let next=0;
+       search: for(const p of line){
+        const moved={...p,[advance]:p[advance]+delta};
+        for(const v of items){
+         if(v[cross]+v[breadth]+gap<=next+eps)continue;
+         next=Math.max(next,v[cross]+cartonContact(profiles,cache,v,moved,1-axis,advance,depth,gap));
+         if(next>=bestRow-eps)break search;
+        }
+       }
+       if(next<bestRow-eps){bestRow=next;shift=delta;}
       }
+      extrusion=bestRow;
       if(extrusion+one[breadth]>across+eps)break;
-      for(const p of line){p[cross]=extrusion;items.push(p);}
+      for(const p of line){p[advance]+=shift;p[cross]=extrusion;items.push(p);}
       if(extrusion+one[breadth]<=eps)break;
      }
      if(!items.length)continue;
@@ -2692,6 +2713,7 @@ function zeroCartonBandLayout(W,H,w,h,path,rotation){
      if(items.length>(best?.n||0)||items.length===best?.n&&fill<bestFill-eps){
       best={n:items.length,items:items.map(({x,y,t})=>({x,y,t})),exactContact:true};bestFill=fill;
      }
+    }
     }
    }
   }
@@ -2833,8 +2855,8 @@ function calculateSheetSummary(g,parts,part){
    }
    q={...q,items:snug};
   }
-  if(g?.boxType==='ecma020'&&S.gap===0){
-   const bands=zeroCartonBandLayout(W,H,w,h,shapePath,S.rot);
+  if(g?.boxType==='ecma020'&&S.gap<=20){
+   const bands=zeroCartonBandLayout(W,H,w,h,shapePath,S.rot,S.gap);
    if(bands&&bands.n>=q.n)q=bands;
   }
   let repeatSource=null;
@@ -5591,7 +5613,7 @@ function draw(){
        preview(S.sw,S.sh,`<rect x="${S.ml}" y="${S.mt}" width="${W}" height="${H}" stroke="#80a9a6" stroke-dasharray="4 3"/>${body||''}`);
        setMetrics(['На листе',q.n+' шт.'],['Чистый расход',q.n?fmt(clean)+' л.':'нет раскладки'],['С приладкой',q.n?fmt(clean+S.setup)+' л.':'нет раскладки']);
        if(boxContourPending||pendingNest===key&&key)$('status').textContent='Подбираю более плотную раскладку по контуру…';
-       else if(q.exactContact)$('status').textContent='По контуру · зазор 0 мм, касание разрешено.';
+       else if(q.exactContact)$('status').textContent=(S.gap===0?'По контуру · зазор 0 мм, касание разрешено.':`По контуру · зазор не менее ${fmt(S.gap)} мм.`);
        else if(q.repeated)$('status').textContent=`Повтор раскладки 35 × 50 см · ${q.n} шт. · зазор не менее ${fmt(S.gap)} мм`;
        else if(useDense)$('status').textContent=`По контурам · ${base.n} → ${q.n} шт. · заданный зазор ${fmt(S.gap)} мм · ${fmt(found.ms/1000)} с`;
        else if(g&&found&&!found.message&&!found.limit)$('status').textContent='Проверено по контуру: больше коробок не нашлось.';

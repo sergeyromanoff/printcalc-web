@@ -744,7 +744,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
 
 
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.30</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.31</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -1761,7 +1761,19 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         const p=[[0,0],[w*.16,dustH*.27],[w*.24,dustH],[w*.74,dustH],[w*.85,dustH*.47],[w-.5,0]];
         return innerLeft?p.slice().reverse().map(([x,y])=>[w-x,y]):p;
       };
-      const dustProfiles=smallDust?[smallDustProfile(p2W,false),smallDustProfile(p4W,true)]:null;
+      const dustInput=(key)=>{
+        if(!isEcma020||state[key]==null||state[key]==='')return null;
+        const v=Number(state[key]);
+        if(!Number.isFinite(v)||v<.1||v>yTopSide+1e-8)throw Error('Высота пыльника должна быть от 0,1 до '+f(yTopSide)+' мм. Очисти поле, чтобы вернуть «Авто».');
+        return v;
+      };
+      const manualDust=[dustInput('boxDustP2'),dustInput('boxDustP4')];
+      const dustHeights=manualDust.map(v=>v??dustH);
+      const legacyP2=[[0,0],[3.5,2.8],[3.5+(dustH-2.8)*.08,dustH],[p2W-3-(dustH-5)*.25,dustH],[p2W-3,5],[p2W-.5,2.5],[p2W-.5,0]];
+      const legacyP4=[[.5,0],[.5,2.5],[3,5],[3+(dustH-5)*.25,dustH],[p4W-3.5-(dustH-2.8)*.08,dustH],[p4W-3.5,2.8],[p4W,0]];
+      const dustProfiles=smallDust||manualDust.some(v=>v!==null)?
+        (smallDust?[smallDustProfile(p2W,false),smallDustProfile(p4W,true)]:[legacyP2,legacyP4])
+          .map((profile,i)=>profile.map(([x,y])=>[x,y*dustHeights[i]/dustH])):null;
       const yDustTop = yTopSide - dustH;
 
       const glueChamfer = isAutolock
@@ -1811,7 +1823,7 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         outer.push(`L ${f(x5 - outDx1 - outDx2)} ${f(yDustTop)}`);
         outer.push(`L ${f(x5 - outDx1)} ${f(yTopSide - outDy1)}`);
         outer.push(`L ${f(x5)} ${f(yTopSide)}`);
-      } else if (smallDust) {
+      } else if (isEcma020 && dustProfiles) {
         for(const [i,p] of dustProfiles.entries())for(const [x,y] of p)outer.push(`L ${f((i?x4:x2)+x)} ${f(yTopSide-y)}`);
       } else if (isEcma055) {
         const tan7 = Math.tan(7 * DEG2RAD);
@@ -1941,10 +1953,10 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
           { x1: x4 + dustInnerOffset, y1: yBot, x2: x5, y2: yBot }
         );
 
-        maxBottomDepth = d + L + tuckH;
+        maxBottomDepth = Math.max(d + L + tuckH,...(manualDust.some(v=>v!==null)?dustHeights:[]));
         heightSummaryHtml = `Высота: P1, P3 = <span class="text-cyan-300">${f(H + d)} мм</span>, P2, P4 = <span class="text-slate-200">${f(H)} мм</span><br/>`;
-        bottomInfoHtml = `A20.20.03.01: крышки P1/P3 <span class="text-slate-200">${f(L)} мм</span> / пыльники <span class="text-emerald-300">${f(dustH)} мм</span>`;
-        meta3d = { dustH };
+        bottomInfoHtml = `A20.20.03.01: крышки P1/P3 <span class="text-slate-200">${f(L)} мм</span> / пыльники <span class="text-emerald-300">${manualDust.some(v=>v!==null)?dustHeights.map(f).join(' / '):f(dustH)} мм</span>`;
+        meta3d = { dustH, dustHeights };
 
       } else if (isEcma055) {
         const botB = Math.max(0, Number(state.a55BotB) || 5);
@@ -2299,7 +2311,7 @@ const state=Object.assign({boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,b
         p1W, p2W, p3W, p4W,
         x0, x1, x2, x3, x4, x5,
         yTuckTop, yLidCrease, yTop1, yTopSide, yBot, yDustTop,
-        dustH, dustProfiles, maxBottomDepth,
+        dustH, dustHeights, dustProfiles, maxBottomDepth,
         totalW, totalH,
         outerPath: outer.join(' '),
         innerCuts,
@@ -2524,9 +2536,22 @@ function getSplitLayout(parts,f){
  return BoxSplitLayout.arrange(parts,{workW:f.workW,workH:f.workH,gap:S.gap,angles:anglesForRotation(),
   quantity:S.run,makeready:S.setup,mode:S.splitLayout});
 }
+// Center the occupied box layout as a single unit, inside the printable area.
+function centeredBoxOffset(items,dims,workW,workH){
+ if(!items?.length)return {x:0,y:0};
+ let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+ for(const p of items){
+  const [w,h,t]=dims(p),odd=Math.abs(t)%180===90;
+  left=Math.min(left,p.x);top=Math.min(top,p.y);
+  right=Math.max(right,p.x+(odd?h:w));bottom=Math.max(bottom,p.y+(odd?w:h));
+ }
+ return {x:(workW-right-left)/2,y:(workH-bottom-top)/2};
+}
 function splitSheet(r,parts,f,n){
- const sheet=r.mode==='separate'?r.sheets[n]:r, body=sheet?.items?.map(({x,y,angle,partIndex})=>{
-  const g=parts[partIndex];return `<g transform="${transformItem(x+S.ml,y+S.mt,angle,g.totalW,g.totalH)}">${boxArt(g)}</g>`;
+ const sheet=r.mode==='separate'?r.sheets[n]:r;
+ const shift=centeredBoxOffset(sheet?.items,p=>[parts[p.partIndex].totalW,parts[p.partIndex].totalH,p.angle],f.workW,f.workH);
+ const body=sheet?.items?.map(({x,y,angle,partIndex})=>{
+  const g=parts[partIndex];return `<g transform="${transformItem(x+shift.x+S.ml,y+shift.y+S.mt,angle,g.totalW,g.totalH)}">${boxArt(g)}</g>`;
  }).join('')||'';
  return {sheet,body,whole:r};
 }
@@ -2591,12 +2616,8 @@ function cartonEdgeProfiles(path,w,h){
  }
  cartonEdgeCache={path,w,h,profiles};return profiles;
 }
-function compactCartonRows(source,path,w,h){
- if(!source||source.length<2||source.length>180)return source;
- const profiles=cartonEdgeProfiles(path,w,h);if(!profiles)return source;
- const parts=source.map(v=>({...v,w:v.t%180?h:w,h:v.t%180?w:h}));
- const cache=new Map(),tiny=1e-8;
- function contact(upper,lower,axis,cross,breadth){
+function cartonContact(profiles,cache,upper,lower,axis,cross,breadth){
+ const tiny=1e-8;
   const dx=lower[cross]-upper[cross];
   if(Math.min(upper[cross]+upper[breadth],lower[cross]+lower[breadth])-Math.max(upper[cross],lower[cross])<=tiny)return -Infinity;
   const key=[axis,upper.t,lower.t,dx.toFixed(8)].join('/');
@@ -2616,6 +2637,76 @@ function compactCartonRows(source,path,w,h){
   }
   cache.set(key,bound);return bound;
  }
+const cartonBandCache=new Map();
+// Pack carton rows/columns on actual vector contact instead of the raster
+// collision moat. Only the zero-gap reverse-tuck workflow uses these candidates.
+function zeroCartonBandLayout(W,H,w,h,path,rotation){
+ const key=JSON.stringify([W,H,w,h,path,rotation]);
+ if(cartonBandCache.has(key)){
+  const found=cartonBandCache.get(key);
+  cartonBandCache.delete(key);cartonBandCache.set(key,found);
+  return found;
+ }
+ const profiles=cartonEdgeProfiles(path,w,h);
+ if(!profiles)return null;
+ const eps=1e-8,cache=new Map(),limit=Math.min(capN,180);
+ let best=null,bestFill=Infinity;
+ for(const axis of [0,1]){
+  const advance=axis?'y':'x',cross=axis?'x':'y',depth=axis?'h':'w',breadth=axis?'w':'h';
+  const dim=axis?H:W,across=axis?W:H;
+  for(const t of rotation==='auto'?[0,90,180,270]:rotation==='90'?[90]:[0]){
+   const mate=(t+180)%360;
+   const one={x:0,y:0,t,w:t%180?h:w,h:t%180?w:h};
+   const two={...one,t:mate};
+   if(one[depth]>dim+eps||one[breadth]>across+eps)continue;
+   for(const alternating of rotation==='auto'?[true,false]:[false]){
+    for(const invertRows of rotation==='auto'?[false,true]:[false]){
+     const items=[];
+     for(let row=0;items.length<limit;row++){
+      const line=[];
+      let extrusion=0;
+      for(let i=0;items.length+line.length<limit;i++){
+       const p={...(alternating&&(i+(invertRows?row:0))%2||!alternating&&invertRows&&row%2?two:one)};
+       if(line.length){
+        // Compare all earlier pieces that could interlock with this piece;
+        // every insertion translates from a completely clear half-plane.
+        for(const v of line){
+         if(v[advance]+v[depth]<=p[advance]+eps)continue;
+         p[advance]=Math.max(p[advance],v[advance]+cartonContact(profiles,cache,v,p,axis,cross,breadth));
+        }
+       }
+       if(p[advance]+p[depth]>dim+eps)break;
+       line.push(p);
+      }
+      if(!line.length)break;
+      for(const p of line)for(const v of items){
+       if(v[cross]+v[breadth]<=extrusion+eps)continue;
+       extrusion=Math.max(extrusion,v[cross]+cartonContact(profiles,cache,v,p,1-axis,advance,depth));
+      }
+      if(extrusion+one[breadth]>across+eps)break;
+      for(const p of line){p[cross]=extrusion;items.push(p);}
+      if(extrusion+one[breadth]<=eps)break;
+     }
+     if(!items.length)continue;
+     const usedW=Math.max(...items.map(p=>p.x+p.w)),usedH=Math.max(...items.map(p=>p.y+p.h)),fill=usedW*usedH;
+     if(items.length>(best?.n||0)||items.length===best?.n&&fill<bestFill-eps){
+      best={n:items.length,items:items.map(({x,y,t})=>({x,y,t})),exactContact:true};bestFill=fill;
+     }
+    }
+   }
+  }
+ }
+ cartonBandCache.set(key,best);
+ if(cartonBandCache.size>18)cartonBandCache.delete(cartonBandCache.keys().next().value);
+ return best;
+}
+
+function compactCartonRows(source,path,w,h){
+ if(!source||source.length<2||source.length>180)return source;
+ const profiles=cartonEdgeProfiles(path,w,h);if(!profiles)return source;
+ const parts=source.map(v=>({...v,w:v.t%180?h:w,h:v.t%180?w:h}));
+ const cache=new Map(),tiny=1e-8;
+ const contact=(a,b,axis,cross,breadth)=>cartonContact(profiles,cache,a,b,axis,cross,breadth);
  // Preserve alignment within rows. A row can only advance if the whole
  // sweep remains on the same side of every neighbour's true contour.
  for(const axis of [1,0,1]){
@@ -2741,6 +2832,10 @@ function calculateSheetSummary(g,parts,part){
     snugCartonCache.set(found.items,snug);
    }
    q={...q,items:snug};
+  }
+  if(g?.boxType==='ecma020'&&S.gap===0){
+   const bands=zeroCartonBandLayout(W,H,w,h,shapePath,S.rot);
+   if(bands&&bands.n>=q.n)q=bands;
   }
   let repeatSource=null;
   if(g&&sw===500&&sh===700){
@@ -4959,7 +5054,7 @@ const sealError='Задай размеры пломбы от 1 мм. Хвост�
 const fmt=x=>nums.format(x);
 const flexC=[[72,228.600],[78,247.650],[87,276.225],[94,298.450],[101,320.675],[108,342.900],[114,361.950]];
 const capN=1600;
-const S={mode:'offset',kind:'label',offsetSection:'figures',figureShape:'rect',view:'sheet',zoom:1,dimensions:true,foldPercent:100,foldAzimuth:.62,foldElevation:.45,splitX2:false,splitX3:false,splitX4:false,splitSide2:'right',splitSide3:'right',splitSide4:'right',splitLayout:'sets',splitPartIndex:0,a55AutoFormula:true,a55ShowLetters:false,boxAutoSheet:false,boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,boxGlueW:15,boxTuckH:15,boxGlueNotches:true,boxBottomSwapped:false,sw:500,sh:700,ml:10,mr:10,mt:10,mb:10,gap:3,run:10000,setup:0,photoContrast:'dark',photoPackMode:'kit',photoThreshold:128,photoSeparation:0,photoEpsilon:10,photoSmooth:false,photoAngle:'90',photoBounds:false,photoIndex:0,rot:'auto',layoutMode:'auto',polySides:6,shape:'rect',lw:80,lh:56,svg:null,svgError:'',fw:50,fh:30,fg:3,lanes:3,lg:2,z:78,fShape:'rect'};
+const S={mode:'offset',kind:'label',offsetSection:'figures',figureShape:'rect',view:'sheet',zoom:1,dimensions:true,foldPercent:100,foldAzimuth:.62,foldElevation:.45,splitX2:false,splitX3:false,splitX4:false,splitSide2:'right',splitSide3:'right',splitSide4:'right',splitLayout:'sets',splitPartIndex:0,a55AutoFormula:true,a55ShowLetters:false,boxAutoSheet:false,boxType:'ecma055',boxL:70,boxW:100,boxH:220,boxD:.5,boxGlueW:15,boxTuckH:15,boxGlueNotches:true,boxBottomSwapped:false,boxDustP2:'',boxDustP4:'',sw:500,sh:700,ml:10,mr:10,mt:10,mb:10,gap:3,run:10000,setup:0,photoContrast:'dark',photoPackMode:'kit',photoThreshold:128,photoSeparation:0,photoEpsilon:10,photoSmooth:false,photoAngle:'90',photoBounds:false,photoIndex:0,rot:'auto',layoutMode:'auto',polySides:6,shape:'rect',lw:80,lh:56,svg:null,svgError:'',fw:50,fh:30,fg:3,lanes:3,lg:2,z:78,fShape:'rect'};
 Object.assign(S,BoxA55.values,sealDefaults,trapezoidDefaults);
 const line=(x1,y1,x2,y2,more='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${more}/>`;
 const path=d=>`<path d="${d}"/>`;
@@ -5015,9 +5110,10 @@ function setupPanel(reopen=false){
   const extraA55=S.boxType==='ecma055'?`<details><summary>Геометрия замка и клапанов</summary>${check('a55ShowLetters','Показать буквы на чертеже')}${check('a55AutoFormula','Вычислять E, G, K и D по формулам')}${Object.keys(BoxA55.labels).reduce((acc,k,i,ls)=>i%2===0?acc+row(...ls.slice(i,i+2).map(key=>field(key,a55FieldCaption(key),S.a55AutoFormula&&BoxA55.derived.includes(key)?calc[key]:S[key],S.a55AutoFormula&&BoxA55.derived.includes(key)))):acc,'')}</details>`:'';
 
   const split=`<details><summary>Разделить развёртку</summary>${check('splitX2','Шов P1 | P2')}${S.splitX2?choices('splitSide2','Клеевой клапан',sideOptions):''}${check('splitX3','Шов P2 | P3')}${S.splitX3?choices('splitSide3','Клеевой клапан',sideOptions):''}${check('splitX4','Шов P3 | P4')}${S.splitX4?choices('splitSide4','Клеевой клапан',sideOptions):''}${choices('splitLayout','Раскладка частей',[['sets','Комплектами'],['separate','По листам']])}<p class="hint">Можно выбрать одну или две линии. Основной SVG развёртки остаётся цельным.</p></details>`;
+  const dustFields=S.boxType==='ecma020'?row(...[['boxDustP2','Высота пыльника P2, мм'],['boxDustP4','Высота пыльника P4, мм']].map(([key,label])=>field(key,label).replace(' autocomplete=', ' placeholder="Авто" autocomplete=')))+'<p class="hint">Высота каждого бокового пыльника сверху и снизу. Пустое поле = авто.</p>':'';
   const orderTitle='<label class="field">Название заказа<input type="text" id="offsetOrderName" maxlength="90" autocomplete="off" placeholder="Для имени PDF"></label>';
   const box=choices('boxType','Конструкция',boxes)+row(field('boxW','Ширина'),field('boxL','Глубина'),field('boxH','Высота'))+field('run','Тираж, шт.')+check('boxAutoSheet','Автораскладка на листе')+
-  `<details><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split+
+  `<details><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${dustFields}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split+
   (S.boxAutoSheet?'':btn('forward','Разложить на листе →','primary full'));
   const labels=choices('shape','Форма',[...shapes,['poly','Многоугольник'],['seal','Пломба'],['trapezoid','Трапеция']]).replace('choice-row','choice-row offset-shape-grid')+triangleType('shape')+
   (S.shape==='trapezoid'?row(field('trapTop','Ширина верха'),field('trapBottom','Ширина низа'))+row(field('trapH','Высота'),field('run','Тираж, шт.')):S.shape==='seal'?row(field('sealW','Ширина верха'),field('sealH','Высота верха'))+row(field('sealTailW','Ширина хвостика'),field('sealTailH','Длина хвостика'))+'<p class="hint">Длина хвостика считается от нижнего края овала.</p>'+field('run','Тираж, шт.'):S.shape==='circle'?row(field('lw','Диаметр'),field('run','Тираж, шт.')):row(field('lw','Ширина'),field('lh','Высота'),field('run','Тираж, шт.'))+(S.shape==='poly'?field('polySides','Углов (3–24)'):''));
@@ -5038,7 +5134,7 @@ function setupPanel(reopen=false){
  if(opened)$('settings').querySelectorAll('details').forEach((x,i)=>{if(i<opened.length)x.open=opened[i];});
  if(S.shape==='photo'&&S.kind==='label')writePhotoPanel();
 }
-const boxFields=['boxL','boxW','boxH','boxD','boxGlueW','boxTuckH','boxGlueNotches','boxBottomSwapped','boxType'];
+const boxFields=['boxL','boxW','boxH','boxD','boxGlueW','boxTuckH','boxGlueNotches','boxBottomSwapped','boxDustP2','boxDustP4','boxType'];
 function currentBox(){
  const {glue:glueMin,tuck:tuckMin}=boxFlapMins(S.boxType),panelMin=S.boxType==='ecma020'?5:20;
  if(S.boxL<panelMin||S.boxL>800||S.boxW<panelMin||S.boxW>800||S.boxH<20||S.boxH>1200||S.boxD<0||S.boxD>5||S.boxGlueW<glueMin||S.boxGlueW>50||S.boxTuckH<tuckMin||S.boxTuckH>50)throw Error('Проверь размеры: ширина и глубина '+panelMin+'–800 мм, высота 20–1200 мм, припуск 0–5 мм, клей '+glueMin+'–50 мм, язычок '+tuckMin+'–50 мм.');
@@ -5486,7 +5582,8 @@ function draw(){
     const key=param?.key;
     const boxContourPending=!!g&&autoBoxPlans.some(x=>x.key===key||x.key===repeatSource);
     if(param&&!g)nestRequest=param;
-    const body=q.items?.map(({x,y,t})=>`<g transform="${transformItem(x+S.ml,y+S.mt,t,a,b)}">${part.body}</g>`).join('');
+    const shift=g?centeredBoxOffset(q.items,p=>[a,b,p.t],W,H):{x:0,y:0};
+    const body=q.items?.map(({x,y,t})=>`<g transform="${transformItem(x+S.ml+shift.x,y+S.mt+shift.y,t,a,b)}">${part.body}</g>`).join('');
     if(q.n&&q.items&&!boxContourPending&&S.sw!==700)setSheetExport(body,q.n);
     if(S.view==='sheet'){
        const clean=q.n?Math.ceil(S.run/q.n):0;
@@ -5494,6 +5591,7 @@ function draw(){
        preview(S.sw,S.sh,`<rect x="${S.ml}" y="${S.mt}" width="${W}" height="${H}" stroke="#80a9a6" stroke-dasharray="4 3"/>${body||''}`);
        setMetrics(['На листе',q.n+' шт.'],['Чистый расход',q.n?fmt(clean)+' л.':'нет раскладки'],['С приладкой',q.n?fmt(clean+S.setup)+' л.':'нет раскладки']);
        if(boxContourPending||pendingNest===key&&key)$('status').textContent='Подбираю более плотную раскладку по контуру…';
+       else if(q.exactContact)$('status').textContent='По контуру · зазор 0 мм, касание разрешено.';
        else if(q.repeated)$('status').textContent=`Повтор раскладки 35 × 50 см · ${q.n} шт. · зазор не менее ${fmt(S.gap)} мм`;
        else if(useDense)$('status').textContent=`По контурам · ${base.n} → ${q.n} шт. · заданный зазор ${fmt(S.gap)} мм · ${fmt(found.ms/1000)} с`;
        else if(g&&found&&!found.message&&!found.limit)$('status').textContent='Проверено по контуру: больше коробок не нашлось.';
@@ -5736,10 +5834,11 @@ function cleanNum(x){return Number(x.trim().replace(',','.'));}
 $('settings').addEventListener('input',e=>{
  const t=e.target;if(t.id==='offsetOrderName'){S.orderName=t.value;return;}if(t.dataset.photoKey){const sh=photo.detect?.shapes[+t.dataset.photoIndex],v=cleanNum(t.value);if(sh&&Number.isFinite(v)){sh[t.dataset.photoKey]=v;draw();}return;}
  if(t.type==='text'&&!t.readOnly){
-  const v=cleanNum(t.value);
-  if(t.value.trim()!==''&&Number.isFinite(v)){
+  const dust=t.id==='boxDustP2'||t.id==='boxDustP4';
+  const v=dust&&!t.value.trim()?'':cleanNum(t.value);
+  if((dust&&v==='')||(t.value.trim()!==''&&Number.isFinite(v))){
     S[t.id]=v;
-    if(S.kind==='box'&&S.boxAutoSheet&&['boxW','boxL','boxH','boxD','boxGlueW','boxTuckH'].includes(t.id)&&S.view!=='sheet'&&!boxFullscreen()){S.view='sheet';S.zoom=1;}
+    if(S.kind==='box'&&S.boxAutoSheet&&['boxW','boxL','boxH','boxD','boxGlueW','boxTuckH','boxDustP2','boxDustP4'].includes(t.id)&&S.view!=='sheet'&&!boxFullscreen()){S.view='sheet';S.zoom=1;}
     draw();
   }
  }else if(t.type==='checkbox'){
@@ -10034,7 +10133,7 @@ const printScaleMarkup=(()=>{
     // Deliberately opt in lengths, not other numeric controls such as copies,
     // costs, angle, or zoom. Delegation includes regenerated SVG/photo fields.
     const offsetLengths = new Set([
-        'lw','lh','gap','ml','mr','mt','mb','boxL','boxW','boxH','boxD','boxGlueW','boxTuckH',
+        'lw','lh','gap','ml','mr','mt','mb','boxL','boxW','boxH','boxD','boxGlueW','boxTuckH','boxDustP2','boxDustP4',
         'a55TopB','a55TopC','a55TopD','a55TopE','a55BotB','a55BotC','a55BotD','a55BotF','a55BotG','a55BotK','a55BotR',
         'trapTop','trapBottom','trapH','sealW','sealH','sealTailW','sealTailH','fw','fh','lg','fg'
     ]);
@@ -10056,6 +10155,9 @@ const printScaleMarkup=(()=>{
         let lo=input.min!==''?Number(input.min):0,hi=input.max!==''?Number(input.max):Infinity;
         if(['boxL','boxW','boxH'].includes(key)){lo=key!=='boxH'&&document.querySelector('#settings [data-choice=boxType][value=ecma020][aria-pressed=true]')?5:20;hi=key==='boxH'?1200:800;}
         if(key==='boxD')hi=5;
+        if(key==='boxDustP2'||key==='boxDustP4'){
+            lo=.1;hi=['boxL','boxD','boxTuckH'].reduce((sum,id)=>sum+Math.max(0,read(document.getElementById(id)?.value)||0),0)||Infinity;
+        }
         if(key==='boxGlueW'||key==='boxTuckH'){
             const type=document.querySelector('#settings [data-choice="boxType"][aria-pressed="true"]')?.value;
             const mins=boxFlapMins(type);

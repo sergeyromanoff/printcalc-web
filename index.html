@@ -33,6 +33,31 @@
 
 .choice-row.offset-shape-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .choice-row.offset-shape-grid button{padding-inline:4px}
+/* Stable task colours, paired with headings so hue isn't the only cue. */
+#settings .tone-seam{--task-base:#f0f6fc;--task-head:#dfecfa;--task-line:#bbd3ec;--task-ink:#214d77;--task-mark:#4c83bd}
+#settings .tone-glue{--task-base:#fff6e8;--task-head:#faebcd;--task-line:#ead2a4;--task-ink:#704916;--task-mark:#b27b2c}
+#settings .tone-layout{--task-base:#e8f6f0;--task-head:#d4eee2;--task-line:#b4d9c9;--task-ink:#20594b;--task-mark:#429982}
+#settings .tone-geometry{--task-base:#f4eefb;--task-head:#ebe1f7;--task-line:#d9c7ec;--task-ink:#5a3b78;--task-mark:#8965ac}
+#settings .tone-extra{--task-base:#f2f4f8;--task-head:#e9edf3;--task-line:#d0d8e5;--task-ink:#40536e;--task-mark:#6d83a5}
+.night #settings .tone-seam{--task-base:#18273a;--task-head:#203652;--task-line:#35516f;--task-ink:#b9d9fa;--task-mark:#78a9e0}
+.night #settings .tone-glue{--task-base:#2a251d;--task-head:#392e1e;--task-line:#584629;--task-ink:#f2d39d;--task-mark:#ce9d56}
+.night #settings .tone-layout{--task-base:#152b28;--task-head:#1b3932;--task-line:#31574e;--task-ink:#a9dfcd;--task-mark:#73bea7}
+.night #settings .tone-geometry{--task-base:#272036;--task-head:#342748;--task-line:#513c6a;--task-ink:#dfc9f6;--task-mark:#b790d7}
+.night #settings .tone-extra{--task-base:#222b39;--task-head:#29354a;--task-line:#3f4e65;--task-ink:#c8d6ed;--task-mark:#93a8c8}
+#settings details.task-panel,#settings .task-subpanel{background:var(--task-base);border:1px solid var(--task-line);border-inline-start:3px solid var(--task-mark);border-radius:8px}
+#settings details.task-panel>summary{background:var(--task-head);color:var(--task-ink);font-weight:760}
+#settings .task-subpanel{margin-top:9px;padding:7px 8px}
+#settings .task-subpanel .choices{margin:0}
+#settings .task-subpanel .choices+.choices{margin-top:8px}
+#settings .task-subpanel .choice-label{color:var(--task-ink);font-weight:760}
+#settings .task-subpanel button[aria-pressed="true"]{background:var(--task-head);border-color:var(--task-mark);color:var(--task-ink)}
+#settings .tone-seam .split-seam:has(input:checked){background:var(--task-head);border-color:var(--task-mark);color:var(--task-ink)}
+#settings .tone-seam .split-seam input{accent-color:var(--task-mark)}
+#settings .split-seams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:5px 0 8px}
+#settings .split-seam{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:32px;padding:4px 2px;border:1px solid var(--line);border-radius:7px;white-space:nowrap;cursor:pointer}
+#settings .split-seam:has(input:checked){background:var(--mint);color:var(--ink);border-color:var(--teal)}
+#settings .split-seam input{flex:0 0 auto;width:14px;height:14px;margin:0;accent-color:var(--teal)}
+#settings .split-seam:focus-within{outline:2px solid #3c6898;outline-offset:1px}
 .dieline-preview :is(path,line){vector-effect:non-scaling-stroke;stroke-width:1.25px}
 .night .box-dimensions{stroke:#8caadb}
 .night .box-dimensions text{fill:#d9e5f9}
@@ -751,7 +776,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
 
 
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.33</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.34</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -5142,13 +5167,16 @@ function setupPanel(reopen=false){
 
   const sideOptions=[['right','На правой части'],['left','На левой части']];
   const calc=BoxA55.params(S);
-  const extraA55=S.boxType==='ecma055'?`<details><summary>Геометрия замка и клапанов</summary>${check('a55ShowLetters','Показать буквы на чертеже')}${check('a55AutoFormula','Вычислять E, G, K и D по формулам')}${Object.keys(BoxA55.labels).reduce((acc,k,i,ls)=>i%2===0?acc+row(...ls.slice(i,i+2).map(key=>field(key,a55FieldCaption(key),S.a55AutoFormula&&BoxA55.derived.includes(key)?calc[key]:S[key],S.a55AutoFormula&&BoxA55.derived.includes(key)))):acc,'')}</details>`:'';
+  const extraA55=S.boxType==='ecma055'?`<details class="task-panel tone-geometry"><summary>Геометрия замка и клапанов</summary>${check('a55ShowLetters','Показать буквы на чертеже')}${check('a55AutoFormula','Вычислять E, G, K и D по формулам')}${Object.keys(BoxA55.labels).reduce((acc,k,i,ls)=>i%2===0?acc+row(...ls.slice(i,i+2).map(key=>field(key,a55FieldCaption(key),S.a55AutoFormula&&BoxA55.derived.includes(key)?calc[key]:S[key],S.a55AutoFormula&&BoxA55.derived.includes(key)))):acc,'')}</details>`:'';
 
-  const split=`<details><summary>Разделить развёртку</summary>${check('splitX2','Шов P1 | P2')}${S.splitX2?choices('splitSide2','Клеевой клапан',sideOptions):''}${check('splitX3','Шов P2 | P3')}${S.splitX3?choices('splitSide3','Клеевой клапан',sideOptions):''}${check('splitX4','Шов P3 | P4')}${S.splitX4?choices('splitSide4','Клеевой клапан',sideOptions):''}${choices('splitLayout','Раскладка частей',[['sets','Комплектами'],['separate','По листам']])}<p class="hint">Можно выбрать одну или две линии. Основной SVG развёртки остаётся цельным.</p></details>`;
+  const seams=[[2,'P1 | P2'],[3,'P2 | P3'],[4,'P3 | P4']];
+  const seamRow=seams.map(([n,name])=>`<label class="field split-seam"><input type="checkbox" id="splitX${n}" aria-label="Шов ${name}" ${S['splitX'+n]?'checked':''}><span>${name}</span></label>`).join('');
+  const seamOptions=seams.map(([n,name])=>S['splitX'+n]?choices('splitSide'+n,'Клеевой клапан '+name,sideOptions):'').join('');
+  const split=`<details class="task-panel tone-seam"><summary>Разделить развёртку</summary><div class="split-seams" role="group" aria-label="Швы разделения">${seamRow}</div>${seamOptions?`<div class="task-subpanel tone-glue">${seamOptions}</div>`:''}<div class="task-subpanel tone-layout">${choices('splitLayout','Раскладка частей',[['sets','Комплектами'],['separate','По листам']])}</div><p class="hint">Можно выбрать одну или две линии. Основной SVG развёртки остаётся цельным.</p></details>`;
   const dustFields=S.boxType==='ecma020'?row(...[['boxDustP2','Высота пыльника P2, мм'],['boxDustP4','Высота пыльника P4, мм']].map(([key,label])=>field(key,label).replace(' autocomplete=', ' placeholder="Авто" autocomplete=')))+'<p class="hint">Высота каждого бокового пыльника сверху и снизу. Пустое поле = авто.</p>':'';
   const orderTitle='<label class="field">Название заказа<input type="text" id="offsetOrderName" maxlength="90" autocomplete="off" placeholder="Для имени PDF"></label>';
   const box=choices('boxType','Конструкция',boxes)+row(field('boxW','Ширина'),field('boxL','Глубина'),field('boxH','Высота'))+field('run','Тираж, шт.')+check('boxAutoSheet','Автораскладка на листе')+
-  `<details><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${dustFields}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split+
+  `<details class="task-panel tone-glue"><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${dustFields}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split+
   (S.boxAutoSheet?'':btn('forward','Разложить на листе →','primary full'));
   const labels=choices('shape','Форма',[...shapes,['poly','Многоугольник'],['seal','Пломба'],['trapezoid','Трапеция']]).replace('choice-row','choice-row offset-shape-grid')+triangleType('shape')+
   (S.shape==='trapezoid'?row(field('trapTop','Ширина верха'),field('trapBottom','Ширина низа'))+row(field('trapH','Высота'),field('run','Тираж, шт.')):S.shape==='seal'?row(field('sealW','Ширина верха'),field('sealH','Высота верха'))+row(field('sealTailW','Ширина хвостика'),field('sealTailH','Длина хвостика'))+'<p class="hint">Длина хвостика считается от нижнего края овала.</p>'+field('run','Тираж, шт.'):S.shape==='circle'?row(field('lw','Диаметр'),field('run','Тираж, шт.')):row(field('lw','Ширина'),field('lh','Высота'),field('run','Тираж, шт.'))+(S.shape==='poly'?field('polySides','Углов (3–24)'):''));
@@ -5159,10 +5187,10 @@ function setupPanel(reopen=false){
   const rare=S.sw===700&&S.sh===1000;
   S.preset=rare?'700×1000':(sheetPreset.find(([v])=>v===S.sw+'×'+S.sh)?.[0]??'500×700');
   html=group('Что раскладываем',offsetNav()+orderTitle+section,S.offsetSection==='photo'?'':'мм')+group('Печатный лист',choices('preset','Формат листа, см',sheetPreset)+
-  `<details ${rare?'open':''}><summary>Редкий формат</summary><p class="hint">${rare?'70 × 100 см: только подсчёт вместимости. SVG листа отключён.':'70 × 100 см: дополнительный лист для проверки вместимости.'}</p>${btn('rareSheet',rare?'Вернуть рабочий формат':'Проверить 70 × 100 см')}</details>`+
+  `<details class="task-panel tone-extra" ${rare?'open':''}><summary>Редкий формат</summary><p class="hint">${rare?'70 × 100 см: только подсчёт вместимости. SVG листа отключён.':'70 × 100 см: дополнительный лист для проверки вместимости.'}</p>${btn('rareSheet',rare?'Вернуть рабочий формат':'Проверить 70 × 100 см')}</details>`+
   choices('rot','Поворот',[['auto','Авто'],['0','0°'],['90','90°']])+
   (S.offsetSection==='figures'?choices('layoutMode','Расположение',[['auto','Авто'],['rows','Ряды'],...(S.shape==='oval'||S.shape==='circle'?[['staggered','Шахматно']]:[]) ]):'')+quickGap+
-  `<details><summary>Поля и приладка</summary>${row(field('ml','Поле слева'),field('mr','Поле справа'))}${row(field('mt','Поле сверху'),field('mb','Поле снизу'))}${field('setup','Приладочных листов')}</details>`,'мм');
+  `<details class="task-panel tone-layout"><summary>Поля и приладка</summary>${row(field('ml','Поле слева'),field('mr','Поле справа'))}${row(field('mt','Поле сверху'),field('mb','Поле снизу'))}${field('setup','Приладочных листов')}</details>`,'мм');
  }
  $('settings').innerHTML=html;
  if($('offsetOrderName'))$('offsetOrderName').value=S.orderName||'';
@@ -5814,6 +5842,25 @@ function setView(view){if(view!=='fold'||S.view!=='fold')stopDrawingAnimation();
 (()=>{
  const canvas=$('canvas');
  let drag=null,blockClick=false;
+ canvas.addEventListener('wheel',e=>{
+   if(S.mode!=='offset'||!['sheet','die'].includes(S.view)||e.ctrlKey||e.metaKey||!e.deltaY||drag)return;
+   const svg=canvas.querySelector('svg[data-preview-base]');
+   const matrix=svg?.getScreenCTM();
+   if(!matrix||!matrix.a)return;
+   e.preventDefault();
+   const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
+   const next=delta<0?Math.min(2.5,S.zoom*Math.exp(-Math.max(-300,delta)*.00175)):Math.max(1,S.zoom*Math.exp(-Math.min(300,delta)*.00175));
+   if(next===S.zoom)return;
+   const point=new DOMPoint(e.clientX,e.clientY);
+   const before=point.matrixTransform(matrix.inverse());
+   S.zoom=next;
+   canvas.classList.toggle('can-pan',next>1);
+   panPreview(svg);
+   if(next>1){
+     const after=point.matrixTransform(svg.getScreenCTM().inverse());
+     panPreview(svg,before.x-after.x,before.y-after.y);
+   }
+ },{passive:false});
  const finish=e=>{
    if(!drag||e.pointerId!==drag.id)return;
    blockClick=e.type==='pointerup'&&drag.moved;

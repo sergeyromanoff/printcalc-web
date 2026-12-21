@@ -34,6 +34,8 @@
 .choice-row.offset-shape-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .choice-row.offset-shape-grid button{padding-inline:4px}
 .dieline-preview :is(path,line){vector-effect:non-scaling-stroke;stroke-width:1.25px}
+.night .box-dimensions{stroke:#8caadb}
+.night .box-dimensions text{fill:#d9e5f9}
 #foldPngStatus:empty{display:none}
 
 .a55-caption{display:inline}.a55-field-tag{display:inline-grid;place-items:center;width:1.29rem;height:1.29rem;border-radius:4px;background:var(--a55);color:#fff;font-weight:750}
@@ -93,7 +95,10 @@
 #flex-studio .part-fields > div:nth-child(3):has(.stepper){grid-column:1/-1;display:flex;align-items:center;gap:8px}
 #flex-studio :is(.min-gap-btn,[data-shape]){overflow-wrap:normal}
 #flex-studio button[data-shape]{line-height:1.15;padding:7px 4px;min-height:36px}
-#flex-studio [data-gap],#flex-studio [data-min-gap]{white-space:nowrap;min-width:33px;padding:5px 4px}
+#flex-studio [data-gap],#flex-studio [data-min-gap]{white-space:nowrap;min-width:0;padding:5px 3px}
+#flex-studio .btn-quick-gap[aria-pressed="false"]{background:var(--bg);color:var(--ink);border-color:var(--line)}
+#flex-studio .btn-quick-gap[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.night #flex-studio .btn-quick-gap[aria-pressed="true"]{background:#91b8f1;border-color:#91b8f1;color:#182b48}
 #flex-studio .flex-drawing-frame{width:100%;display:block;margin:9px 0;flex:none}
 #flex-studio .flex-drawing-frame #diecutSvg{display:block;width:100%;height:auto;aspect-ratio:12/7}
 #flex-studio .flex-drawing-frame #diecutSvg:fullscreen{width:100vw;height:100vh}
@@ -691,6 +696,8 @@ SOFTWARE.
  margin-inline:auto;padding:0;display:block;overflow:auto;border:0;
  background:none;
 }
+#canvas.can-pan{cursor:grab}
+#canvas.is-panning,#canvas.is-panning *{cursor:grabbing!important;user-select:none}
 #canvas.sheet-viewport:not(:fullscreen):not(.pop)>svg{
  position:absolute;inset:0;overflow:hidden
 }
@@ -744,7 +751,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
 
 
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.32</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.33</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -1148,7 +1155,8 @@ body:has(.box-screen.pop-work){overflow:hidden}
                     <div>
                         <label for="inputMinGap" class="block text-[11px] font-semibold text-slate-600 mb-1 truncate">Мин. зазор (мм)</label>
                         <input id="inputMinGap" type="number" step="0.1" min="0" value="2" inputmode="decimal" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 outline-none text-sm font-mono-num font-semibold">
-                        <div class="grid grid-cols-3 gap-1 mt-1">
+                        <div class="grid grid-cols-4 gap-1 mt-1">
+                            <button type="button" data-gap="0" class="btn-quick-gap py-0.5 rounded bg-white border border-slate-300 text-[10px] font-mono-num font-bold text-slate-600 cursor-pointer" aria-label="Зазор 0 мм">0</button>
                             <button type="button" data-gap="1.5" class="btn-quick-gap py-0.5 rounded bg-white border border-slate-300 text-[10px] font-mono-num font-bold text-slate-600 cursor-pointer">1,5</button>
                             <button type="button" data-gap="2" class="btn-quick-gap py-0.5 rounded bg-emerald-100 border border-emerald-300 text-[10px] font-mono-num font-bold text-emerald-800 cursor-pointer">2</button>
                             <button type="button" data-gap="3" class="btn-quick-gap py-0.5 rounded bg-white border border-slate-300 text-[10px] font-mono-num font-bold text-slate-600 cursor-pointer">3</button>
@@ -1163,6 +1171,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
                         <input id="inputStreamGap" type="number" step="0.1" min="0" value="3" inputmode="decimal" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 outline-none text-sm font-mono-num font-semibold">
                     </div>
                 </div>
+                <p id="flexZeroGapHint" class="hint" hidden>При 0 мм в ряд фигуры касаются, остаток раппорта остаётся на стыке. Зазор между ручьями настраивается отдельно.</p>
             </section></section><details id="flexFit"><summary>Подгон размера под цилиндр</summary><label>Прямоугольников вдоль раппорта<input id="fitCount" type="number" min="1" step="1" value="4"></label><output id="fitResult"></output><button id="fitApply">Применить размер</button></details><section class="flex-cylinders"><h2>Сравнение цилиндров</h2><section class="grid grid-cols-1 xl:grid-cols-2 gap-3">
                 <!-- ТАБЛИЦА 1: АВТОМАТ ПОКЛЕЙКА -->
                 <div id="cardAuto" class="bg-white rounded-2xl shadow-sm border-2 border-emerald-500/60 overflow-hidden flex flex-col">
@@ -2433,25 +2442,25 @@ self.onmessage=e=>{
  }catch(e){self.postMessage({message:e.message||'Поиск не завершился.'});}
 };
 }
-</script><script>function boxDimensions(g, fmt, annotated=false){
- const W=g.totalW,H=g.totalH,m=Math.max(W,H),t=m*.023,a=m*.012,S='#304a72',F='#223451';
+</script><script>function boxDimensions(g, fmt, annotated=false, scale=Math.max(g.totalW,g.totalH)){
+ const W=g.totalW,H=g.totalH,m=scale,t=m*(g.dimensionAnchors?.028:.023),a=m*.012,S='#304a72',F='#223451';
  const l=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
- const text=(x,y,value,rotate=0)=>`<text x="${x}" y="${y}" ${rotate?`transform="rotate(${rotate} ${x} ${y})"`:''} text-anchor="middle" dominant-baseline="central" stroke="none" fill="${F}">${value}</text>`;
+ const text=(x,y,value,rotate=0,font=t)=>`<text x="${x}" y="${y}" ${rotate?`transform="rotate(${rotate} ${x} ${y})"`:''} text-anchor="middle" dominant-baseline="central" stroke="none" fill="${F}" font-size="${font}">${value}</text>`;
  const dx=(x1,x2,y,label)=>{
    const tick=(x)=>l(x-a*.4,y+a*.4,x+a*.4,y-a*.4);
-   return l(x1,y,x2,y)+tick(x1)+tick(x2)+text((x1+x2)/2,y-t*.73,label);
+   return l(x1,y,x2,y)+tick(x1)+tick(x2)+text((x1+x2)/2,y-t*.73,label,0,g.dimensionAnchors?Math.min(t,(x2-x1)*.92/(label.length*.60)):t);
  };
  const dy=(y1,y2,x,label)=>{
    const tick=y=>l(x-a*.4,y+a*.4,x+a*.4,y-a*.4);
    return l(x,y1,x,y2)+tick(y1)+tick(y2)+text(x+(x>W?1:-1)*t*.75,(y1+y2)/2,label,-90);
  };
  const top=-(annotated?.137:.056)*m,bottom=H+(annotated?.151:.079)*m,left=-m*.057,right=W+m*.053;
- const anchors=[g.x0,g.x1,g.x2,g.x3,g.x4,g.x5];
+ const anchors=g.dimensionAnchors??[g.x0,g.x1,g.x2,g.x3,g.x4,g.x5];
  let s=dx(0,W,top,`${fmt(W)} мм`)+l(0,0,0,top-a)+l(W,0,W,top-a)+
    dy(0,H,left,`${fmt(H)} мм`)+l(left-a,0,0,0)+l(left-a,H,0,H)+
    dy(g.yTopSide,g.yBot,right,`${fmt(g.H)} мм`)+l(W,g.yTopSide,right+a,g.yTopSide)+l(W,g.yBot,right+a,g.yBot);
  for(let i=0;i<anchors.length;i++){s+=l(anchors[i],H+m*.014,anchors[i],bottom+a);if(i)s+=dx(anchors[i-1],anchors[i],bottom,fmt(anchors[i]-anchors[i-1]));}
- return `<g aria-label="Размеры развёртки, мм" font-family="system-ui,sans-serif" font-size="${t}" font-weight="500" fill="none" stroke="${S}" stroke-width="${m*.00135}">${s}</g>`;
+ return `<g class="box-dimensions" aria-label="Размеры развёртки, мм" font-family="system-ui,sans-serif" font-size="${t}" font-weight="500" fill="none" stroke="${S}" stroke-width="${m*.00135}">${s}</g>`;
 }
 
 // Solid letter chips identify the exact field, including the repeated B/C/D
@@ -3828,7 +3837,11 @@ function split(g,{cuts=[],sides={},notches=true}={}){
       }
     }
   }
+  // Physical panel breaks in part-local coordinates; include any added glue tab.
+  const dimensionAnchors=[...new Set([x0,lo,...[g.x1,g.x2,g.x3,g.x4].map(clean).filter(x=>x>lo&&x<hi),hi,x1]
+    .filter(x=>x>=x0&&x<=x1).map(x=>clean(x-x0)))].sort((a,b)=>a-b);
   allParts.push({name:'Часть '+(i+1),totalW:clean(x1-x0),totalH:clean(ym-y0),outerPath:pathD(ext,x0,y0,true),
+    dimensionAnchors,yTopSide:clean(y1-y0),yBot:clean(y2-y0),H:clean(y2-y1),sourceY:y0,
     innerCuts:inside.map(s=>pathD(s.out,x0,y0,s.closed)),glueNotchLines:glue.map(move),creases:creases.map(move)});
  }
  return allParts;
@@ -5444,8 +5457,19 @@ function showCylinders(result){
  $('comparison').innerHTML=`<table class="cylinders"><caption>Сравнение цилиндров</caption><thead><tr><th>Цилиндр</th><th>Раппорт, мм</th><th>Штук за оборот</th><th>Факт. интервал, мм</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 function svgFile(w,h,content){return `<svg xmlns="${NS}" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><g fill="none" stroke="#174e48" stroke-width=".1">${content}</g></svg>`;}
+const previewPan={view:null,x:0,y:0};
+function panPreview(svg,dx=0,dy=0){
+ const base=svg.dataset.previewBase.split(' ').map(Number);
+ const [x,y,w,h]=base, width=w/S.zoom,height=h/S.zoom;
+ const limitX=(w-width)/2,limitY=(h-height)/2;
+ if(previewPan.view!==S.view||S.zoom<=1)Object.assign(previewPan,{view:S.view,x:0,y:0});
+ previewPan.x=Math.max(-limitX,Math.min(limitX,previewPan.x+dx));
+ previewPan.y=Math.max(-limitY,Math.min(limitY,previewPan.y+dy));
+ svg.setAttribute('viewBox',[x+limitX+previewPan.x,y+limitY+previewPan.y,width,height].join(' '));
+}
 function preview(w,h,content,margin=.055){
  const sheet=S.mode==='offset'&&S.view==='sheet';
+ const die=S.mode==='offset'&&S.kind==='box'&&S.view==='die';
  const turn=sheet&&h>w, vw=turn?h:w, vh=turn?w:h;
  const p=Math.max(w,h)*(sheet ? .008 : margin);
  const lineScale=Math.max(w,h)*(sheet ? .035 : margin);
@@ -5455,7 +5479,11 @@ function preview(w,h,content,margin=.055){
    $('canvas').style.setProperty('--sheet-vw',String(vw+2*p));
    $('canvas').style.setProperty('--sheet-vh',String(vh+2*p));
  }
- $('canvas').innerHTML=`<svg xmlns="${NS}" viewBox="${-p} ${-p} ${vw+2*p} ${vh+2*p}" role="img" aria-label="Масштабируемый чертёж" style="transform:scale(${S.zoom})${sheet&&S.zoom>1?';transform-origin:top left':''}"><g${turn?` transform="translate(${h} 0) rotate(90)"`:''}><rect width="${w}" height="${h}" fill="white" stroke="#b6cfca" stroke-width="${lineScale*.034}"/><g fill="none" stroke="#246552" stroke-width="${lineScale*.041}" stroke-linejoin="round">${content}</g></g></svg>`;
+ $('canvas').innerHTML=`<svg xmlns="${NS}" viewBox="${-p} ${-p} ${vw+2*p} ${vh+2*p}" data-preview-base="${-p} ${-p} ${vw+2*p} ${vh+2*p}" role="img" aria-label="Масштабируемый чертёж"><g${turn?` transform="translate(${h} 0) rotate(90)"`:''}>${die?'':`<rect width="${w}" height="${h}" fill="white" stroke="#b6cfca" stroke-width="${lineScale*.034}"/>`}<g fill="none" stroke="#246552" stroke-width="${lineScale*.041}" stroke-linejoin="round">${content}</g></g></svg>`;
+ const canvas=$('canvas');
+ canvas.classList.toggle('can-pan',S.mode==='offset'&&['die','sheet'].includes(S.view)&&S.zoom>1);
+ if(canvas.classList.contains('can-pan'))panPreview(canvas.querySelector('svg[data-preview-base]'));
+ else Object.assign(previewPan,{view:S.view,x:0,y:0});
 }
 let output={}, pendingNest=null, nestRequest=null, stopNest=null, svgImportGeneration=0;
 const nestStates=new Map();
@@ -5534,7 +5562,7 @@ function draw(){
  $('metrics').innerHTML='';
  $('status').textContent='';
  $('canvas').innerHTML='';
- $('canvas').classList.remove('sheet-viewport');
+ $('canvas').classList.remove('sheet-viewport','can-pan');
  const msg=$('importInfo');if(msg)msg.textContent=S.svgError||(S.svg?`Габариты контура: ${fmt(S.svg.w)} × ${fmt(S.svg.h)} мм`:'Загрузите SVG с физическими единицами размера.');
  try{
  if(flex){
@@ -5576,12 +5604,34 @@ function draw(){
   }else if(S.view==='assembly'&&g)mountAssembly(g);
   else if(S.view==='fold'&&g)foldPreview(g);
   if(S.view==='die'&&g){
-    const splitLines=BoxSplit.candidates(g).filter(q=>S['split'+q.id.toUpperCase()]).map(q=>line(q.x,0,q.x,part.h,'stroke="#92713a" stroke-dasharray="5 4"')).join('');
-    const annotated=g.isEcma055&&S.a55ShowLetters;
-    preview(part.w,part.h,'<g class="dieline-preview">'+part.body+splitLines+'</g>'+(S.dimensions?boxDimensions(g,fmt,annotated):'')+(annotated?a55Annotations(g,S.dimensions):''),annotated?(S.dimensions?.18:.10):S.dimensions?.15:.055);
+    if(parts.length){
+      const minY=Math.min(...parts.map(p=>p.sourceY));
+      const maxH=Math.max(...parts.map(p=>p.sourceY-minY+p.totalH));
+      const sumW=parts.reduce((sum,p)=>sum+p.totalW,0);
+      const scale=Math.max(maxH,sumW*.78);
+      const gap=Math.max(14,scale*(S.dimensions?.215:.063));
+      const palette=['#38bdf8','#34d399','#f59e0b'];
+      const fs=scale*.029;
+      let x=0;
+      const sections=parts.map((p,i)=>{
+        const off=x, y=p.sourceY-minY, cx=p.totalW/2;
+        const color=palette[i];
+        x+=p.totalW+gap;
+        return `<g class="split-die-part" data-die-part="${i}" transform="translate(${off} ${y})">
+          <g class="dieline-preview"><path d="${p.outerPath}" fill="${color}" fill-opacity=".10" stroke="none"/>${boxArt(p)}</g>
+          <text x="${cx}" y="${-y-scale*(S.dimensions?.119:.042)}" text-anchor="middle" fill="currentColor" stroke="none" font-size="${fs}" font-weight="750">${p.name}</text>
+          ${S.dimensions?boxDimensions(p,fmt,false,scale):''}
+        </g>`;
+      }).join('');
+      preview(sumW+gap*(parts.length-1),maxH,sections,S.dimensions?.133:.057);
+    }else{
+      const annotated=g.isEcma055&&S.a55ShowLetters;
+      preview(part.w,part.h,'<g class="dieline-preview">'+part.body+'</g>'+(S.dimensions?boxDimensions(g,fmt,annotated):'')+(annotated?a55Annotations(g,S.dimensions):''),annotated?(S.dimensions?.18:.10):S.dimensions?.15:.055);
+    }
     $('status').innerHTML='<span><i class="swatch" style="background:#ff0000"></i>Рез</span><span><i class="swatch" style="background:#0000ff"></i>Биговка</span><span>Размер развёртки в мм</span>';
     if(Math.min(g.L,g.W)<20 && g.glueW>g.p4W) $('status').append(' · Клеевой клапан шире боковой стенки. Проверь размер перед высечкой.');
-    setMetrics(['Ширина',fmt(part.w)+' мм'],['Высота',fmt(part.h)+' мм'],['Конструкция',boxes.find(a=>a[0]===S.boxType)[1].split(' · ')[0]]);
+    if(parts.length)setMetrics(...parts.map(p=>[p.name,fmt(p.totalW)+' × '+fmt(p.totalH)+' мм']));
+    else setMetrics(['Ширина',fmt(part.w)+' мм'],['Высота',fmt(part.h)+' мм'],['Конструкция',boxes.find(a=>a[0]===S.boxType)[1].split(' · ')[0]]);
   }
   {
   const W=S.sw-S.ml-S.mr,H=S.sh-S.mt-S.mb;
@@ -5761,6 +5811,45 @@ async function leaveBoxScreen(){
 document.addEventListener('fullscreenchange',()=>syncBoxScreen());
 $('fullscreenParams').addEventListener('change',()=>syncBoxScreen());
 function setView(view){if(view!=='fold'||S.view!=='fold')stopDrawingAnimation();S.view=view;S.zoom=1;draw();}
+(()=>{
+ const canvas=$('canvas');
+ let drag=null,blockClick=false;
+ const finish=e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   blockClick=e.type==='pointerup'&&drag.moved;
+   drag=null;canvas.classList.remove('is-panning');
+ };
+ canvas.addEventListener('pointerdown',e=>{
+   if(drag)return;
+   blockClick=false;
+   if(e.pointerType!=='mouse'||e.button!==0||!canvas.classList.contains('can-pan'))return;
+   const svg=canvas.querySelector('svg[data-preview-base]');
+   const scale=svg?.getScreenCTM()?.a;
+   if(!(scale>0))return;
+   drag={id:e.pointerId,svg,scale,x:e.clientX,y:e.clientY,moved:false};
+ });
+ window.addEventListener('pointermove',e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   if(!(e.buttons&1)||!drag.svg.isConnected||!canvas.classList.contains('can-pan')){finish(e);return;}
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+   if(!drag.moved){
+     drag.moved=true;canvas.setPointerCapture(e.pointerId);canvas.classList.add('is-panning');
+     document.getSelection()?.removeAllRanges();
+   }
+   e.preventDefault();
+   panPreview(drag.svg,-dx/drag.scale,-dy/drag.scale);
+   drag.x=e.clientX;drag.y=e.clientY;
+ });
+ window.addEventListener('pointerup',finish);
+ window.addEventListener('pointercancel',finish);
+ canvas.addEventListener('lostpointercapture',finish);
+ window.addEventListener('blur',()=>{drag=null;blockClick=false;canvas.classList.remove('is-panning');});
+ canvas.addEventListener('click',e=>{
+   if(!blockClick||!e.detail)return;
+   blockClick=false;e.preventDefault();e.stopImmediatePropagation();
+ },true);
+})();
 document.addEventListener('click',async e=>{
  const cylinder=e.target.closest('tr[data-cylinder]');
  if(cylinder){
@@ -8530,7 +8619,11 @@ const printScaleMarkup=(()=>{
                 const same=W+gap;
                 const rows=CYLINDERS.map(c=>{
                     let count=0,positions=[],interval=null;
-                    if(w>0&&h>0&&c.rapport>=same){
+                    if(mg===0&&!valet&&w>0&&h>0){
+                        const row=simpleRowDistribution(c.rapport,W,0);
+                        count=row.countLen;interval=row.realInterval;
+                        positions=Array.from({length:count},(_,i)=>row.startX+i*W);
+                    }else if(w>0&&h>0&&c.rapport>=same){
                         const limit=Math.floor(c.rapport/same)*2+2;
                         for(let n=1;n<=limit;n++){
                             const steps=Array.from({length:n},(_,i)=>!valet?same:(i===n-1&&n%2===1?same:i%2===0?ab:ba));
@@ -8617,12 +8710,19 @@ const printScaleMarkup=(()=>{
             const st=Math.max(1,Math.round(auto?rectState.autoStreams:rectState.manualStreams)), across=Math.max(sg,mg);
             const matW=lh*st+across*(st-1)+11;
             const rows=CYLINDERS.map(c=>{
-                const d=computeEvenCylinderDistribution(c.rapport,lw,lw+mg,mg);
+                const d=simpleRowDistribution(c.rapport,lw,mg);
                 return {id:c.id,label:c.label,rapport:c.rapport,countLength:d.countLen,totalLabels:d.countLen*st,interval:d.realInterval,fillPct:g&&d.countLen?g.area*d.countLen*st/(c.rapport*matW)*100:null,pitchX:d.evenPitchX,startX:d.startX,useExactPitch:true};
             });
             const best=rows.reduce((a,b)=>b.totalLabels>a.totalLabels||b.totalLabels===a.totalLabels&&(b.interval??Infinity)<(a.interval??Infinity)?b:a);
             const items=g?[{shapeId:isTrap?'trapezoid':'seal',name:isTrap?'Трапеция':'Пломба',color:'#10b981',cxMm:lw/2,cyMm:lh/2,wMm:g.w,hMm:g.h,rotDeg:angle,normPoly:g.normPoly,sealPath:g.d}]:[];
             return {tab:'rect',mode,showFillCol:true,labelW:lw,labelH:lh,streams:st,streamGap:across,minGap:mg,materialWidth:matW,optimalCylinderId:best.id,rows,unit:{type:g?'seal':'empty',w:lw,h:lh,pitchX:lw+mg,setsPerUnit:1,items}};
+        }
+        // Zero in a simple row means contact, not a minimum for even spacing.
+        function simpleRowDistribution(rapport, width, gap){
+            if(gap!==0)return computeEvenCylinderDistribution(rapport,width,width+gap,gap);
+            const countLen=width>0&&Number.isFinite(width)?Math.max(0,Math.floor((rapport+1e-8)/width)):0;
+            const seam=countLen?Math.max(0,rapport-countLen*width):0;
+            return {countLen,evenPitchX:countLen?width:0,startX:seam/2,realInterval:countLen>1?0:countLen===1?seam:null};
         }
         function calcRectangle(rectState,mode,mg,sg){
             const isAuto=mode==="auto", oval=rectState.shape==='oval';
@@ -8631,7 +8731,7 @@ const printScaleMarkup=(()=>{
                 const matW = (lh * st) + (sg * (st - 1)) + 11;
                 let minInt = Infinity, bestCount=0, optId = CYLINDERS[0].id;
                 const rows = CYLINDERS.map(c => {
-                    const dist = computeEvenCylinderDistribution(c.rapport, lh>0?lw:0, lw + mg, mg);
+                    const dist = simpleRowDistribution(c.rapport, lh>0?lw:0, mg);
                     const cl = dist.countLen;
                     const iv = dist.realInterval;
                     const fillPct = (cl > 0 && lw > 0 && lh > 0) ? ((cl * st * lw * lh * (oval?Math.PI/4:1)) / (c.rapport * matW)) * 100 : null;
@@ -9225,6 +9325,8 @@ const printScaleMarkup=(()=>{
                 if ($('manualStreams')) $('manualStreams').value = mod.cfg.manualStreams;
 
                 const activeCalc = mod.cfg.selectedMode === 'manual' ? manualCalc : autoCalc;
+                $('flexZeroGapHint').hidden=!(state.tab==='rect'&&state.minGap===0&&!activeCalc.triangleValet&&!activeCalc.sealValet);
+                studio.querySelectorAll('.btn-quick-gap').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.gap===state.minGap)));
                 if (!mod.cfg.selectedCylinderId || !CYLINDERS.some(c => c.id === mod.cfg.selectedCylinderId)) {
                     mod.cfg.selectedCylinderId = activeCalc.optimalCylinderId;
                 }

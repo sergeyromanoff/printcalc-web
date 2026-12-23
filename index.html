@@ -60,8 +60,10 @@
 #settings .split-seam input{flex:0 0 auto;width:14px;height:14px;margin:0;accent-color:var(--teal)}
 #settings .split-seam:focus-within{outline:2px solid #3c6898;outline-offset:1px}
 .dieline-preview :is(path,line){vector-effect:non-scaling-stroke;stroke-width:1.25px}
-.night .box-dimensions{stroke:#8caadb}
-.night .box-dimensions text{fill:#d9e5f9}
+/* The drawing surface stays light in both themes. */
+.night .box-dimensions,.night .trial-dimensions{stroke:#304a72}
+.night .box-dimensions text,.night .trial-dimensions text{fill:#223451;font-weight:600}
+.night .box-dimensions line,.night .trial-dimensions line{vector-effect:non-scaling-stroke;stroke-width:1px}
 #foldPngStatus:empty{display:none}
 
 .a55-caption{display:inline}.a55-field-tag{display:inline-grid;place-items:center;width:1.29rem;height:1.29rem;border-radius:4px;background:var(--a55);color:#fff;font-weight:750}
@@ -126,7 +128,7 @@
 #flex-studio .btn-quick-gap[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--white)}
 .night #flex-studio .btn-quick-gap[aria-pressed="true"]{background:#91b8f1;border-color:#91b8f1;color:#182b48}
 #flex-studio .flex-drawing-frame{width:100%;display:block;margin:9px 0;flex:none}
-#flex-studio .flex-drawing-frame #diecutSvg{display:block;width:100%;height:auto;aspect-ratio:12/7}
+#flex-studio .flex-drawing-frame #diecutSvg{display:block;width:100%;height:auto;aspect-ratio:12/7}#diecutSvg.flex-pan-ready{cursor:grab;user-select:none}#diecutSvg.flex-panning,#diecutSvg.flex-panning *{cursor:grabbing!important}
 #flex-studio .flex-drawing-frame #diecutSvg:fullscreen{width:100vw;height:100vh}
 #flex-studio .studio-settings>.flex-cylinders>section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
 #flex-studio .studio-result>section+section>section.flex, #flex-studio .flex-blueprint>section{display:flex;flex-direction:column;align-items:stretch;min-width:0}
@@ -270,7 +272,7 @@ body:is([data-view="assembly"],[data-view="fold"]) #canvas:fullscreen,body:is([d
  position:relative;min-height:0;overflow:auto;border-radius:8px;
  background-color:#eceff4;background-image:radial-gradient(#ccd5e2 1px,transparent 1px);background-size:15px 15px;
 }
-#foldHost>svg{width:100%;height:100%;display:block}
+#foldHost>svg{width:100%;height:100%;display:block;transform-origin:50% 50%}#foldHost{overflow:hidden}#foldHost.fold-pan-ready{cursor:grab;user-select:none}#foldHost.fold-panning{cursor:grabbing}
 </style><script>
 /*! jspdf 4.2.1
 Copyright
@@ -777,7 +779,21 @@ body:has(.box-screen.pop-work){overflow:hidden}
 #flex-studio .flex-cylinders .flex-count-length{white-space:nowrap}
 
 
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.36</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+.trial-box-menu{--trial-bg:#fff4df;--trial-border:#e2b86e;--trial-ink:#75470c;--trial-label:#f1d29b;--trial-btn:#fffaf0;--trial-active:#99600b;--trial-active-text:#fff; margin-top:10px;padding:7px;border:1px solid var(--trial-border);border-radius:9px;background:var(--trial-bg)}
+.trial-box-menu>.choice-label{display:block;padding:5px 7px;border-radius:5px;background:var(--trial-label);color:var(--trial-ink);font-weight:760;letter-spacing:.01em}
+.trial-box-menu .trial-box-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}
+#settings .trial-box-menu .trial-box-grid button{background:var(--trial-btn);color:var(--trial-ink);border-color:var(--trial-border);font-size:12px;min-height:33px;font-weight:650}
+#settings .trial-box-menu .trial-box-grid button:hover{border-color:var(--trial-active)}
+#settings .trial-box-menu .trial-box-grid button[aria-pressed=true]{background:var(--trial-active);border-color:var(--trial-active);color:var(--trial-active-text)}
+.night .trial-box-menu{--trial-bg:#362c20;--trial-border:#8a6637;--trial-ink:#ffe2af;--trial-label:#5e4325;--trial-btn:#443423;--trial-active:#edb55d;--trial-active-text:#2c1b09}
+.trial-notice{border-left:3px solid #be8426;padding-left:7px;margin:7px 0;line-height:1.35}.night .trial-notice{color:#f2cb86}
+#views button[data-part]{background:#e5f4ea;border-color:#9ac9ae;color:#226040;font-weight:650}
+#views button[data-part]:hover{border-color:#32835a}
+#views button[data-part][aria-pressed=true]{background:#2f7953;border-color:#2f7953;color:#fff}
+.night #views button[data-part]{background:#233f35;border-color:#578e71;color:#c5eed4}
+.night #views button[data-part]:hover{border-color:#90cfa9}
+.night #views button[data-part][aria-pressed=true]{background:#90cfa9;border-color:#90cfa9;color:#153525}
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.51</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -1264,7 +1280,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
                     <span id="activeSubInfo" class="text-xs text-slate-600 font-medium hidden sm:inline truncate"></span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <button id="btnCopyParams" type="button" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold cursor-pointer">Копировать</button>
+                    <button id="btnFlexFit" type="button" title="Сбросить увеличение и перемещение" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold cursor-pointer">Весь раппорт</button><button id="btnCopyParams" type="button" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold cursor-pointer">Копировать</button>
                     <button id="btnDownloadPng" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Скачать PNG</button>
                     <button id="btnExportSvg" type="button" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">SVG 1:1 мм</button>
                 </div>
@@ -1334,7 +1350,7 @@ body:has(.box-screen.pop-work){overflow:hidden}
             </div>
 
             <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0">
-                <span id="footerHint">Нажмите на любую строку цилиндра в таблице «Автомат» или «Ручная», чтобы изменить чертёж</span>
+                <span id="footerHint">Колесо — зум; левая кнопка — перемещение. В ручной раскладке Shift + левая кнопка двигает вид.</span>
                 <span id="footerOptimalLegend" class="font-medium text-emerald-700">Метка ● — большее заполнение; при равенстве — меньший интервал.</span>
             </div>
         </section></section></div></div><div id="svgMeasureHost" style="position:fixed;left:-99999px;top:-99999px;width:1000px;height:1000px;visibility:hidden;pointer-events:none;"></div><div id="toastMessage" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
@@ -1399,7 +1415,7 @@ function mountAssembly(g){
  if(!liveAssembly)liveAssembly=makeAssembly();
  $('canvas').append(liveAssembly.host);
  liveAssembly.setBox(g);
- $('status').textContent='Потяни коробку, чтобы повернуть. Масштаб: колесо, щипок или кнопки + и −.';
+ $('status').textContent=(g.trial?'Тестовая 3D-модель. ':'')+'Потяни коробку, чтобы повернуть. Масштаб: колесо, щипок или кнопки + и −.';
  setMetrics(['Ширина',fmt(g.W)+' мм'],['Глубина',fmt(g.L)+' мм'],['Высота',fmt(g.H)+' мм']);
 }
 function makeAssembly(){
@@ -1476,8 +1492,11 @@ function makeAssembly(){
   for(const mat of state.material==='xray'?[front]:[front,back]){
    const mesh=new THREE.Mesh(geom.clone(),mat);mesh.position.copy(center);model.add(mesh);
   }
+  const curved=String(f.tag||'').startsWith('trial-curve'),crease=String(f.tag||'').startsWith('trial-curve-flap');
+  if((curved&&!crease)||f.tag==='trial-pillow-glue-inner'){geom.dispose();return;}
   const points=[];
-  for(const loop of [ns,...holes])for(let i=0;i<loop.length;i++)for(const q of [loop[i],loop[(i+1)%loop.length]])points.push(q.x-center.x,q.y-center.y,q.z-center.z);
+  if(crease){for(const q of ns.slice(0,2))points.push(q.x-center.x,q.y-center.y,q.z-center.z);}
+  else for(const loop of [ns,...holes])for(let i=0;i<loop.length;i++)for(const q of [loop[i],loop[(i+1)%loop.length]])points.push(q.x-center.x,q.y-center.y,q.z-center.z);
   const edges=new THREE.BufferGeometry();edges.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
   const lines=new THREE.LineSegments(edges,edge);lines.position.copy(center);model.add(lines);geom.dispose();
  }
@@ -2555,6 +2574,7 @@ function partDefinition(g){
  return {w:S.lw,h,body:geom(S.lw,h,S.shape)};
 }
 function splitConfig(g){
+ if(g?.trial)return g.parts||[];
  if(!g||!S.splitX2&&!S.splitX3&&!S.splitX4)return [];
  const cuts=['x2','x3','x4'].filter(k=>S['split'+k.toUpperCase()]);
  if(cuts.length>2)throw Error('Выбери одну или две линии разделения.');
@@ -2939,6 +2959,58 @@ function mountPricing(capacities,boxSplitLines){
   queueMicrotask(()=>{setupPanel(true);draw();});
  }});
 }
+// View-only controls: keep the SVG and its exported viewBox unmodified.
+const foldPan={x:0,y:0};
+const foldClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function clampFoldPan(w,h,zoom,x,y){
+ const xMax=Math.max(0,w*(zoom-1)/2),yMax=Math.max(0,h*(zoom-1)/2);
+ return{x:foldClamp(x,-xMax,xMax),y:foldClamp(y,-yMax,yMax)};
+}
+function zoomFoldAt(w,h,oldZoom,newZoom,x,y,px,py){
+ const k=newZoom/oldZoom;
+ return clampFoldPan(w,h,newZoom,px-(px-x)*k,py-(py-y)*k);
+}
+function applyFoldPan(host=$('foldHost')){
+ if(!host)return;
+ const svg=host.querySelector('svg');
+ if(!svg)return;
+ Object.assign(foldPan,clampFoldPan(host.clientWidth,host.clientHeight,S.zoom,foldPan.x,foldPan.y));
+ svg.style.transform='translate('+foldPan.x+'px,'+foldPan.y+'px) scale('+S.zoom+')';
+ svg.style.transformOrigin='50% 50%';
+ host.classList.toggle('fold-pan-ready',S.zoom>1);
+}
+function installFoldPan(){
+ const canvas=$('canvas');let drag=null;
+ const hostFor=e=>e.target instanceof Element?e.target.closest('#foldHost'):null;
+ const active=()=>S.mode==='offset'&&S.kind==='box'&&S.view==='fold';
+ canvas.addEventListener('wheel',e=>{
+  const host=hostFor(e);if(!host||!active()||e.ctrlKey||e.metaKey||!e.deltaY||drag)return;
+  e.preventDefault();
+  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?host.clientHeight:1);
+  const old=S.zoom,next=foldClamp(old*Math.exp(-foldClamp(delta,-300,300)*.0015),.5,2.5);
+  if(next===old)return;
+  const r=host.getBoundingClientRect();
+  Object.assign(foldPan,zoomFoldAt(host.clientWidth,host.clientHeight,old,next,foldPan.x,foldPan.y,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2));
+  S.zoom=next;applyFoldPan(host);
+ },{passive:false});
+ const finish=()=>{
+  if(!drag)return;const {host,id}=drag;drag=null;host.classList.remove('fold-panning');
+  if(host.hasPointerCapture?.(id))host.releasePointerCapture(id);
+ };
+ canvas.addEventListener('pointerdown',e=>{
+  const host=hostFor(e);if(!host||!active()||e.pointerType!=='mouse'||e.button!==0||S.zoom<=1)return;
+  e.preventDefault();finish();drag={host,id:e.pointerId,x:e.clientX,y:e.clientY};
+  host.setPointerCapture?.(e.pointerId);host.classList.add('fold-panning');document.getSelection()?.removeAllRanges();
+ });
+ window.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;if(!active()||!drag.host.isConnected||!(e.buttons&1)){finish();return;}
+  e.preventDefault();foldPan.x+=e.clientX-drag.x;foldPan.y+=e.clientY-drag.y;
+  drag.x=e.clientX;drag.y=e.clientY;applyFoldPan(drag.host);
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,e=>{if(drag&&e.pointerId===drag.id)finish();});
+ window.addEventListener('blur',finish);
+}
+
 function drawFold(g){
  foldJob=g;
  const host=$('foldHost');
@@ -2946,6 +3018,7 @@ function drawFold(g){
  // At the start the exact original flat dieline is shown orthographically.
  const q=BoxFold.render(g,{percent:S.foldPercent,azimuth:S.foldAzimuth,elevation:S.foldElevation,dimensions:S.dimensions});
  host.innerHTML=`<svg xmlns="${NS}" viewBox="${q.viewBox}" role="img" aria-label="Сборка коробки и размеры" style="transform:scale(${S.zoom})"><g>${q.art}</g></svg>`;
+ applyFoldPan(host);
  const label=$('foldPercentOutput'),range=$('foldPercent'),play=$('foldAnimate');
  if(label)label.textContent=Math.round(S.foldPercent)+'%';
  if(range&&Number(range.value)!==S.foldPercent)range.value=String(S.foldPercent);
@@ -2973,6 +3046,7 @@ function foldPreview(g){
  </div>`;drawFold(g);
  setMetrics(['Ширина',fmt(g.W)+' мм'],['Глубина',fmt(g.L)+' мм'],['Высота',fmt(g.H)+' мм']);
  output.client=BoxFold.clientSVG(g,{azimuth:S.foldAzimuth,elevation:S.foldElevation});
+ if(g.trial)$('status').textContent='Тестовый 3D-чертёж. Размеры номинальные L × W × H; физическую посадку проверь на образце.';
 }
 let foldPngPending=false;
 async function saveFoldPng(){
@@ -3529,7 +3603,107 @@ function pose(v,o){
  [y,z]=[y*cx-z*sx,y*sx+z*cx];[x,z]=[x*cy+z*sy,-x*sy+z*cy];[x,y]=[x*cz-y*sz,x*sz+y*cz];
  return [x+p.x,y+p.y,z+p.z];
 }
+// Visual folding model for the two experimental constructions.
+// 2D knives are generated independently; no changes to dieline or nesting.
+function trialFoldModel(g,percent){
+ const p=Math.max(0,Math.min(1,percent/100)),L=g.L,W=g.W,H=g.H,G=g.glueW;
+ const smooth=(a,b)=>{const t=Math.max(0,Math.min(1,(p-a)/(b-a)));return t*t*(3-2*t);};
+ const F=[],face=(points,tag)=>F.push({points,hole:null,tag});
+ const quad=(a,b,c,d,tag)=>face([a,b,c,d],tag);
+ if(g.boxType==='trial-matchbox'){
+  const T=g.d||.5, tray=g.parts[0], sleeve=g.parts[1], endH=H+2.5*T;
+  const endReturn=(tray.totalW-L)/2-endH;
+  const wall=Math.PI/2*smooth(0,.26), end=Math.PI/2*smooth(.23,.43), tuck=Math.PI*smooth(.43,.56);
+  const x=W/2,z=L/2;
+  quad([-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z],'trial-tray-base');
+  for(const side of [-1,1]){
+   const xwall=(v,u)=>[side*(x+v*Math.cos(wall)),v*Math.sin(wall),u];
+   quad(xwall(0,-z),xwall(H,-z),xwall(H,z),xwall(0,z),'trial-tray-wall');
+   const tabAngle=Math.PI/2*smooth(.15,.32),tab=Math.min(H,W*.45);
+   for(const e of [-1,1]){
+    const at=(v,q)=>[side*(x+v*Math.cos(wall)-q*Math.sin(tabAngle)*Math.sin(wall)),v*Math.sin(wall)+q*Math.sin(tabAngle)*Math.cos(wall),e*(z+q*Math.cos(tabAngle)-T*smooth(.22,.38))];
+    quad(at(0,0),at(H,0),at(H,tab),at(0,tab),'trial-tray-tab');
+   }
+   const ewall=(u,v)=>[u,v*Math.sin(end),side*(z+v*Math.cos(end))];
+   quad(ewall(-x,0),ewall(x,0),ewall(x,endH),ewall(-x,endH),'trial-tray-end');
+   const ret=(u,v)=>[u,endH*Math.sin(end)+v*Math.sin(end+tuck),side*(z+endH*Math.cos(end)+v*Math.cos(end+tuck)-2*T*smooth(.43,.56))];
+   // The end return wraps over the side tabs. The final portion rests inside the tray.
+   const returnHeight=Math.min(endReturn,endH-T),lockLength=Math.max(0,endReturn-returnHeight);
+   quad(ret(-x,0),ret(x,0),ret(x,returnHeight),ret(-x,returnHeight),'trial-tray-return');
+   if(lockLength>.001){
+    const lockAngle=Math.PI/2*smooth(.50,.59);
+    const tip=(u,q)=>{const a=ret(u,returnHeight),r=end+tuck-lockAngle;return[u,a[1]+q*Math.sin(r),a[2]+side*q*Math.cos(r)];};
+    quad(tip(-x,0),tip(x,0),tip(x,lockLength),tip(-x,lockLength),'trial-tray-lock');
+   }
+  }
+  // Sleeve folds around four consecutive scored panels, then slides axially
+  // over the finished tray. At 100% it is centred on the tray.
+  const sw=sleeve.W,sh=sleeve.H,sl=sleeve.L,sep=(tray.totalW+sl)/2+Math.max(12,H*.65);
+  const slide=smooth(.82,1),zc=sep*(1-slide),z0=zc-sl/2,z1=zc+sl/2;
+  const angles=[0,Math.PI/2*smooth(.32,.49),Math.PI/2*(smooth(.32,.49)+smooth(.47,.65)),Math.PI/2*(smooth(.32,.49)+smooth(.47,.65)+smooth(.62,.78))];
+  const widths=[sw,sh+T,sw,sh],corners=[[-sw/2,-T]];
+  for(let i=0;i<4;i++){const a=corners[i],r=angles[i];corners.push([a[0]+widths[i]*Math.cos(r),a[1]+widths[i]*Math.sin(r)]);}
+  const pt=(a,z)=>[a[0],a[1],z];
+  for(let i=0;i<4;i++)quad(pt(corners[i],z0),pt(corners[i+1],z0),pt(corners[i+1],z1),pt(corners[i],z1),'trial-sleeve-panel');
+  const ag=Math.PI*(1-.5*smooth(.70,.82)),start=corners[0],endp=[start[0]+G*Math.cos(ag),start[1]+G*Math.sin(ag)];
+  const ch=Math.min(G*Math.tan(Math.PI/12),sl*.15);
+  quad(pt(start,z0),pt(endp,z0+ch),pt(endp,z1-ch),pt(start,z1),'trial-sleeve-glue');
+  return F;
+ }
+ // Pillow: continuous curved side surfaces approximated by narrow facets.
+ // The longitudinal seam closes first; the two walls bow out together,
+ // followed by both pairs of curved end flaps. This is a visual mock-up,
+ // not a material/elasticity simulation, and uses nominal L/W/H.
+ const a=H/2,R=W*W/(8*a)+a/2,rot=Math.PI*smooth(0,.38),bow=smooth(.36,.69);
+ const kap=smooth(.67,.96),n=32,seamY=a*bow;
+ const curve=x=>Math.max(0,Math.sqrt(Math.max(0,R*R-x*x))-(R-a))/a;
+ const map=(k,u,z)=>{
+  const s=u/W, x=k===0?(-W/2+u):(W/2-u),f=curve(x),h=a*bow*f;
+  if(k===0)return[x,seamY-h,z];
+  return[W/2+u*Math.cos(rot)+h*Math.sin(rot),seamY+u*Math.sin(rot)-h*Math.cos(rot),z];
+ };
+ const ends=(k,u,e)=>{
+  const x=k===0?-W/2+u:W/2-u,delta=a*curve(x);
+  const h=map(k,u,e*(L/2-delta));
+  const flat=map(k,u,e*(L/2+delta));
+  const edgeY=seamY+(k===0?.72:-.72)*delta*bow;
+  const layer=k===1?Math.min(.18,delta*.03):0;
+  const close=[h[0],edgeY,e*(L/2-delta-layer)];
+  const f=k===0?smooth(.78,1):kap;
+  return[h,flat.map((v,i)=>v*(1-f)+close[i]*f)];
+ };
+ for(const k of [0,1]){
+  for(let i=0;i<n;i++){
+   const u=W*i/n,v=W*(i+1)/n,x=k===0?-W/2+u:W/2-u,y=k===0?-W/2+v:W/2-v;
+   const d=a*curve(x),dd=a*curve(y);
+   quad(map(k,u,-L/2+d),map(k,v,-L/2+dd),map(k,v,L/2-dd),map(k,u,L/2-d),'trial-curve-wall-'+k);
+   for(const e of [-1,1]){
+    const [s,t]=ends(k,u,e),[r,q]=ends(k,v,e);
+    if(i===0)face([s,r,q],'trial-curve-flap-'+k);
+    else if(i===n-1)face([s,r,t],'trial-curve-flap-'+k);
+    else quad(s,r,q,t,'trial-curve-flap-'+k);
+   }
+  }
+ }
+ // Glue tab attached to the opposite longitudinal edge; rotates behind the
+ // second wall as the seam becomes closed.
+ const y0=map(0,0,0)[1],ga=Math.PI*smooth(.22,.42),ch=Math.min(L*.15,G/Math.sqrt(3));
+ const trim=smooth(.36,.77);
+ const gt=(q,e)=>{
+  const qv=q*(1-trim)+Math.min(q,W*.85)*trim;
+  const x=-W/2-qv*Math.cos(ga),y=y0+qv*Math.sin(ga);
+  const delta=a*curve(foldClampVisual(x,-W/2,W/2));
+  const orig=L/2-ch*q/G;
+  const interior=Math.max(0,L/2-delta-Math.min(.35,delta*.06));
+  return[x,y,e*(orig*(1-trim)+Math.min(orig,interior)*trim)];
+ };
+ function foldClampVisual(v,min,max){return Math.max(min,Math.min(max,v));}
+ for(let i=0;i<12;i++){const q=G*i/12,r=G*(i+1)/12;quad(gt(q,-1),gt(r,-1),gt(r,1),gt(q,1),p>=.42?'trial-pillow-glue-inner':'trial-pillow-glue');}
+ return F;
+}
+
 function model(g,pct=100){
+ if(g?.trial)return trialFoldModel(g,pct);
  if(!g||![g.W,g.L,g.H].every(v=>Number.isFinite(v)&&v>0))throw Error('Некорректная геометрия коробки.');
  if(!Number.isFinite(pct))throw Error('Некорректный процент сборки.');
  state.foldPct=Math.max(0,Math.min(100,pct));rebuild3dBox(g);
@@ -3651,17 +3825,66 @@ function nearerRegion(rect,front,back){
  }
  return out;
 }
+// SVG drawing only: merge contiguous facets into one continuous outline per
+// curved wall and each flap. WebGL still uses the unmodified 3D mesh.
+function trialPillowDrawingFaces(faces,percent){
+ const F=[],rest=[];
+ const add=(points,tag,end=null,layer=null)=>F.push({points,hole:null,tag,end,layer});
+ for(const f of faces)if(!String(f.tag||'').startsWith('trial-curve'))rest.push(f);
+ for(let k=0;k<2;k++){
+  const walls=faces.filter(f=>f.tag==='trial-curve-wall-'+k);
+  if(walls.length){
+   const left=[walls[0].points[0],...walls.map(f=>f.points[1])];
+   const right=[walls[0].points[3],...walls.map(f=>f.points[2])];
+   add([...left,...right.reverse()],'trial-pillow-wall-'+k);
+  }
+  const ends=faces.filter(f=>f.tag==='trial-curve-flap-'+k);
+  if(percent>=99)continue;
+  for(let j=0;j<2;j++){
+   const strip=ends.filter((_,i)=>i%2===j);
+   if(strip.length<2)continue;
+   const hinge=[strip[0].points[0],...strip.map(f=>f.points[1])];
+   const free=[strip[0].points[0],...strip.slice(0,-1).map(f=>f.points[2]),strip.at(-1).points[1]];
+   // Duplicate end points are harmless but unnecessary.
+   add([...hinge,...free.slice(1,-1).reverse()],'trial-pillow-end-'+k+'-'+j,j,k);
+  }
+ }
+ // In the closed technical drawing show the outer end surface between
+ // both curved score lines as one continuous lens; internal overlap is
+ // already represented by the WebGL model and must not protrude in SVG.
+ if(percent>=99){
+  for(let j=0;j<2;j++){
+   const sides=[0,1].map(k=>faces.filter(f=>f.tag==='trial-curve-flap-'+k).filter((_,i)=>i%2===j));
+   if(sides.every(side=>side.length)){
+    const hinge=side=>[side[0].points[0],...side.map(f=>f.points[1])];
+    add([...hinge(sides[0]),...hinge(sides[1])],'trial-pillow-end-closed-'+j,j,0);
+   }
+  }
+ }
+ return [...F,...rest];
+}
+
 function render(g,{percent=100,azimuth=.62,elevation=.45,dimensions=false,dimensionColors}={}){
  if(![azimuth,elevation].every(Number.isFinite))throw Error('Некорректный поворот.');
  elevation=Math.min(1.4,Math.max(-1.4,elevation));
  const c=Math.cos(azimuth),s=Math.sin(azimuth),v=Math.sin(elevation),u=Math.cos(elevation);
  const screen=([x,y,z])=>[c*x+s*z,-u*y-v*(s*x-c*z),v*y-u*(s*x-c*z)];
- const faces=model(g,percent).map(({points,hole,tag},id)=>{
+ const raw=model(g,percent);
+ const smoothPillow=g.trial&&g.boxType==='trial-pillow';
+ const faces=(smoothPillow?trialPillowDrawingFaces(raw,percent):raw).map(({points,hole,tag,end,layer},id)=>{
   const pp=points.map(screen),hh=hole?.map(screen)||[];
   const px=pp.map(p=>p[0]),py=pp.map(p=>p[1]);
   const extent=[Math.min(...px),Math.min(...py),Math.max(...px),Math.max(...py)];
-  return {pp,hh,tag,id,extent,plane:percent>=65?depthPlane(pp):null,depth:pp.reduce((sum,q)=>sum+q[2],0)/pp.length};
- }).sort((a,b)=>a.depth-b.depth);
+  return {pp,hh,tag,id,end,layer,extent,plane:percent>=65?depthPlane(pp):null,depth:pp.reduce((sum,q)=>sum+q[2],0)/pp.length};
+ });
+ if(smoothPillow&&percent>=99){
+  // Put the external flap over the inner flap at the same end only.
+  for(let j=0;j<2;j++){const same=faces.filter(f=>f.end===j);if(same.length===2){
+   const depth=(same[0].depth+same[1].depth)/2;
+   same.forEach(f=>{f.depth=depth+(f.layer===0?.0001:-.0001);});
+  }}
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
  const all=faces.flatMap(x=>x.pp), xs=all.map(a=>a[0]),ys=all.map(a=>a[1]);
  const minX=Math.min(...xs),minY=Math.min(...ys),w=Math.max(...xs)-minX,h=Math.max(...ys)-minY,pad=Math.max(w,h)*.09;
  const loop=pts=>pts.length?'M'+pts.map(p=>fmt(p[0])+','+fmt(p[1])).join('L')+'Z':'';
@@ -3670,8 +3893,16 @@ function render(g,{percent=100,azimuth=.62,elevation=.45,dimensions=false,dimens
  const maskRect=[minX-2,minY-2,w+4,h+4].map(fmt);
  const defs=[];
  let art=faces.map((f,i)=>{
-  const {pp,hh,tag,id,extent,plane}=f;
-  const shape=`<path${tag?' data-box-face="'+tag+'"':''} d="${loop(pp)}${loop(hh)}" fill="${fills[id%fills.length]}" fill-rule="evenodd" stroke="#394760" stroke-width="1.15" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+  const {pp,hh,tag,id,extent,plane,layer}=f;
+  if(tag==='trial-pillow-glue-inner'&&percent>=70)return '';
+  if(tag==='trial-tray-tab'&&percent>=60)return '';
+  
+  const curved=String(tag||'').startsWith('trial-curve');
+  const pillowWall=String(tag||'').startsWith('trial-pillow-wall');
+  const pillowEnd=String(tag||'').startsWith('trial-pillow-end');
+  const faceFill=pillowWall?(tag.endsWith('-0')?'#ead7b9':'#f5e8d0'):pillowEnd?(layer===0?'#dcc29d':'#e6d0b0'):curved?(tag.endsWith('-0')?'#e4c8a5':'#f3e6cf'):fills[id%fills.length];
+  const faceStroke=pillowWall||pillowEnd?'#526079':curved?faceFill:'#394760';
+  const shape=`<path${tag?' data-box-face="'+tag+'"':''} d="${loop(pp)}${loop(hh)}" fill="${faceFill}" fill-rule="evenodd" stroke="${faceStroke}" stroke-width="${curved?.35:1.15}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`+(String(tag||'').startsWith('trial-curve-flap')?`<path d="M${fmt(pp[0][0])},${fmt(pp[0][1])} L${fmt(pp[1][0])},${fmt(pp[1][1])}" fill="none" stroke="#916f4f" stroke-width=".7" vector-effect="non-scaling-stroke"/>`:'');
   if(!plane||!['tuck','dust2','dust4','glue'].includes(tag))return shape;
   const [l,t,r,b]=extent, hidden=[];
   for(const other of faces.slice(0,i)){
@@ -5087,6 +5318,100 @@ function uniformGrid(zoneW,zoneH,ps,gap){
 
 root.HogwartsContour=Object.freeze({extractPhotoContours,extractImageData,packPhotoSet:calculatePhotoSetLayoutForFormat,alignShape:getAlignedNormalizedShape,verifyPacking,toSvgParts,packPhotoSetAsync});
 })(globalThis);
+</script><script>
+/* Offline test: analytic pillow and two-piece matchbox. No server dependency. */
+const TrialFoodBoxes=(()=>{
+ const specs={"pillow":{"type":"box_pillow","source":"https://die-lines.com/boxes/pillow","standard":null,"params":[{"default":118,"kind":"number","max":600,"min":30,"name":"length","step":1},{"default":70,"kind":"number","max":400,"min":20,"name":"width","step":1},{"default":25,"kind":"number","max":250,"min":5,"name":"height","step":1},{"default":45,"kind":"number","max":200,"min":15,"name":"side","show":"p.shape == 'deep'","step":1},{"default":"classic","kind":"choice","name":"shape","options":["classic","deep","hang"],"select":true},{"default":"glue","kind":"choice","name":"closure","options":["glue","tabs"],"show":"p.shape != 'hang'"},{"default":40,"kind":"number","max":60,"min":25,"name":"tab_height","show":"p.shape == 'hang'","step":1},{"default":"sombrero","kind":"choice","name":"hole","options":["sombrero","round"],"show":"p.shape == 'hang'"},{"default":false,"kind":"bool","name":"notch"},{"default":true,"kind":"bool","name":"dims"},{"default":"3","kind":"choice","name":"bleed","options":["0","3","5"]}],"defaults":{"bleed":"3","closure":"glue","dims":"true","height":"25","hole":"sombrero","length":"118","notch":"false","shape":"classic","side":"45","tab_height":"40","width":"70"},"constraints":[{"expr":"p.width <= p.length","field":"width","severity":"error"},{"expr":"p.height >= 0.15 * p.width - 1000 * (p.shape == 'deep')","field":"height","severity":"error"},{"expr":"p.height <= 0.41 * p.width + 1000 * (p.shape == 'deep')","field":"height","severity":"error"},{"expr":"p.height - p.side >= 0.15 * p.width - 1000 * (p.shape != 'deep')","field":"side","severity":"error"},{"expr":"p.height - p.side <= 0.41 * p.width + 1000 * (p.shape != 'deep')","field":"side","severity":"error"},{"expr":"p.length >= 45 - 1000 * (p.shape != 'hang')","field":"length","severity":"error"},{"expr":"Math.max(p.length, p.width, p.height) <= 8 * Math.min(p.length, p.width, p.height)","field":null,"severity":"warn"}],"size_presets":[{"length":115,"width":85,"height":30},{"length":90,"width":70,"height":25},{"length":150,"width":100,"height":30},{"length":180,"width":100,"height":35},{"length":75,"width":55,"height":20}],"default_preview_blank_mm":[143.0,155.0]},"matchbox":{"type":"box_matchbox","source":"https://die-lines.com/boxes/matchbox","standard":null,"params":[{"default":164,"kind":"number","max":600,"min":30,"name":"length","step":1},{"default":55,"kind":"number","max":600,"min":30,"name":"width","step":1},{"default":21,"kind":"number","max":400,"min":10,"name":"height","step":1},{"kind":"preset","name":"preset","options":[0.4,0.6,1.0,1.5,2.8,3.0,4.0,4.3,4.8,6.8,null],"target":"t"},{"default":0.4,"kind":"number","max":7,"min":0.3,"name":"t","step":0.1},{"default":true,"kind":"bool","name":"dims"},{"default":"3","kind":"choice","name":"bleed","options":["0","3","5"]}],"defaults":{"bleed":"3","dims":"true","height":"21","length":"164","t":"0.4","width":"55"},"constraints":[{"expr":"p.t <= p.height / 5","field":"t","severity":"error"},{"expr":"Math.max(p.length, p.width, p.height) <= 14 * Math.min(p.length, p.width, p.height)","field":null,"severity":"warn"}],"size_presets":[{"length":44,"width":44,"height":15},{"length":84,"width":84,"height":14},{"length":164,"width":55,"height":21},{"length":216,"width":71,"height":27},{"length":257,"width":85,"height":29}],"default_preview_blank_mm":[462.7,176.0]}}, reference={"w":462.7,"h":176.0,"cut":[[[128.4,136.5],[210.0,136.5],[210.4,136.1],[230.2,136.1],[230.34,136.09],[230.47,136.05],[230.6,135.99],[230.71,135.91],[230.81,135.81],[230.89,135.7],[230.95,135.57],[230.99,135.44],[231.0,135.3],[231.0,116.7],[230.99,116.56],[230.95,116.43],[230.89,116.3],[230.81,116.19],[230.71,116.09],[230.6,116.01],[230.47,115.95],[230.34,115.91],[230.2,115.9],[210.13,115.9],[210.0,115.77],[210.0,115.63],[210.13,115.5],[232.0,115.5],[232.4,115.1],[253.8,115.1],[253.8,100.63],[255.43,99.0],[255.8,99.0],[256.8,98.0],[256.8,78.0],[255.8,77.0],[255.43,77.0],[253.8,75.37],[253.8,60.9],[232.4,60.9],[232.0,60.5],[210.13,60.5],[210.0,60.37],[210.0,60.23],[210.13,60.1],[230.2,60.1],[230.34,60.09],[230.47,60.05],[230.6,59.99],[230.71,59.91],[230.81,59.81],[230.89,59.7],[230.95,59.57],[230.99,59.44],[231.0,59.3],[231.0,40.7],[230.99,40.56],[230.95,40.43],[230.89,40.3],[230.81,40.19],[230.71,40.09],[230.6,40.01],[230.47,39.95],[230.34,39.91],[230.2,39.9],[210.4,39.9],[210.0,39.5],[128.4,39.5],[46.8,39.5],[46.4,39.9],[26.6,39.9],[26.46,39.91],[26.33,39.95],[26.2,40.01],[26.09,40.09],[25.99,40.19],[25.91,40.3],[25.85,40.43],[25.81,40.56],[25.8,40.7],[25.8,59.3],[25.81,59.44],[25.85,59.57],[25.91,59.7],[25.99,59.81],[26.09,59.91],[26.2,59.99],[26.33,60.05],[26.46,60.09],[26.6,60.1],[46.67,60.1],[46.8,60.23],[46.8,60.37],[46.67,60.5],[24.8,60.5],[24.4,60.9],[3.0,60.9],[3.0,75.37],[1.37,77.0],[1.0,77.0],[0.0,78.0],[0.0,98.0],[1.0,99.0],[1.37,99.0],[3.0,100.63],[3.0,115.1],[24.4,115.1],[24.8,115.5],[46.67,115.5],[46.8,115.63],[46.8,115.77],[46.67,115.9],[26.6,115.9],[26.46,115.91],[26.33,115.95],[26.2,116.01],[26.09,116.09],[25.99,116.19],[25.91,116.3],[25.85,116.43],[25.81,116.56],[25.8,116.7],[25.8,135.3],[25.81,135.44],[25.85,135.57],[25.91,135.7],[25.99,135.81],[26.09,135.91],[26.2,135.99],[26.33,136.05],[26.46,136.09],[26.6,136.1],[46.4,136.1],[46.8,136.5],[128.4,136.5]],[[209.1,99.0],[210.4,99.0],[210.4,77.0],[209.1,77.0],[209.1,99.0]],[[46.4,99.0],[47.7,99.0],[47.7,77.0],[46.4,77.0],[46.4,99.0]],[[296.8,176.0],[462.7,176.0],[462.7,16.0],[458.62,0.0],[300.88,0.0],[296.8,16.0],[296.8,176.0]]],"crease":[[210.4,115.5,210.4,99.0],[210.4,77.0,210.4,60.5],[232.4,115.1,232.4,60.9],[210.0,136.5,210.0,115.77],[210.0,60.23,210.0,39.5],[46.4,115.5,46.4,99.0],[46.4,77.0,46.4,60.5],[24.4,115.1,24.4,60.9],[46.8,136.5,46.8,115.77],[46.8,60.23,46.8,39.5],[46.67,115.5,210.13,115.5],[46.67,60.5,210.13,60.5],[296.8,153.0,462.7,153.0],[296.8,96.2,462.7,96.2],[296.8,72.8,462.7,72.8],[296.8,16.0,462.7,16.0]]};
+ const list=[['trial-matchbox','Пенал','Пенал · лоток и обечайка'],['trial-pillow','Подушка','Коробка-подушка']];
+ const is=k=>list.some(a=>a[0]===k);
+ const param=(k,n)=>specs[k.slice(6)].params.find(a=>a.name===n);
+ function defaults(k){let p=specs[k.slice(6)].defaults;return{trialL:+p.length,trialW:+p.width,trialH:+p.height,trialT:0.5,trialGlue:15,trialNotches:true};}
+ const n=x=>+x.toFixed(5);
+ const ln=(x1,y1,x2,y2)=>({x1:n(x1),y1:n(y1),x2:n(x2),y2:n(y2)});
+ const poly=points=>points.map(([x,y],i)=>(i?'L':'M')+' '+n(x)+' '+n(y)).join(' ')+' Z';
+ function range(v,min,max,label){if(!Number.isFinite(v)||v<min||v>max)throw Error(label+': '+min+'–'+max+' мм.');}
+ function validate(s){
+  let k=s.boxType,L=s.trialL,W=s.trialW,H=s.trialH,G=s.trialGlue,t=0.5;
+  range(G,5,50,'Клеевой клапан');
+  if(k==='trial-pillow'){
+   // The classic circular flap is a minor arc with sagitta H/2
+   // and chord W. Its radius formula is valid up to a semicircle.
+   // Both opposing inward fold arcs have sagitta H/2; L-H is
+   // the remaining central panel width at their closest point.
+   for(const [v,label] of [[L,'Длина'],[W,'Ширина'],[H,'Высота']])range(v,.01,10000,label);
+   if(H>W)throw Error('Высота H не может быть больше ширины W: круговые клапаны выйдут за границы стенки.');
+   if(H>=L)throw Error('Высота H должна быть меньше длины L: торцевые беговки иначе соприкоснутся или пересекутся.');
+  }else{
+   for(const [key,v,label] of [['length',L,'Длина'],['width',W,'Ширина'],['height',H,'Высота']]){let p=param(k,key);range(v,p.min,p.max,label);}
+   if(t>H/5)throw Error('Высота лотка слишком мала для технологического припуска.');
+  }
+ }
+ // ECMA A55.20.01.01 notch pattern from the existing Hogwarts lock:
+ // same 5 mm horizontal span, 2.4 mm skew, 10 mm pitch, 6 mm margin;
+ // rotated onto the horizontal glue flap. No cut outside narrow glue flap.
+ function glueNotches(start,end,G,chamfer,enabled){
+  let a=[];if(!enabled||G<10.5)return a;
+  for(let x=start+chamfer+6;x<=end-chamfer-6+1e-8;x+=10)a.push(ln(x+1.2,G-10,x-1.2,G-5));
+  return a;
+ }
+ function base(k,w,h,path,extras={}){
+  return{trial:true,boxType:k,totalW:n(w),totalH:n(h),outerPath:path,displayCutPath:path,innerCuts:[],glueNotchLines:[],creases:[],creasePaths:[],glueW:0,p4W:1,...extras};
+ }
+ function pillow(s){
+  const L=s.trialL,W=s.trialW,H=s.trialH,G=s.trialGlue,a=H/2,b=a+L,R=(W*W/(8*a)+a/2),ch=Math.min(L*.15,G/Math.sqrt(3));
+  const y1=G,y2=G+W,y3=G+2*W;
+  const A=(x,y,sweep)=>' A '+n(R)+' '+n(R)+' 0 0 '+sweep+' '+n(x)+' '+n(y);
+  // True circular arcs; all four fold arcs share their endpoints with the cut.
+  const outer='M '+n(a+ch)+' 0 L '+n(b-ch)+' 0 L '+n(b)+' '+n(y1)+A(b,y2,1)+A(b,y3,1)+' L '+n(a)+' '+n(y3)+A(a,y2,1)+A(a,y1,1)+' Z';
+  const cp=[
+    'M '+n(b)+' '+n(y1)+A(b,y2,0),
+    'M '+n(b)+' '+n(y2)+A(b,y3,0),
+    'M '+n(a)+' '+n(y1)+A(a,y2,1),
+    'M '+n(a)+' '+n(y2)+A(a,y3,1)
+  ];
+  return base(s.boxType,L+H,y3,outer,{name:'Подушка',L,W,H,glueW:G,creases:[ln(a,y1,b,y1),ln(a,y2,b,y2)],creasePaths:cp,glueNotchLines:glueNotches(a,b,G,ch,s.trialNotches),xTicks:[0,a,b,L+H],yTicks:[0,G,G+W,G+2*W],conservative:false,sameDefault:true});
+ }
+ function interp(xs,ys,x){if(x<=xs[0])return ys[0];if(x>=xs.at(-1))return ys.at(-1);let i=1;while(x>xs[i])i++;return ys[i-1]+(x-xs[i-1])*(ys[i]-ys[i-1])/(xs[i]-xs[i-1]);}
+ function matchbox(s){
+  const L=s.trialL,W=s.trialW,H=s.trialH,t=0.5,G=s.trialGlue;
+  // Drawer geometry uses reference's panel allowances, keeping slots and
+  // material compensation locally dependent on thickness instead of global scaling.
+  const trayW=L+4*H+7*t+6,trayH=W+2*H,side=(trayW-L)/2,p=H+2.5*t,slot=t+.9;
+  const xa=[0,3,24.4,46.4,46.8,47.7,209.1,210,210.4,232.4,253.8,256.8];
+  const xb=[0,3,side-p,side,side+t,side+slot,side+L-slot,side+L-t,side+L,side+L+p,trayW-3,trayW];
+  if(xb.some((x,i)=>i&&x<=xb[i-1]))throw Error('Недостаточный размер для пазов лотка.');
+  const ya=[0,21,37.5,59.5,76,97],yb=[0,H,H+.3*W,H+.7*W,H+W,2*H+W];
+  const map=([x,y])=>[interp(xa,xb,x),interp(ya,yb,y-39.5)];
+  const trayOuter=poly(reference.cut[0].map(map));
+  const trayCuts=reference.cut.slice(1,3).map(p=>poly(p.map(map)));
+  const trayCreases=reference.crease.filter(a=>a[0]<280&&a[2]<280).map(([x,y,X,Y])=>ln(...map([x,y]),...map([X,Y])));
+  const tray=base(s.boxType,trayW,trayH,trayOuter,{name:'Лоток',L,W,H,d:t,innerCuts:trayCuts,creases:trayCreases,xTicks:[0,side-p,side,side+L,side+L+p,trayW],yTicks:[0,H,H+W,trayH],sourceX:0,sourceY:0});
+  // Both opening ends stay open. All four panel creases are parallel to the
+  // sliding direction. Only the glue flap changes when G is edited.
+  const sleeveL=L+2*t+1.1,sw=W+2*t+1,sh=H+2*t+1.2;
+  const panel=[G,G+sw,G+sw+sh+t,G+2*sw+sh+t,G+2*sw+2*sh+t];
+  const sleeveH=panel.at(-1),ch=Math.min(G*Math.tan(Math.PI/12),sleeveL*.15);
+  const sleeveOuter=poly([[ch,0],[sleeveL-ch,0],[sleeveL,G],[sleeveL,sleeveH],[0,sleeveH],[0,G]]);
+  const sleeve=base(s.boxType,sleeveL,sleeveH,sleeveOuter,{name:'Обечайка',L:sleeveL,W:sw,H:sh,d:t,glueW:G,creases:panel.slice(0,-1).map(y=>ln(0,y,sleeveL,y)),glueNotchLines:glueNotches(0,sleeveL,G,ch,s.trialNotches),xTicks:[0,sleeveL],yTicks:[0,...panel],sourceX:trayW+25,sourceY:0});
+  const X=trayW+25+sleeveL,Y=Math.max(trayH,sleeveH);
+  return base(s.boxType,X,Y,poly([[0,0],[X,0],[X,Y],[0,Y]]),{name:'Пенал',L,W,H,d:t,glueW:G,parts:[tray,sleeve],conservative:true,sameDefault:L===164&&W===55&&H===21&&t===.4});
+ }
+ function geometry(s){validate(s);return s.boxType==='trial-pillow'?pillow(s):matchbox(s);}
+ function dimensions(g,fmt,annot=false,sharedScale=Math.max(g.totalW,g.totalH)){
+  const w=g.totalW,h=g.totalH,m=sharedScale,f=m*.024,tick=m*.005,d=m*.052,offset=m*.075;
+  const line=(x1,y1,x2,y2)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
+  const text=(x,y,v,angle=0,font=f)=>'<text stroke="none" font-size="'+font+'" x="'+x+'" y="'+y+'"'+(angle?' transform="rotate('+angle+' '+x+' '+y+')"':'')+'>'+v+'</text>';
+  const hd=(a,b,y,label)=>line(a,y,b,y)+line(a,y-tick,a,y+tick)+line(b,y-tick,b,y+tick)+text((a+b)/2,y-1.5*tick,label,0,Math.min(f,(b-a)*.88/(label.length*.58)));
+  const vd=(a,b,x,label)=>line(x,a,x,b)+line(x-tick,a,x+tick,a)+line(x-tick,b,x+tick,b)+text(x-tick*1.8,(a+b)/2,label,-90,Math.min(f,(b-a)*.88/(label.length*.58)));
+  let art=hd(0,w,-d,fmt(w)+' мм')+vd(0,h,-d,fmt(h)+' мм');
+  const xt=g.xTicks||[0,w],yt=g.yTicks||[0,h];
+  if(xt.length>2){for(let i=1;i<xt.length;i++)art+=hd(xt[i-1],xt[i],h+offset,fmt(xt[i]-xt[i-1]));}
+  if(yt.length>2){for(let i=1;i<yt.length;i++)art+=vd(yt[i-1],yt[i],w+offset,fmt(yt[i]-yt[i-1]));}
+  return '<g class="trial-dimensions" fill="#304a72" stroke="#304a72" stroke-width="'+m*.0012+'" font-family="system-ui" text-anchor="middle">'+art+'</g>';
+ }
+ return{specs,list,is,param,defaults,geometry,dimensions,glueNotches};
+})();
+
 </script><script>'use strict';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const nums=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
@@ -5135,7 +5460,8 @@ function polygonPath(w,h,sides){
 }
 const geom=(w,h,type)=>type==='poly'?path(polygonPath(w,h,S.polySides)):type==='oval'||type==='circle'?ellipse(w,h):(type==='triangle'||type==='triangle_right')?path(`M ${type==='triangle_right'?0:w/2} 0 L ${w} ${h} H 0 Z`):rect(w,h);
 const sheetPreset=[['350×500','35 × 50'],['500×700','50 × 70']];
-const boxes=[['ecma055','Замок','Замок · A55.20.01.01'],['ecma020','Встречные','Встречные клапаны · A20'],['autolock','Автодно','Автодно · A60']];
+const standardBoxes=[['ecma055','Замок','Замок · A55.20.01.01'],['ecma020','Встречные','Встречные клапаны · A20'],['autolock','Автодно','Автодно · A60']];
+const boxes=[...standardBoxes,...TrialFoodBoxes.list]; const trialBoxCache={};
 const shapes=[['rect','Прямоуг.','Прямоугольник'],['oval','Овал'],['triangle','Треугольник']];
 const offsetSections=[['figures','Фигуры','pickLabel'],['boxes','Коробки','pickBox'],['svg','Свой SVG','pickOwnSvg'],['photo','По фото','pickPhoto']];
 function offsetNav(){
@@ -5182,8 +5508,9 @@ function setupPanel(reopen=false){
   const split=`<details class="task-panel tone-seam"><summary>Разделить развёртку</summary><div class="split-seams" role="group" aria-label="Швы разделения">${seamRow}</div>${seamOptions?`<div class="task-subpanel tone-glue">${seamOptions}</div>`:''}<div class="task-subpanel tone-layout">${choices('splitLayout','Раскладка частей',[['sets','Комплектами'],['separate','По листам']])}</div><p class="hint">Можно выбрать одну или две линии. Основной SVG развёртки остаётся цельным.</p></details>`;
   const dustFields=S.boxType==='ecma020'?row(...[['boxDustP2','Высота пыльника P2, мм'],['boxDustP4','Высота пыльника P4, мм']].map(([key,label])=>field(key,label).replace(' autocomplete=', ' placeholder="Авто" autocomplete=')))+'<p class="hint">Высота каждого бокового пыльника сверху и снизу. Пустое поле = авто.</p>':'';
   const orderTitle='<label class="field">Название заказа<input type="text" id="offsetOrderName" maxlength="90" autocomplete="off" placeholder="Для имени PDF"></label>';
-  const box=choices('boxType','Конструкция',boxes)+row(field('boxW','Ширина'),field('boxL','Глубина'),field('boxH','Высота'))+field('run','Тираж, шт.')+check('boxAutoSheet','Автораскладка на листе')+
-  `<details class="task-panel tone-glue"><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${dustFields}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split+
+  const trial=TrialFoodBoxes.is(S.boxType);
+  const box=choices('boxType','Конструкция',standardBoxes)+choices('boxType','Новые коробки · тест',TrialFoodBoxes.list).replace('class="choices"','class="choices trial-box-menu"').replace('choice-row','choice-row trial-box-grid')+(trial?trialBoxFields():row(field('boxW','Ширина'),field('boxL','Глубина'),field('boxH','Высота')))+field('run','Тираж, шт.')+check('boxAutoSheet','Автораскладка на листе')+(trial?'':(
+  `<details class="task-panel tone-glue"><summary>Клапаны и припуски</summary>${row(field('boxD','Припуск'),field('boxGlueW','Клей'),field('boxTuckH','Язычок'))}${check('boxGlueNotches','Насечки под клей')}${dustFields}${S.boxType==='ecma055'?check('boxBottomSwapped','Поменять нижние клапаны'):''}</details>`+extraA55+split))+
   (S.boxAutoSheet?'':btn('forward','Разложить на листе →','primary full'));
   const labels=choices('shape','Форма',[...shapes,['poly','Многоугольник'],['seal','Пломба'],['trapezoid','Трапеция']]).replace('choice-row','choice-row offset-shape-grid')+triangleType('shape')+
   (S.shape==='trapezoid'?row(field('trapTop','Ширина верха'),field('trapBottom','Ширина низа'))+row(field('trapH','Высота'),field('run','Тираж, шт.')):S.shape==='seal'?row(field('sealW','Ширина верха'),field('sealH','Высота верха'))+row(field('sealTailW','Ширина хвостика'),field('sealTailH','Длина хвостика'))+'<p class="hint">Длина хвостика считается от нижнего края овала.</p>'+field('run','Тираж, шт.'):S.shape==='circle'?row(field('lw','Диаметр'),field('run','Тираж, шт.')):row(field('lw','Ширина'),field('lh','Высота'),field('run','Тираж, шт.'))+(S.shape==='poly'?field('polySides','Углов (3–24)'):''));
@@ -5204,13 +5531,22 @@ function setupPanel(reopen=false){
  if(opened)$('settings').querySelectorAll('details').forEach((x,i)=>{if(i<opened.length)x.open=opened[i];});
  if(S.shape==='photo'&&S.kind==='label')writePhotoPanel();
 }
+function trialBoxFields(){
+ const k=S.boxType, p=(id)=>TrialFoodBoxes.param(k,id);
+ let info='<p class="hint trial-notice">Тестовая конструкция. Проверь физическую сборку перед изготовлением ножа. 3D — визуальная модель, без расчёта упругости картона.</p>';
+ let body=row(field('trialL','Длина L'),field('trialW','Ширина W'),field('trialH','Высота H'));
+ body+='<details class="task-panel tone-glue" open><summary>Клеевой клапан</summary>'+field('trialGlue','Клей, мм')+check('trialNotches','Насечки под клей')+'</details>';
+ if(k==='trial-matchbox')body+='<p class="hint">Лоток и обечайка. Размеры L/W/H задаются для лотка; клеевой клапан относится только к обечайке.</p>'+choices('splitLayout','Раскладка частей',[['sets','Комплектами'],['separate','По отдельным листам']]);
+ return body+info;
+}
 const boxFields=['boxL','boxW','boxH','boxD','boxGlueW','boxTuckH','boxGlueNotches','boxBottomSwapped','boxDustP2','boxDustP4','boxType'];
 function currentBox(){
+ if(TrialFoodBoxes.is(S.boxType))return TrialFoodBoxes.geometry(S);
  const {glue:glueMin,tuck:tuckMin}=boxFlapMins(S.boxType),panelMin=S.boxType==='ecma020'?5:20;
  if(S.boxL<panelMin||S.boxL>800||S.boxW<panelMin||S.boxW>800||S.boxH<20||S.boxH>1200||S.boxD<0||S.boxD>5||S.boxGlueW<glueMin||S.boxGlueW>50||S.boxTuckH<tuckMin||S.boxTuckH>50)throw Error('Проверь размеры: ширина и глубина '+panelMin+'–800 мм, высота 20–1200 мм, припуск 0–5 мм, клей '+glueMin+'–50 мм, язычок '+tuckMin+'–50 мм.');
  return boxGeometry({...Object.fromEntries(boxFields.map(k=>[k,S[k]])),...(S.boxType==='ecma055'?BoxA55.params(S):{}),a55AutoFormula:S.a55AutoFormula});
 }
-function boxArt(g){return `<g stroke="#ff0000">${path(g.outerPath)}${g.innerCuts.map(path).join('')}${g.glueNotchLines.map(x=>line(x.x1,x.y1,x.x2,x.y2)).join('')}</g><g stroke="#0000ff">${g.creases.map(x=>line(x.x1,x.y1,x.x2,x.y2)).join('')}</g>`;}
+function boxArt(g){if(g.parts)return g.parts.map(p=>`<g transform="translate(${p.sourceX} ${p.sourceY})">${boxArt(p)}</g>`).join('');return `<g stroke="#ff0000">${path(g.trial?g.displayCutPath:g.outerPath)}${g.innerCuts.map(path).join('')}${g.glueNotchLines.map(x=>line(x.x1,x.y1,x.x2,x.y2)).join('')}</g><g stroke="#0000ff">${g.creases.map(x=>line(x.x1,x.y1,x.x2,x.y2)).join('')}${(g.creasePaths||[]).map(path).join('')}</g>`;}
 const count=(space,len,gap)=>Math.max(0,Math.floor((space+gap+1e-8)/(len+gap)));
 function pack(W,H,w,h,gap,rot,preferred=null){
  const opts=rot==='0'?[[w,h,0]]:rot==='90'?[[h,w,90]]:[[w,h,0],[h,w,preferred===270?270:90]];
@@ -5659,15 +5995,16 @@ function draw(){
         return `<g class="split-die-part" data-die-part="${i}" transform="translate(${off} ${y})">
           <g class="dieline-preview"><path d="${p.outerPath}" fill="${color}" fill-opacity=".10" stroke="none"/>${boxArt(p)}</g>
           <text x="${cx}" y="${-y-scale*(S.dimensions?.119:.042)}" text-anchor="middle" fill="currentColor" stroke="none" font-size="${fs}" font-weight="750">${p.name}</text>
-          ${S.dimensions?boxDimensions(p,fmt,false,scale):''}
+          ${S.dimensions?(p.trial?TrialFoodBoxes.dimensions(p,fmt,false,scale):boxDimensions(p,fmt,false,scale)):''}
         </g>`;
       }).join('');
       preview(sumW+gap*(parts.length-1),maxH,sections,S.dimensions?.133:.057);
     }else{
       const annotated=g.isEcma055&&S.a55ShowLetters;
-      preview(part.w,part.h,'<g class="dieline-preview">'+part.body+'</g>'+(S.dimensions?boxDimensions(g,fmt,annotated):'')+(annotated?a55Annotations(g,S.dimensions):''),annotated?(S.dimensions?.18:.10):S.dimensions?.15:.055);
+      preview(part.w,part.h,'<g class="dieline-preview">'+part.body+'</g>'+(S.dimensions?(g.trial?TrialFoodBoxes.dimensions(g,fmt):boxDimensions(g,fmt,annotated)):'')+(annotated?a55Annotations(g,S.dimensions):''),annotated?(S.dimensions?.18:.10):S.dimensions?.15:.055);
     }
     $('status').innerHTML='<span><i class="swatch" style="background:#ff0000"></i>Рез</span><span><i class="swatch" style="background:#0000ff"></i>Биговка</span><span>Размер развёртки в мм</span>';
+    if(g.trial)$('status').append(g.parts?' · Лоток и обечайка, размеры каждой части.':' · Дуги реза и беговки.');
     if(Math.min(g.L,g.W)<20 && g.glueW>g.p4W) $('status').append(' · Клеевой клапан шире боковой стенки. Проверь размер перед высечкой.');
     if(parts.length)setMetrics(...parts.map(p=>[p.name,fmt(p.totalW)+' × '+fmt(p.totalH)+' мм']));
     else setMetrics(['Ширина',fmt(part.w)+' мм'],['Высота',fmt(part.h)+' мм'],['Конструкция',boxes.find(a=>a[0]===S.boxType)[1].split(' · ')[0]]);
@@ -5849,7 +6186,8 @@ async function leaveBoxScreen(){
 }
 document.addEventListener('fullscreenchange',()=>syncBoxScreen());
 $('fullscreenParams').addEventListener('change',()=>syncBoxScreen());
-function setView(view){if(view!=='fold'||S.view!=='fold')stopDrawingAnimation();S.view=view;S.zoom=1;draw();}
+function setView(view){if(view!=='fold'||S.view!=='fold')stopDrawingAnimation();S.view=view;S.zoom=1;foldPan.x=foldPan.y=0;draw();}
+installFoldPan();
 (()=>{
  const canvas=$('canvas');
  let drag=null,blockClick=false;
@@ -5926,7 +6264,11 @@ document.addEventListener('click',async e=>{
   const key=t.dataset.choice,value=t.value;
   if(String(S[key])===value)return;
   if(key==='preset')[S.sw,S.sh]=value.split('×').map(Number);
-  else S[key]=value;
+  else if(key==='boxType'){
+   if(TrialFoodBoxes.is(S.boxType))trialBoxCache[S.boxType]=Object.fromEntries(Object.keys(TrialFoodBoxes.defaults(S.boxType)).map(k=>[k,S[k]]));
+   S.boxType=value;S.splitPartIndex=0;
+   if(TrialFoodBoxes.is(value)){Object.assign(S,TrialFoodBoxes.defaults(value),trialBoxCache[value]||{});}
+  }else S[key]=value;
   if(key==='shape'&&S.offsetSection==='figures'){S.figureShape=value;if(!['oval','circle'].includes(value)&&S.layoutMode==='staggered')S.layoutMode='auto';}
   // Carton dimensions and lid tuck are shared by all constructions.
   if(key==='boxType'&&S.boxAutoSheet&&!boxFullscreen()){S.view='sheet';S.zoom=1;}
@@ -5962,7 +6304,7 @@ document.addEventListener('click',async e=>{
  case 'foldAnimate':startFold();break;
  case 'foldZoomOut':S.zoom=Math.max(.5,S.zoom/1.18);draw();break;
  case 'foldZoomIn':S.zoom=Math.min(2.5,S.zoom*1.18);draw();break;
- case 'foldReset':S.foldAzimuth=.62;S.foldElevation=.45;S.zoom=1;draw();break;
+ case 'foldReset':S.foldAzimuth=.62;S.foldElevation=.45;S.zoom=1;foldPan.x=foldPan.y=0;draw();break;
  case 'foldLeft':S.foldAzimuth-=.24;draw();break;
  case 'foldRight':S.foldAzimuth+=.24;draw();break;
  case 'photoTrace':traceOffsetPhoto();break;
@@ -6007,7 +6349,7 @@ $('settings').addEventListener('input',e=>{
   const v=dust&&!t.value.trim()?'':cleanNum(t.value);
   if((dust&&v==='')||(t.value.trim()!==''&&Number.isFinite(v))){
     S[t.id]=v;
-    if(S.kind==='box'&&S.boxAutoSheet&&['boxW','boxL','boxH','boxD','boxGlueW','boxTuckH','boxDustP2','boxDustP4'].includes(t.id)&&S.view!=='sheet'&&!boxFullscreen()){S.view='sheet';S.zoom=1;}
+    if(S.kind==='box'&&S.boxAutoSheet&&['boxW','boxL','boxH','boxD','boxGlueW','boxTuckH','boxDustP2','boxDustP4','trialL','trialW','trialH','trialT','trialGlue'].includes(t.id)&&S.view!=='sheet'&&!boxFullscreen()){S.view='sheet';S.zoom=1;}
     draw();
   }
  }else if(t.type==='checkbox'){
@@ -9462,19 +9804,46 @@ const printScaleMarkup=(()=>{
         function setupDrag() {
             const svg = $('diecutSvg'); if (!svg) return;
 
+            // ViewBox navigation does not touch item positions, layout or exports.
+            const vbW=960,vbH=560,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+            let zoom=1,vx=0,vy=0,panCtx=null;
+            const clientToSvg=(clientX,clientY)=>{
+                const matrix=svg.getScreenCTM();if(!matrix)return null;
+                const point=svg.createSVGPoint();point.x=clientX;point.y=clientY;
+                return point.matrixTransform(matrix.inverse());
+            };
+            const setViewBox=(z,x,y)=>{
+                zoom=clamp(z,1,5);
+                const w=vbW/zoom,h=vbH/zoom;
+                vx=clamp(x,0,vbW-w);vy=clamp(y,0,vbH-h);
+                svg.setAttribute('viewBox',[vx,vy,w,h].join(' '));
+                svg.classList.toggle('flex-pan-ready',zoom>1);
+            };
+            const finishPan=()=>{
+                if(!panCtx)return;
+                const id=panCtx.id;panCtx=null;svg.classList.remove('flex-panning');
+                if(svg.hasPointerCapture?.(id))svg.releasePointerCapture(id);
+            };
+            const startPan=e=>{
+                if(zoom<=1||e.button!==0||e.pointerType!=='mouse')return;
+                e.preventDefault();panCtx={id:e.pointerId,x:e.clientX,y:e.clientY};
+                svg.setPointerCapture?.(e.pointerId);svg.classList.add('flex-panning');
+                document.getSelection()?.removeAllRanges();
+            };
+            $('btnFlexFit')?.addEventListener('click',()=>{finishPan();setViewBox(1,0,0);});
+            svg.addEventListener('wheel',e=>{
+                if(dragCtx||panCtx||e.ctrlKey||e.metaKey||!e.deltaY)return;
+                const a=clientToSvg(e.clientX,e.clientY);if(!a)return;
+                e.preventDefault();
+                const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?svg.clientHeight:1);
+                const next=clamp(zoom*Math.exp(-clamp(delta,-300,300)*.0015),1,5);
+                if(next===zoom)return;
+                const k=zoom/next;setViewBox(next,a.x-(a.x-vx)*k,a.y-(a.y-vy)*k);
+            },{passive:false});
             const clientToMm = (clientX, clientY) => {
-                const rect = svg.getBoundingClientRect();
-                if (!rect.width || !rect.height) return { mmX: 0, mmY: 0 };
-                const vbW = 960, vbH = 560;
-                const scaleFit = Math.min(rect.width / vbW, rect.height / vbH);
-                const drawW = vbW * scaleFit, drawH = vbH * scaleFit;
-                const offX = (rect.width - drawW) / 2, offY = (rect.height - drawH) / 2;
-                const svgX = (clientX - rect.left - offX) / scaleFit;
-                const svgY = (clientY - rect.top - offY) / scaleFit;
-                return {
-                    mmX: (svgX - lastBlueprintMeta.webX) / lastBlueprintMeta.scale,
-                    mmY: (svgY - lastBlueprintMeta.webY) / lastBlueprintMeta.scale
-                };
+                const pt=clientToSvg(clientX,clientY);
+                if(!pt||!lastBlueprintMeta.scale)return {mmX:0,mmY:0};
+                return {mmX:(pt.x-lastBlueprintMeta.webX)/lastBlueprintMeta.scale,mmY:(pt.y-lastBlueprintMeta.webY)/lastBlueprintMeta.scale};
             };
 
             const findItemAtMm = (items, mmX, mmY) => {
@@ -9494,8 +9863,9 @@ const printScaleMarkup=(()=>{
             };
 
             svg.addEventListener('pointerdown', e => {
-                const mod = getActiveMod(); if (!mod.cfg.freeMove) return;
-                const items = mod.getFreeItems(); if (!items.length) return;
+                if(e.button!==0||dragCtx||panCtx)return;
+                const mod = getActiveMod(); if (!mod.cfg.freeMove||e.shiftKey){startPan(e);return;}
+                const items = mod.getFreeItems(); if (!items.length){startPan(e);return;}
                 const { mmX, mmY } = clientToMm(e.clientX, e.clientY);
 
                 let it = null;
@@ -9505,7 +9875,7 @@ const printScaleMarkup=(()=>{
                     if (isFinite(idx) && items[idx]) it = items[idx];
                 }
                 if (!it) it = findItemAtMm(items, mmX, mmY);
-                if (!it) return;
+                if (!it){startPan(e);return;}
 
                 e.preventDefault();
                 mod.cfg.selectedFreeUid = it.uid;
@@ -9526,6 +9896,13 @@ const printScaleMarkup=(()=>{
             });
 
             window.addEventListener('pointermove', e => {
+                if(panCtx){
+                    if(e.pointerId!==panCtx.id)return;
+                    if(!(e.buttons&1)){finishPan();return;}
+                    const a=clientToSvg(panCtx.x,panCtx.y),b=clientToSvg(e.clientX,e.clientY);
+                    if(a&&b){e.preventDefault();setViewBox(zoom,vx+a.x-b.x,vy+a.y-b.y);panCtx.x=e.clientX;panCtx.y=e.clientY;}
+                    return;
+                }
                 const mod = getActiveMod(); if (!dragCtx || !mod.cfg.freeMove) return;
                 const items = mod.getFreeItems(), it = items.find(x => x.uid === dragCtx.uid); if (!it) return;
                 const { mmX, mmY } = clientToMm(e.clientX, e.clientY);
@@ -9552,8 +9929,11 @@ const printScaleMarkup=(()=>{
                     autoFitCylinderAndMaterial(true); updateAll();
                 }
             };
-            window.addEventListener('pointerup', end);
-            window.addEventListener('pointercancel', end);
+            const endPointer=e=>{if(panCtx&&e.pointerId===panCtx.id)finishPan();else end();};
+            window.addEventListener('pointerup',endPointer);
+            window.addEventListener('pointercancel',endPointer);
+            svg.addEventListener('lostpointercapture',finishPan);
+            window.addEventListener('blur',finishPan);
         }
 
         function downloadPng() {
@@ -10315,7 +10695,7 @@ const printScaleMarkup=(()=>{
     // Deliberately opt in lengths, not other numeric controls such as copies,
     // costs, angle, or zoom. Delegation includes regenerated SVG/photo fields.
     const offsetLengths = new Set([
-        'lw','lh','gap','ml','mr','mt','mb','boxL','boxW','boxH','boxD','boxGlueW','boxTuckH','boxDustP2','boxDustP4',
+        'lw','lh','gap','ml','mr','mt','mb','boxL','boxW','boxH','boxD','boxGlueW','boxTuckH','boxDustP2','boxDustP4','trialL','trialW','trialH','trialT','trialGlue',
         'a55TopB','a55TopC','a55TopD','a55TopE','a55BotB','a55BotC','a55BotD','a55BotF','a55BotG','a55BotK','a55BotR',
         'trapTop','trapBottom','trapH','sealW','sealH','sealTailW','sealTailH','fw','fh','lg','fg'
     ]);

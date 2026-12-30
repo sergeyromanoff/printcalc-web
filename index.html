@@ -796,13 +796,14 @@ body:has(.box-screen.pop-work){overflow:hidden}
 .night #views button[data-part][aria-pressed=true]{background:#90cfa9;border-color:#90cfa9;color:#153525}
 /* Flexo run estimate: compact, consistent with the existing workspace. */
 #flex-studio .flex-run-card{border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--white)}
-#flex-studio .flex-run-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}
+#flex-studio .flex-run-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:7px}
+@media(max-width:600px){#flex-studio .flex-run-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #flex-studio .flex-run-results>div{min-width:0;background:var(--mint);padding:6px 4px;border-radius:5px;text-align:center}
 #flex-studio .flex-run-results span{display:block;font-size:10px;color:var(--muted);line-height:1.2}
 #flex-studio .flex-run-results strong{display:block;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.35;margin-top:2px}
 #flex-studio .flex-run-note{font-size:11px;line-height:1.35;color:var(--muted);margin:5px 0 0}
 #flex-studio #inputOrderQty[aria-invalid=true]{border-color:#b94d42}
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.53</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.54</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -832,8 +833,9 @@ body:has(.box-screen.pop-work){overflow:hidden}
                         <div><span>На оборот, шт.</span><strong id="runLabelsPerTurn">—</strong></div>
                         <div><span title="Количество полных оборотов цилиндра">Прогоны</span><strong id="runTurns">—</strong></div>
                         <div><span>Метраж, м</span><strong id="runMeters">—</strong></div>
+                        <div><span title="Чистый метраж × ширина материала">Площадь, м²</span><strong id="runArea">—</strong></div>
                     </div>
-                    <p id="runNote" class="flex-run-note">Чистый метраж без приладки и отходов.</p>
+                    <p id="runNote" class="flex-run-note">Чистый расход без приладки и отходов.</p>
                 </div>
 
                 <!-- МОДУЛЬ 1: ПРЯМОУГОЛЬНИК -->
@@ -9736,37 +9738,44 @@ const printScaleMarkup=(()=>{
         const validRunQuantity = n => Number.isSafeInteger(n) && n>0 && n<=RUN_QTY_MAX;
         const runInteger = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
         const runLength = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
-        function calculateRun(quantity,labelsPerTurn,rapportMm){
+        function calculateRun(quantity,labelsPerTurn,rapportMm,materialWidthMm){
             if(!validRunQuantity(quantity)||!Number.isSafeInteger(labelsPerTurn)||labelsPerTurn<1||!(rapportMm>0)||!Number.isFinite(rapportMm))return null;
             const turns=Math.ceil(quantity/labelsPerTurn);
             // Cylinder developments are specified to the micron (three decimals in mm).
             // Round the material up to a whole millimeter, never below the required length.
             const microns=turns*Math.round(rapportMm*1000);
             if(!Number.isSafeInteger(microns))return null;
-            return {turns,meters:Math.ceil(microns/1000)/1000,produced:turns*labelsPerTurn};
+            const meters=Math.ceil(microns/1000)/1000;
+            const area=Number.isFinite(materialWidthMm)&&materialWidthMm>0?meters*materialWidthMm/1000:null;
+            return {turns,meters,area,produced:turns*labelsPerTurn};
         }
         function getRunEstimate(){
             const c=currentCalc, mod=getActiveMod(), row=c?.activeRow;
             if(!c||c.runInvalid||!row||!(row.rapport>0))return {count:0,reason:'Сначала получите корректную раскладку.'};
-            let count=row.totalLabels;
+            let count=row.totalLabels, materialWidth=c.activeCalc?.materialWidth;
             if(mod.cfg.freeMove){
-                const items=mod.getFreeItems();
-                if(items.some(it=>{const b=getPolyBounds(getWorldPoly(it));return !Number.isFinite(b.minX)||b.minX < -0.0001 || b.maxX > row.rapport+0.0001;}))
+                const items=mod.getFreeItems(), bounds=items.map(it=>getPolyBounds(getWorldPoly(it)));
+                if(bounds.some(b=>!Number.isFinite(b.minX)||!Number.isFinite(b.maxX)||b.minX < -0.0001 || b.maxX > row.rapport+0.0001))
                     return {count:0,reason:'Есть фигуры за пределами раппорта.'};
                 count=items.length;
+                // Same web width as normalizeFreeVertical, without moving the shapes.
+                const minY=Math.min(...bounds.map(b=>b.minY)), maxY=Math.max(...bounds.map(b=>b.maxY));
+                materialWidth=count&&Number.isFinite(minY)&&Number.isFinite(maxY)?Math.max(11,maxY-minY+11):null;
             }
             if(!Number.isSafeInteger(count)||count<=0)return {count:0,reason:'Нет этикеток на выбранном цилиндре.'};
-            return {count, row, estimate:calculateRun(state.orderQuantity,count,row.rapport)};
+            return {count, row, materialWidth, estimate:calculateRun(state.orderQuantity,count,row.rapport,materialWidth)};
         }
         function syncRunEstimate(){
             const r=getRunEstimate(), input=$('inputOrderQty'), result=r.estimate;
             $('runLabelsPerTurn').textContent=r.count?runInteger.format(r.count):'—';
             $('runTurns').textContent=result?runInteger.format(result.turns):'—';
             $('runMeters').textContent=result?runLength.format(result.meters):'—';
+            $('runArea').textContent=result?.area!=null?runLength.format(result.area):'—';
+            $('runArea').title=Number.isFinite(r.materialWidth)&&r.materialWidth>0?`Ширина материала: ${runLength.format(r.materialWidth)} мм`:'';
             const invalid=input.validity.badInput||Boolean(input.value&&!validRunQuantity(Number(input.value)));
             input.setAttribute('aria-invalid',String(invalid));
             const multi=state.tab!=='rect'?' Тираж — суммарное количество всех этикеток, не каждого вида.':'';
-            $('runNote').textContent=invalid?'Укажите целое количество от 1 до 1 000 000 000.':r.reason||((r.row?.label||'')+' • '+(getActiveMod().cfg.selectedMode==='manual'?'ручная':'авто')+' • чистый метраж, без приладки и отходов.'+multi);
+            $('runNote').textContent=invalid?'Укажите целое количество от 1 до 1 000 000 000.':r.reason||((r.row?.label||'')+' • '+(getActiveMod().cfg.selectedMode==='manual'?'ручная':'авто')+' • чистый расход, без приладки и отходов.'+multi);
         }
         function updateAll() {
             if(svgJob && svgJob.key!==svgKey())stopSvgJob();
@@ -10061,7 +10070,7 @@ const printScaleMarkup=(()=>{
                 : '';
             const txt = `${activeRow.label} - ${fmt(activeRow.rapport, 3)}mm (${activeRow.countLength}*${activeCalc.streams}) - ${state.orderName || 'НАЗВАНИЕ'}\nРежим: ${modeLbl}\nШирина материала: ${fmt(mod.cfg.freeMove ? lastBlueprintMeta.matWidthMm : activeCalc.materialWidth, 1)} мм${fillLine}`;
             const r=getRunEstimate(), est=r.estimate;
-            const runLine=est?`\nТираж: ${runInteger.format(state.orderQuantity)} шт.\nНа оборот: ${runInteger.format(r.count)} шт.\nПрогоны: ${runInteger.format(est.turns)}\nЧистый метраж: ${runLength.format(est.meters)} м (без приладки и отходов)`:'';
+            const runLine=est?`\nТираж: ${runInteger.format(state.orderQuantity)} шт.\nНа оборот: ${runInteger.format(r.count)} шт.\nПрогоны: ${runInteger.format(est.turns)}\nЧистый метраж: ${runLength.format(est.meters)} м (без приладки и отходов)${est.area!=null?`\nЧистая площадь материала: ${runLength.format(est.area)} м²`:''}`:'';
             const ta = document.createElement('textarea'); ta.value = txt+runLine; ta.style.position = 'fixed'; ta.style.left = '-9999px';
             document.body.appendChild(ta); ta.select();
             try { document.execCommand('copy'); showToast('Сводка скопирована'); } catch (e) {}

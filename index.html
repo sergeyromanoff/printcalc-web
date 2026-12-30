@@ -794,7 +794,15 @@ body:has(.box-screen.pop-work){overflow:hidden}
 .night #views button[data-part]{background:#233f35;border-color:#578e71;color:#c5eed4}
 .night #views button[data-part]:hover{border-color:#90cfa9}
 .night #views button[data-part][aria-pressed=true]{background:#90cfa9;border-color:#90cfa9;color:#153525}
-</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.52</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
+/* Flexo run estimate: compact, consistent with the existing workspace. */
+#flex-studio .flex-run-card{border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--white)}
+#flex-studio .flex-run-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px}
+#flex-studio .flex-run-results>div{min-width:0;background:var(--mint);padding:6px 4px;border-radius:5px;text-align:center}
+#flex-studio .flex-run-results span{display:block;font-size:10px;color:var(--muted);line-height:1.2}
+#flex-studio .flex-run-results strong{display:block;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.35;margin-top:2px}
+#flex-studio .flex-run-note{font-size:11px;line-height:1.35;color:var(--muted);margin:5px 0 0}
+#flex-studio #inputOrderQty[aria-invalid=true]{border-color:#b94d42}
+</style></head><body><header><div class="header-inner"><h1 class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#103F33"/><path fill="#DDF2DF" d="M17 13h20v10q0 3 3 3h10v24q0 5-5 5H18q-5 0-5-5V18q0-5 4-5Z"/><path d="M39 13v8q0 3 3 3h8z" fill="#DDF2DF"/><path fill="none" stroke="#103F33" stroke-width="1.9" stroke-linecap="round" d="M16 19h9m-5-3v9m20 22h10m-4-4v9"/><path fill="#FFAD60" d="M50 6q1 5 6 6-5 1-6 6-1-5-6-6 5-1 6-6Z"/></svg></span>Типографский Хогвартс</h1><div class="head-end"><span class="tag">ВЕРСИЯ 1.2.53</span><button id="btnInstallApp" type="button" aria-label="На экран домой" title="На экран домой">⌂</button><button id="colorMode" type="button" aria-label="Ночная тема" aria-pressed="false" title="Ночная тема">◐</button></div></div></header>
 <main class="wrap"><div class="top"><nav class="tabs" aria-label="Способ печати"><button data-mode="offset">Офсет</button><button data-mode="flexo">Флексо</button></nav><p class="subtitle" id="subtitle">Коробки и этикетки для листовой печати</p></div>
 <section id="flex-studio" hidden><div class="studio-grid"><aside class="studio-settings"><nav class="flex-tabs" aria-label="Источник изделий"><div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
                     <button id="tabRect" type="button" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate" data-tab="rect">
@@ -815,6 +823,17 @@ body:has(.box-screen.pop-work){overflow:hidden}
                 <div>
                     <label for="inputOrderName" class="block text-xs font-semibold text-slate-700 mb-1">Название</label>
                     <input id="inputOrderName" type="text" value="НАЗВАНИЕ" placeholder="Введите название заказа" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 outline-none text-sm font-medium transition">
+                </div>
+
+                <div id="flexRunCard" class="flex-run-card">
+                    <label for="inputOrderQty" class="block text-xs font-semibold text-slate-700 mb-1">Количество этикеток (шт.)</label>
+                    <input id="inputOrderQty" type="number" min="1" max="1000000000" step="1" inputmode="numeric" placeholder="Например, 60000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 outline-none text-sm font-mono-num font-semibold">
+                    <div class="flex-run-results" aria-live="polite">
+                        <div><span>На оборот, шт.</span><strong id="runLabelsPerTurn">—</strong></div>
+                        <div><span title="Количество полных оборотов цилиндра">Прогоны</span><strong id="runTurns">—</strong></div>
+                        <div><span>Метраж, м</span><strong id="runMeters">—</strong></div>
+                    </div>
+                    <p id="runNote" class="flex-run-note">Чистый метраж без приладки и отходов.</p>
                 </div>
 
                 <!-- МОДУЛЬ 1: ПРЯМОУГОЛЬНИК -->
@@ -6516,7 +6535,7 @@ const printScaleMarkup=(()=>{
         const STORAGE_KEY = 'print_hogwarts_flexo_v11';
 
         let state = {
-            tab: 'rect', orderName: 'НАЗВАНИЕ', minGap: 2, globalStreams: 1, streamGap: 3,
+            tab: 'rect', orderName: 'НАЗВАНИЕ', orderQuantity: null, minGap: 2, globalStreams: 1, streamGap: 3,
             magnetOnRotate: true, autoCylinder: true, masterSync: true, keepAngleOnRenest: true, trimOverflowInFree: true
         };
 
@@ -6633,7 +6652,7 @@ const printScaleMarkup=(()=>{
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    orderName: state.orderName, minGap: state.minGap, globalStreams: state.globalStreams, streamGap: state.streamGap,
+                    orderName: state.orderName, orderQuantity: state.orderQuantity, minGap: state.minGap, globalStreams: state.globalStreams, streamGap: state.streamGap,
                     width: rectState.width, height: rectState.height, sealDims:rectState.sealDims, sealValet:rectState.sealValet!==false, trapValet:rectState.trapValet!==false, sealAngle:rectState.sealAngle, trapAngle:rectState.trapAngle, trapezoidDims:rectState.trapezoidDims, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
                     comboPackShape: comboState.packShape, comboNestStrategy: comboState.nestStrategy,
                     comboShapes: comboShapes.map(s => ({ id: s.id, name: s.name, widthMm: s.widthMm, heightMm: s.heightMm, qtyInSet: s.qtyInSet, rotLock: s.rotLock || 'auto' }))
@@ -6647,6 +6666,7 @@ const printScaleMarkup=(()=>{
                 if (!raw) return;
                 const p = JSON.parse(raw);
                 if (typeof p.orderName === 'string') state.orderName = p.orderName;
+                if (validRunQuantity(p.orderQuantity)) state.orderQuantity = p.orderQuantity;
                 if (isFinite(p.minGap)) state.minGap = p.minGap;
                 if (isFinite(p.globalStreams)) state.globalStreams = p.globalStreams;
                 if (isFinite(p.streamGap)) state.streamGap = p.streamGap;
@@ -9711,6 +9731,43 @@ const printScaleMarkup=(()=>{
             if ($('badgeFlipped')) $('badgeFlipped').classList.toggle('hidden', !(it && it.isFlipped));
         }
 
+        // A run is one complete revolution of the selected cylinder, across all lanes.
+        const RUN_QTY_MAX = 1000000000;
+        const validRunQuantity = n => Number.isSafeInteger(n) && n>0 && n<=RUN_QTY_MAX;
+        const runInteger = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+        const runLength = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
+        function calculateRun(quantity,labelsPerTurn,rapportMm){
+            if(!validRunQuantity(quantity)||!Number.isSafeInteger(labelsPerTurn)||labelsPerTurn<1||!(rapportMm>0)||!Number.isFinite(rapportMm))return null;
+            const turns=Math.ceil(quantity/labelsPerTurn);
+            // Cylinder developments are specified to the micron (three decimals in mm).
+            // Round the material up to a whole millimeter, never below the required length.
+            const microns=turns*Math.round(rapportMm*1000);
+            if(!Number.isSafeInteger(microns))return null;
+            return {turns,meters:Math.ceil(microns/1000)/1000,produced:turns*labelsPerTurn};
+        }
+        function getRunEstimate(){
+            const c=currentCalc, mod=getActiveMod(), row=c?.activeRow;
+            if(!c||c.runInvalid||!row||!(row.rapport>0))return {count:0,reason:'Сначала получите корректную раскладку.'};
+            let count=row.totalLabels;
+            if(mod.cfg.freeMove){
+                const items=mod.getFreeItems();
+                if(items.some(it=>{const b=getPolyBounds(getWorldPoly(it));return !Number.isFinite(b.minX)||b.minX < -0.0001 || b.maxX > row.rapport+0.0001;}))
+                    return {count:0,reason:'Есть фигуры за пределами раппорта.'};
+                count=items.length;
+            }
+            if(!Number.isSafeInteger(count)||count<=0)return {count:0,reason:'Нет этикеток на выбранном цилиндре.'};
+            return {count, row, estimate:calculateRun(state.orderQuantity,count,row.rapport)};
+        }
+        function syncRunEstimate(){
+            const r=getRunEstimate(), input=$('inputOrderQty'), result=r.estimate;
+            $('runLabelsPerTurn').textContent=r.count?runInteger.format(r.count):'—';
+            $('runTurns').textContent=result?runInteger.format(result.turns):'—';
+            $('runMeters').textContent=result?runLength.format(result.meters):'—';
+            const invalid=input.validity.badInput||Boolean(input.value&&!validRunQuantity(Number(input.value)));
+            input.setAttribute('aria-invalid',String(invalid));
+            const multi=state.tab!=='rect'?' Тираж — суммарное количество всех этикеток, не каждого вида.':'';
+            $('runNote').textContent=invalid?'Укажите целое количество от 1 до 1 000 000 000.':r.reason||((r.row?.label||'')+' • '+(getActiveMod().cfg.selectedMode==='manual'?'ручная':'авто')+' • чистый метраж, без приладки и отходов.'+multi);
+        }
         function updateAll() {
             if(svgJob && svgJob.key!==svgKey())stopSvgJob();
             const isSvg=state.tab==='svg', dirty=isSvg&&(!svgResult||svgResult.key!==svgKey()), running=!!svgJob;
@@ -9812,7 +9869,7 @@ const printScaleMarkup=(()=>{
                 if ($('trimOverflowToggleWrap')) $('trimOverflowToggleWrap').classList.toggle('hidden', !isFree);
                 if ($('btnRetileModule')) $('btnRetileModule').classList.toggle('hidden', !(isFree && (state.tab === 'combo_rect' || state.tab === 'svg' || state.tab === 'photo')));
 
-                currentCalc = { autoCalc, manualCalc, activeCalc, activeRow };syncFit();
+                currentCalc = { autoCalc, manualCalc, activeCalc, activeRow, runInvalid:dirty||(isSvg&&running)||(state.tab==='rect'&&(isSeal?!seal:isTrap?!trap:!(rectState.width>0&&rectState.height>0))) };syncFit();syncRunEstimate();
                 if ($('diecutSvg')) {
                     $('diecutSvg').style.touchAction = isFree ? 'none' : 'auto';
                     $('diecutSvg').innerHTML = buildSvgMarkup(activeCalc, activeRow, { forExport: false, useFree: isFree });
@@ -9822,7 +9879,7 @@ const printScaleMarkup=(()=>{
                     syncRotateUI();
                     updateUndoButtonUI(mod);
                 }
-            } catch (err) { console.error(err); }
+            } catch (err) { console.error(err); currentCalc=null;syncRunEstimate(); }
         }
 
         /* =========================================================================
@@ -10003,7 +10060,9 @@ const printScaleMarkup=(()=>{
                 ? `\nЗаполнение полотна: ${activeRow.fillPct.toFixed(1)}%`
                 : '';
             const txt = `${activeRow.label} - ${fmt(activeRow.rapport, 3)}mm (${activeRow.countLength}*${activeCalc.streams}) - ${state.orderName || 'НАЗВАНИЕ'}\nРежим: ${modeLbl}\nШирина материала: ${fmt(mod.cfg.freeMove ? lastBlueprintMeta.matWidthMm : activeCalc.materialWidth, 1)} мм${fillLine}`;
-            const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+            const r=getRunEstimate(), est=r.estimate;
+            const runLine=est?`\nТираж: ${runInteger.format(state.orderQuantity)} шт.\nНа оборот: ${runInteger.format(r.count)} шт.\nПрогоны: ${runInteger.format(est.turns)}\nЧистый метраж: ${runLength.format(est.meters)} м (без приладки и отходов)`:'';
+            const ta = document.createElement('textarea'); ta.value = txt+runLine; ta.style.position = 'fixed'; ta.style.left = '-9999px';
             document.body.appendChild(ta); ta.select();
             try { document.execCommand('copy'); showToast('Сводка скопирована'); } catch (e) {}
             finally { document.body.removeChild(ta); }
@@ -10043,6 +10102,7 @@ const printScaleMarkup=(()=>{
                 syncDetectModeButtonsUI(photoState.detectMode);
 
                 if ($('inputOrderName')) $('inputOrderName').value = state.orderName;
+                $('inputOrderQty').value=state.orderQuantity??'';
                 $('basicShape').value = rectState.shape || 'rect'; $('triangleValet').checked = rectState.triangleValet !== false; $('triangleOptions').classList.toggle('hidden', !String(rectState.shape).startsWith('triangle'));
                 if ($('inputWidth')) $('inputWidth').value = rectState.width;
                 if ($('inputHeight')) $('inputHeight').value = rectState.height;
@@ -10055,6 +10115,11 @@ const printScaleMarkup=(()=>{
                 const changeBasicShape = () => { const previousShape = rectState.shape || 'rect'; rectState.shape = $('basicShape').value; if(rectState.shape.startsWith('triangle'))lastTriangleShape=rectState.shape; if (previousShape !== rectState.shape) { rectState.selectedMode = rectState.shape.startsWith('triangle')||['seal','trapezoid'].includes(rectState.shape) ? 'manual' : 'auto'; if (rectState.shape.startsWith('triangle')) $('triangleValet').checked = true; } rectState.triangleValet = $('triangleValet').checked; $('triangleOptions').classList.toggle('hidden', !String(rectState.shape).startsWith('triangle')); rectState.freeMove=false; rectState.freeItems=[]; $('chkFreeMove').checked=false; rectState.selectedCylinderId=null; saveState(); updateAll(); };
                 on('basicShape','change',changeBasicShape); on('triangleValet','change',changeBasicShape);
                 on('inputOrderName', 'input', e => { state.orderName = e.target.value; saveState(); updateAll(); });
+                on('inputOrderQty','input',e=>{
+                    const n=Number(e.target.value);
+                    state.orderQuantity=validRunQuantity(n)?n:null;
+                    saveState();syncRunEstimate();
+                });
                 on('inputWidth', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.width = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
                 on('inputHeight', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.height = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
                 const resetProfileLayout=()=>{
@@ -10484,8 +10549,8 @@ const printScaleMarkup=(()=>{
                     syncAngleButtonsUI('svg', 15); syncTargetSetsButtonsUI('svg', 0);
                     syncNestStrategyUI('photo', 'free_rot'); syncAngleButtonsUI('photo', 15); syncTargetSetsButtonsUI('photo', 0); syncDetectModeButtonsUI('dark');
                     $('comboDeepSummaryBadge')?.classList.add('hidden');
-                    state = { tab: 'rect', orderName: 'НАЗВАНИЕ', minGap: 2, globalStreams: 1, streamGap: 3, magnetOnRotate: true, autoCylinder: true, masterSync: true };
-                    $('inputOrderName').value = state.orderName; $('inputWidth').value = 50; $('inputHeight').value = 50; $('inputMinGap').value = 2;
+                    state = { tab: 'rect', orderName: 'НАЗВАНИЕ', orderQuantity: null, minGap: 2, globalStreams: 1, streamGap: 3, magnetOnRotate: true, autoCylinder: true, masterSync: true };
+                    $('inputOrderName').value = state.orderName; $('inputOrderQty').value=''; $('inputWidth').value = 50; $('inputHeight').value = 50; $('inputMinGap').value = 2;
                     $('inputGlobalStreams').value = 1; $('inputStreamGap').value = 3; $('autoStreams').value = 1; $('manualStreams').value = 1;
                     lastTriangleShape='triangle'; $('basicShape').value='rect'; $('triangleValet').checked=true; $('triangleOptions').classList.add('hidden'); $('chkFreeMove').checked = false; saveState(); switchMainTab('rect'); showToast('Сброшено');
                 });
